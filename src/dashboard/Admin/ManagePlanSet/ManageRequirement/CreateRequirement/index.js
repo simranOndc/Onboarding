@@ -1,0 +1,499 @@
+import React, { useEffect, useState } from "react";
+import DropdownInput from "../../../../../common/FormsFields/DropdownInput/index";
+import MultiTextInput from "../../../../../common/FormsFields/MultiTextInput";
+import RadioboxInput from "../../../../../common/FormsFields/RadioboxInput/RadioboxInput";
+import TextInput from "../../../../../common/FormsFields/TextInput/TextInput";
+import CloseIcon from "../../../../../common/icons/CloseIcon";
+import RichTextEditor from "../../../../../common/richTextEditor";
+import SubmitBtn from "../../../../../common/submitBtn/index";
+import ToggleRadio from "../../../../../common/toggleRadio";
+import { validSeqNum } from "../../../../../utils/common";
+import AddInput from "../AddInput";
+import {
+  BETA_PROD_NO_DATA_STATUS,
+  PRE_PROD_NO_DATA,
+  PRE_PROD_NO_DATA_STATUS,
+  PRE_PROD_REGISTRY,
+  PRE_PROD_SUBS_ID,
+  PROD_NO_DATA,
+  PROD_REGISTRY,
+  PROD_SUBS_ID,
+  STAG_REGISTRY,
+  STAG_SUBS_ID,
+} from "../constant";
+
+const CreateRequirement = ({
+  onChangeHandler,
+  formData,
+  submitObligation,
+  handleKeyPress,
+  tagDeleteHandler,
+  setTags,
+  tags,
+  tagsList,
+  inputType,
+  setInputType,
+  handleClosePopup,
+  meta,
+  setFormData,
+  inputTypeHasError,
+  setInputTypeHasError,
+  controlTypeStatus,
+}) => {
+  const isStageRequired =
+    formData?.module == 1 || formData?.module == 2 ? false : true; // here need ternary operator because bracket is removing due to formatter
+  const [selectInputType, setSelectInputType] = useState(false);
+  const [tooltip, setTooltip] = useState("");
+  const [isAutoVerify, setIsAutoVerify] = useState(false);
+  const [isInfoHub, setIsInfoHub] = useState(false);
+  const [controlType, setControlType] = useState("");
+
+  useEffect(() => {
+    if (formData?.module == 1 || formData?.module == 2) {
+      onChangeHandler("stage", null);
+    }
+  }, [formData?.module]);
+
+  useEffect(() => {
+    const _formData = JSON.parse(JSON.stringify(formData));
+    _formData.tooltip = tooltip;
+    _formData.is_auto_verified = isAutoVerify ? 1 : 0;
+    _formData.add_to_infohub = isInfoHub ? 1 : 0;
+    setFormData(_formData);
+  }, [tooltip, isAutoVerify, isInfoHub]);
+
+  const addInput = () => {
+    let data = inputType;
+    const newinput = {
+      input: "",
+      AddToProfile: "0",
+      isEditable: "0",
+      isDeclare: "0",
+      label: "",
+      value: "",
+    };
+    data.push(newinput);
+    setInputType([...data]);
+  };
+
+  const deleteInputField = (deleteIndex) => {
+    const updatedItem = [
+      ...inputType.slice(0, deleteIndex),
+      ...inputType.slice(deleteIndex + 1),
+    ];
+    const error = JSON.parse(JSON.stringify(inputTypeHasError));
+    error[deleteIndex] = false;
+    setInputTypeHasError(error);
+    setInputType(updatedItem);
+  };
+
+  const selectTypeChangeHandler = (value, index, key) => {
+    const data = JSON.parse(JSON.stringify(inputType));
+
+    if (key == "options") {
+      let optionsValue = value?.split(",");
+      data[index][key] = optionsValue;
+    } else if (key == "input") {
+      data[index]["label"] = "";
+      data[index][key] = value;
+    } else {
+      data[index][key] = value;
+    }
+    const error = JSON.parse(JSON.stringify(inputTypeHasError));
+    if (value != "") {
+      error[index] = false;
+      setInputTypeHasError(error);
+    }
+    setSelectInputType(true);
+    setInputType([...data]);
+  };
+
+  const canSubmit = () => {
+    // The condition for enabling the submit button
+    return (
+      formData?.title &&
+      (isStageRequired ? formData?.stage : true) && // Check stage only if it's required
+      inputTypeHasNoErrors()
+    );
+  };
+  const inputTypeHasNoErrors = () => {
+    let errors = false;
+    const _inputType = JSON.parse(JSON.stringify(inputType));
+
+    _inputType.forEach((input) => {
+      const inputName = input.input;
+
+      if (
+        inputName === STAG_SUBS_ID ||
+        inputName === PRE_PROD_SUBS_ID ||
+        inputName === PROD_SUBS_ID ||
+        inputName === STAG_REGISTRY ||
+        inputName === PRE_PROD_REGISTRY ||
+        inputName === PROD_REGISTRY ||
+        inputName === PRE_PROD_NO_DATA ||
+        inputName === PROD_NO_DATA ||
+        inputName === PRE_PROD_NO_DATA_STATUS ||
+        inputName === BETA_PROD_NO_DATA_STATUS
+      ) {
+        return true;
+      } else if (
+        !inputName ||
+        !input.label ||
+        ((inputName === "Radio" ||
+          inputName === "Checkbox" ||
+          inputName === "Dropdown") &&
+          !input?.options?.length)
+      ) {
+        errors = true;
+        return;
+      }
+    });
+    return !errors;
+  };
+
+  const getInputType = (inputType, index) => {
+    const type = inputType.input ? inputType.input : "";
+    switch (type) {
+      case "Text":
+      case "Textarea":
+      case "Upload":
+      case "Date":
+      case "DateTime":
+        return (
+          <React.Fragment key={inputType.input + index}>
+            <TextInput
+              className=""
+              label="Field Label"
+              validationType="text"
+              name="field-label"
+              required={true}
+              onChange={(e) =>
+                selectTypeChangeHandler(e.target.value, index, "label")
+              }
+              value={inputType?.label}
+            />
+          </React.Fragment>
+        );
+
+      case "Dropdown":
+      case "Checkbox":
+      case "Radio":
+        return (
+          <React.Fragment key={inputType.input + index}>
+            <TextInput
+              className=""
+              label="Field Label"
+              name="field-label"
+              validationType="text"
+              onChange={(e) =>
+                selectTypeChangeHandler(e.target.value, index, "label")
+              }
+              value={inputType?.label}
+              required={true}
+            />
+            <div className="">
+              <TextInput
+                className="mb-0"
+                label="Field Value"
+                name="field-value"
+                validationType="text"
+                required={true}
+                onChange={(e) =>
+                  selectTypeChangeHandler(e.target.value, index, "options")
+                }
+                value={inputType?.options?.toString() || ""}
+              />
+              <div className="text-xs text-colorDarkGrey">
+                Note: Value split comma separated like as (option1, option2,
+                option3)
+              </div>
+            </div>
+          </React.Fragment>
+        );
+      case STAG_SUBS_ID:
+      case PRE_PROD_SUBS_ID:
+      case PROD_SUBS_ID:
+      case STAG_REGISTRY:
+      case PRE_PROD_REGISTRY:
+      case PROD_REGISTRY:
+      case PRE_PROD_NO_DATA:
+      case PROD_NO_DATA:
+      case PRE_PROD_NO_DATA_STATUS:
+      case BETA_PROD_NO_DATA_STATUS:
+        return <></>;
+    }
+  };
+  const vertical = meta?.vertical?.filter(
+    (item) => item?.value == formData?.vertical_type
+  );
+  const staging = meta?.staging?.filter(
+    (item) => item?.value == formData?.stage
+  );
+  const status = meta?.status?.filter(
+    (item) => item?.value == formData?.status
+  );
+
+  return (
+    <div className="flex flex-wrap items-center fixed top-0 left-0 w-full h-full overflow-x-hidden overflow-y-auto outline-0 z-[13]">
+      <div className="max-w-[90%] lg:max-w-[980px] my-1 mx-auto flex items-center w-full h-[calc(100%-32px)] min-h-[calc(100%-32px)]">
+        <div className="rounded-[20px] shadow-lightGrey bg-colorWhite relative max-h-full flex flex-col w-full outline-0">
+          <div className="flex justify-between pt-24p pb-12p mb-1 border-b border-solid border-colorGrey/[12px] mx-24p">
+            <div className="font-bold text-base lg:text-xl text-colorLightBlack">
+              Create Requirement
+            </div>
+            <div className="ml-3 cursor-pointer" onClick={handleClosePopup}>
+              <CloseIcon />
+            </div>
+          </div>
+          {/* for scroll add this class: overflow-y-auto flex-auto */}
+          <div className="px-24p pt-8p pb-4p relative overflow-y-auto flex-auto">
+            <TextInput
+              className=""
+              label="Requirement Display Title"
+              name="title"
+              value={formData?.title}
+              onChange={(e) => onChangeHandler("title", e.target.value)}
+              errorMessage="Please enter valid requirement display title"
+              required={true}
+              maxLength={500}
+            />
+            <div className="flex font-bold text-colorGrey radio-title-req mb-4p">
+              Tooltip
+            </div>
+            <div className="mb-24p">
+              <RichTextEditor value={tooltip} setValue={setTooltip} />
+            </div>
+            <TextInput
+              className=""
+              label="Remarks"
+              name="remarks"
+              value={formData.remarks}
+              onChange={(e) => onChangeHandler("remarks", e.target.value)}
+              maxLength={500}
+            />
+            <div className="flex flex-wrap md:flex-nowrap sm:gap-x-12p ">
+              <div className="w-full md:w-1/2 lg:w-1/3">
+                <DropdownInput
+                  name="status"
+                  placeholder="Status"
+                  value={status?.[0]}
+                  options={meta?.status}
+                  required={true}
+                  className=""
+                  onChange={(selectedOption) => {
+                    onChangeHandler("status", selectedOption?.value);
+                  }}
+                />
+              </div>
+              <div className="flex flex-wrap items-center mb-20p md:w-1/2 lg:w-2/3">
+                <ToggleRadio
+                  setIsToggle={setIsAutoVerify}
+                  isToggle={isAutoVerify}
+                  title="Do you want this requirement to be Auto-verified?"
+                />
+              </div>
+            </div>
+            <div className="mb-20p">
+              <ToggleRadio
+                setIsToggle={setIsInfoHub}
+                isToggle={isInfoHub}
+                title="Add to Info Hub"
+              />
+            </div>
+            <div className="mb-24p">
+              <div className="flex font-bold text-colorGrey radio-title-req mb-4p">
+                Demo Type
+              </div>
+              <div className="flex flex-wrap gap-12p">
+                <RadioboxInput
+                  name="radioplanitem"
+                  value="1"
+                  label="Yes"
+                  id="integrationsplanitem"
+                  checked={formData?.is_demo_type == 1 ? true : false}
+                  onChange={() => {
+                    onChangeHandler("is_demo_type", 1);
+                  }}
+                />
+                <RadioboxInput
+                  name="radioplanitem"
+                  value="0"
+                  label="No"
+                  id="complianceplanitem"
+                  checked={formData?.is_demo_type == 0 ? true : false}
+                  onChange={() => {
+                    onChangeHandler("is_demo_type", 0);
+                  }}
+                />
+              </div>
+            </div>
+            <DropdownInput
+              name="resource_link"
+              placeholder="Resource Link"
+              isMulti={true}
+              chips={true}
+              value={formData?.resource_link}
+              options={meta?.resource}
+              required={false}
+              validateSelf={false}
+              className=""
+              onChange={(selectedOption) => {
+                onChangeHandler("resource_link", selectedOption);
+              }}
+            />
+            <div className="mb-24p">
+              <div className="flex font-bold text-colorGrey radio-title-req mb-4p">
+                Requirement Type{" "}
+                <sup className="relative ondc-required top-[4px] text-colorRed leading-1">
+                  *
+                </sup>
+              </div>
+              <div className="flex flex-wrap gap-12p mb-[12px]">
+                <RadioboxInput
+                  name="module"
+                  value="0"
+                  label="Integrations Requirement"
+                  id="integrationsplanitem1"
+                  checked={formData?.module == 0 ? true : false}
+                  onChange={() => onChangeHandler("module", 0)}
+                />
+                <RadioboxInput
+                  name="module"
+                  value="1"
+                  label="Compliance Requirement"
+                  id="complianceplanitem1"
+                  checked={formData?.module == 1 ? true : false}
+                  onChange={() => onChangeHandler("module", 1)}
+                />
+                <RadioboxInput
+                  name="module"
+                  value="2"
+                  label="Operational Requirement"
+                  id="operationalplanitem1"
+                  checked={formData?.module == 2 ? true : false}
+                  onChange={() => onChangeHandler("module", 2)}
+                />
+              </div>
+              <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
+                <DropdownInput
+                  name="vertical_type"
+                  placeholder="Vertical Type"
+                  value={vertical?.[0]}
+                  isMulti={false}
+                  options={
+                    formData?.module !== 0
+                      ? meta?.vertical
+                      : meta?.vertical?.filter(
+                          (xItem) => xItem?.label !== "Generic"
+                        )
+                  }
+                  required={true}
+                  validateSelf={true}
+                  className=""
+                  onChange={(selectedOption) => {
+                    onChangeHandler("vertical_type", selectedOption?.value);
+                  }}
+                />
+                <DropdownInput
+                  name="stage"
+                  placeholder="Stage"
+                  value={
+                    formData?.module == 1 || formData?.module == 2
+                      ? null
+                      : staging?.[0]
+                  }
+                  options={meta?.staging}
+                  required={isStageRequired}
+                  className=""
+                  onChange={(selectedOption) => {
+                    onChangeHandler("stage", selectedOption?.value);
+                  }}
+                  isDisabled={
+                    formData?.module == 1 || formData?.module == 2
+                      ? true // here need ternary operator because bracket is removing due to formatter
+                      : false
+                  }
+                />
+                <TextInput
+                  className=""
+                  label="Sequence Number"
+                  name="list_sequence_number"
+                  onKeyDown={(evt) => validSeqNum(evt)}
+                  value={formData?.list_sequence_number}
+                  onChange={(e) => {
+                    if (/^\d+$/.test(e.target.value) || !e.target.value) {
+                      onChangeHandler("list_sequence_number", e.target.value);
+                    }
+                  }}
+                />
+              </div>
+            </div>
+
+            <MultiTextInput
+              className=""
+              label="Tag"
+              name="tags"
+              validationType=""
+              value={tags}
+              onChange={(e) => setTags(e.target.value)}
+              onKeyDown={(e) => handleKeyPress(e)}
+              errorMessage=""
+              addTagData={tagsList}
+              tagDeleteHandler={tagDeleteHandler}
+            />
+
+            <div className="flex flex-wrap md:gap-x-2 lg:gap-x-3"></div>
+            <div className="text-colorLightBlack text-md font-bold mb-12p">
+              Input Type
+            </div>
+            {inputType.length > 1 && controlTypeStatus(inputType) && (
+              <div className="text-errorColor ondc-error-msg mb-[6px]">
+                You can`t select Subscriber ID control.
+              </div>
+            )}
+            <AddInput
+              responseType={meta?.responseType}
+              inputType={inputType}
+              deleteInputField={deleteInputField}
+              selectTypeChangeHandler={selectTypeChangeHandler}
+              getInputType={getInputType}
+              selectInputType={selectInputType}
+              inputTypeHasError={inputTypeHasError}
+              setControlType={setControlType}
+              controlType={controlType}
+            />
+            <div
+              className={`${
+                controlTypeStatus(inputType) && "disable"
+              } p-0 md:px-1 py-8p text-base font-bold text-colorDarkBlue inline-block cursor-pointer`}
+            >
+              <span onClick={() => addInput()}> Add Another Input Type</span>
+            </div>
+          </div>
+
+          <div className="p-24p pt-20p grid grid-cols-2 gap-24p">
+            <SubmitBtn
+              type="button"
+              name="Cancel"
+              className="button-outline"
+              onClickFunc={handleClosePopup}
+            />
+            <SubmitBtn
+              type="submit"
+              className={`${
+                !canSubmit() ||
+                (inputType.length > 1 && controlTypeStatus(inputType))
+                  ? "disable"
+                  : ""
+              }`}
+              name="Create"
+              onClickFunc={() => submitObligation()}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CreateRequirement;

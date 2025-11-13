@@ -1,0 +1,23 @@
+.circle-background,
+.circle-progress {
+  fill: none;
+}
+
+.circle-background {
+  stroke: #ddd;
+}
+
+.circle-progress {
+  stroke: rgba(0, 174, 239, 1);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.circle-text {
+  font-size: 3rem;
+  font-weight: bold;
+  fill: rgba(51, 51, 51, 1);
+}
+.profileProgressBar .circle-text {
+  font-size: 1.4rem;
+}

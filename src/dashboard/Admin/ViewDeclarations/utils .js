@@ -1,0 +1,26 @@
+export const inputsJSON = [
+  {
+    name: "Transaction Type",
+    type: "dropdown",
+    validation: "",
+    key: "transaction",
+    fetchKey: "transactionMeta",
+    value: "",
+    multiSelect: true,
+    errorMessage: "Please select valid Transaction type",
+    options: [],
+    required: false,
+  },
+  {
+    name: "API",
+    type: "dropdown",
+    validation: "",
+    key: "api_version",
+    fetchKey: "apiVersionMeta",
+    value: "",
+    multiSelect: true,
+    errorMessage: "Please select valid API",
+    options: [],
+    required: false,
+  },
+];

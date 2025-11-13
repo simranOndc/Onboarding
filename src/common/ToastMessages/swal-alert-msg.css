@@ -1,0 +1,63 @@
+.swal-alert.swal-overlay {
+  background-color: transparent;
+  max-width: 2100px;
+  width: 100%;
+  padding-left: 24px;
+  padding-right: 24px;
+  margin-left: auto;
+  margin-right: auto;
+  overflow: hidden;
+}
+.swal-alert-msg {
+  text-align: left;
+  box-shadow: 0px 0px 20px 0 rgba(0, 0, 0, 0.05);
+  max-width: calc(100% - 40px);
+  width: 450px;
+  transform: initial;
+  transform-origin: initial;
+  position: absolute;
+  top: 122px;
+  left: auto;
+  right: 24px;
+  bottom: auto;
+  border-radius: 20px;
+  padding: 1rem;
+  margin: 0;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.swal-alert-msg .swal-icon {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  width: 42px;
+  margin: 0 12px 0 0;
+}
+.swal-alert-msg .swal-icon img {
+  width: 42px;
+  margin: 0;
+}
+.swal-alert-msg .swal-title {
+  padding-top: 2px;
+  padding-bottom: 4px;
+  padding-left: 52px;
+  font-size: 1.25rem;
+  border-bottom: 0;
+}
+.swal-alert-msg .swal-title:not(:last-child) {
+  margin-bottom: 0;
+}
+.swal-alert-msg .swal-text {
+  padding-left: 52px;
+  text-align: left;
+}
+.swal-alert-msg .swal-footer {
+  padding-top: 0;
+  margin-top: 0;
+}
+.swal-alert-msg .swal-footer .swal-button-container:last-child {
+  top: 10px;
+  right: 10px;
+}

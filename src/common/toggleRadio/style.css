@@ -1,0 +1,43 @@
+.configToggle span {
+  font-weight: 400;
+}
+.card {
+  position: relative;
+  cursor: pointer;
+  display: flex;
+}
+.creative-checkbox {
+  position: relative;
+  margin: 8px;
+  overflow: hidden;
+  display: flex;
+}
+.creative-checkbox input {
+  position: absolute;
+  visibility: hidden;
+  opacity: 0;
+  text-indent: -9999px;
+}
+.creative-checkbox input + i {
+  width: 32px;
+  height: 20px;
+  padding: 3px;
+  border-radius: 20px;
+  transition: all 0.25s;
+  display: flex;
+  background-color: #d9d9d9;
+}
+.creative-checkbox input + i:after {
+  content: " ";
+  background-color: #fff;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  transition: inherit;
+}
+.creative-checkbox input.checked + i {
+  background-color: #00aeef;
+}
+.creative-checkbox input.checked + i:after {
+  margin-left: 50%;
+}

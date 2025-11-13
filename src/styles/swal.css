@@ -1,0 +1,102 @@
+.swal-modal {
+  width: 100%;
+  max-width: 514px;
+  padding: 24px;
+}
+.swal-modal .swal-title {
+  color: #333333;
+  font-weight: bold;
+  position: relative;
+  display: block;
+  padding: 0px 30px 10px 0px;
+  font-size: 24px;
+  text-align: left;
+  border-bottom: 1px solid rgba(97, 96, 96, 0.12);
+}
+.swal-modal .swal-title:not(:last-child) {
+  margin-bottom: 20px;
+}
+
+.swal-modal .swal-title:first-child {
+  margin-top: 0px;
+}
+.swal-modal .swal-text {
+  max-width: 100%;
+  padding-left: 40px;
+  padding-right: 40px;
+  color: #606161;
+  line-height: 1.5;
+  text-align: center;
+}
+.swal-modal .swal-text:first-child {
+  margin-top: 6px;
+}
+.swal-modal .swal-footer {
+  padding: 11px 0 0;
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+}
+.swal-modal .swal-button-container {
+  margin: 0;
+  width: 50%;
+}
+.swal-modal .swal-button:focus {
+  box-shadow: none;
+}
+.swal-modal .swal-button {
+  background-color: #00aeef;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 4px;
+}
+.swal-modal .swal-button.swal-button--no {
+  background: #fff;
+  border: 2px solid #00aeef;
+  color: #00aeef;
+  padding: 8px;
+}
+.swal-modal .swal-button.swal-button--no:hover {
+  background-color: #fff !important;
+}
+.swal-modal .swal-button--closeModal {
+  background: #fff url("../../public/img/closeIcon.svg") no-repeat;
+  color: transparent;
+  width: 24px;
+  padding: 0;
+  box-shadow: none;
+}
+.swal-modal .swal-button.swal-button--closeModal:not([disabled]):hover {
+  background-color: #fff;
+}
+.swal-footer .swal-button-container:last-child {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+}
+.swal-modal .swal-button:not([disabled]):hover {
+  background-color: #00aeef;
+}
+
+.swal-overlay--show-modal .swal-modal {
+  animation: none;
+  transition: none;
+}
+
+@media(max-width: 767px) {
+  .swal-modal {
+    width: calc(100% - 20px); 
+    padding: 16px;
+  }
+  .swal-modal .swal-text {
+    padding-left: 1rem;
+    padding-right: 1rem; 
+  }
+  .swal-footer .swal-button-container:last-child {
+    top: 18px;
+    right: 12px;
+  }
+}

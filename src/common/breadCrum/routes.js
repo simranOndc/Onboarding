@@ -1,0 +1,62 @@
+export const routes = [
+  { path: "/admin", name: "Home" },
+  { path: "/admin/profile", name: "My Profile" },
+  { path: "/admin/manage-category", name: "Manage Configuration" },
+  { path: "/admin/manage-resource", name: "Others" },
+  { path: "/admin/manage-np-profile", name: "InfoHub" },
+  { path: "/admin/view-interests-user", name: "Manage Integrations" },
+  { path: "/admin/view-declarations", name: "InfoHub" },
+  { path: "/admin/verify-requirement", name: "Verify Requirements" },
+  { path: "/admin/verify-requirement-panel", name: "Verify Requirements" },
+  { path: "/admin/verify-compliances-dashboard", name: "Verify Requirements" },
+  {
+    path: "/admin/environment-access-request",
+    name: "Manage Requirement Requests",
+  },
+  { path: "/admin/manage-requirement", name: "Manage Plan-Set" },
+  { path: "/admin/manage-plan-item", name: "Manage Plan-Set" },
+  { path: "/admin/plan-set-configuration", name: "Manage Plan-Set" },
+  { path: "/admin/manage-announcement", name: "Others" },
+  { path: "/admin/manage-webinar", name: "Others" },
+  { path: "/admin/manage-transaction-type", name: "Manage Configuration" },
+  { path: "/admin/manage-role", name: "Manage Configuration" },
+  { path: "/admin/manage-configuration", name: "Manage Configuration" },
+  { path: "/admin/manage-api", name: "Manage Configuration" },
+  { path: "/admin/demo-request", name: "Manage Requirement Requests" },
+  { path: "/admin/verify-compliances", name: "Manage Compliance" },
+  { path: "/admin/view-offers", name: "InfoHub" },
+  { path: "/admin/operational-activity", name: "Manage Ops Excellence" },
+  {
+    path: "/admin/operational-config",
+    name: "Manage Ops Excellence",
+  },
+  {
+    path: "/admin/operational-requirement",
+    name: "Manage Ops Excellence",
+  },
+  {
+    path: "/admin/operational-dashboard",
+    name: "Manage Ops Excellence",
+  },
+  {
+    path: "/admin/view-network-participant",
+    name: "Manage Ops Excellence",
+  },
+  {
+    path: "/admin/operational-requirement-dashboard",
+    name: "Manage Ops Excellence",
+  },
+  {
+    path: "/admin/verify-compliances/configuration",
+    name: "Manage Compliance",
+  },
+  { path: "/admin/user-list", name: "Manage User" },
+  { path: "/admin/role-permission", name: "Manage User" },
+  { path: "/admin/user-group", name: "Manage User" },
+
+  { path: "/admin/message", name: "Messages" },
+  { path: "/admin/message-details", name: "Message Management" },
+
+  { path: "/admin/view-profile", name: "Manage Integrations" },
+  { path: "/admin/view-merchant", name: "InfoHub" },
+];

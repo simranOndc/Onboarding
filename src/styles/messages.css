@@ -1,0 +1,87 @@
+.crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(1),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(1) {
+    min-width: 150px;
+    max-width: 150px;
+    cursor: pointer;
+  }
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(2),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(2) {
+    min-width: 150px;
+    cursor: pointer;
+   
+  }
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(3),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(3) {
+    min-width: 150px;
+    max-width: 150px;
+    cursor: pointer;
+  }
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(4),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(4) {
+    min-width: 150px;
+    max-width: 150px;
+    cursor: pointer;
+  }
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(5),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(5) {
+    min-width: 150px;
+    max-width: 150px;
+    cursor: pointer;
+  }
+.msg-search .usrList {
+    min-width: 200px;
+}
+.msg-history hr:last-child {
+    display: none;
+}
+
+@media (max-width: 991px) {
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(1),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(1) {
+      min-width: 80px;
+      max-width: 80px;
+  }
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(3),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(3) {
+      min-width: 80px;
+      max-width: 80px;
+  }
+  .crud_tbale.mailList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(4),
+  .crud_tbale.mailList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(4) {
+      min-width: 80px;
+      max-width: 80px;
+  }
+}
+
