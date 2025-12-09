@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../../common/icons/CloseIcon";
@@ -136,6 +136,7 @@ const CreateUser = ({
               />
               {isEdit ? (
                 <DropdownInput
+                title="Status"
                   name="status"
                   placeholder="Status"
                   value={addCreateUserData?.status}
@@ -163,6 +164,7 @@ const CreateUser = ({
 
               {isEdit ? (
                 <DropdownInput
+                  title="User Role"
                   name="admin_role_id"
                   placeholder="User Role"
                   value={addCreateUserData?.admin_role_id}

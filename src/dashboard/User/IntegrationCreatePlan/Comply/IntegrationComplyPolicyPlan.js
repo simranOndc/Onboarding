@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
@@ -8,18 +8,18 @@ import FileUpload from "../../../../common/FormsFields/FileUpload/FileUpload";
 import RadioboxInput from "../../../../common/FormsFields/RadioboxInput/RadioboxInput";
 import TextArea from "../../../../common/FormsFields/TextArea/TextArea";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
+import GreyBox from "../../../../common/GreyBox";
 import MultipleResourceLink from "../../../../common/MultipleResourceLink";
 import { ToastSucessMsg } from "../../../../common/ToastMessages";
 import DownOutlineArrow from "../../../../common/icons/DownOutlineArrow";
 import FilledDownArrow from "../../../../common/icons/FilledDownArrow";
+import CommonPopup from "../../../../common/popup";
 import SubmitBtn from "../../../../common/submitBtn";
 import { apiCallPost, fileCallPost } from "../../../../utils/api";
 import { getStagingColor } from "../../../../utils/common";
 import { URLS } from "../../../../utils/endpoints";
-import GreyBox from "../../../../common/GreyBox";
-import EnvAccessModal from "./Modals/EnvAccessModal";
-import CommonPopup from "../../../../common/popup";
 import TokenDetails from "../../EnvirornmentAccess/EnvAccessRequest/InterestLevelRequest/TokenDetails";
+import EnvAccessModal from "./Modals/EnvAccessModal";
 import NO_TABLE from "./NO_TABLE";
 
 const ENV_ACCESS_POPUP = "environmentAccess";
@@ -60,7 +60,6 @@ const IntegrationComplyPolicyPlan = ({
     let tableList = tableData?.list;
     if (tableList) {
       setTableBody(tableList);
-      setTHead(tableHeaders);
     }
     tableHeaders?.map((item) => {
       let obj = {
@@ -70,6 +69,7 @@ const IntegrationComplyPolicyPlan = ({
       };
       column.push(obj);
     });
+    setTHead(column);
   }, [tableData]);
 
   // Function to render dropdown options
@@ -117,31 +117,29 @@ const IntegrationComplyPolicyPlan = ({
             item.obligations[parentIndex].responses[index].response_options =
               getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.obligations[parentIndex].responses[index].response_options =
-                {
-                  file: value,
-                  uploaded_path: value,
-                  name: value?.name,
-                  size: value?.size,
-                  filetype: "",
-                };
-            } else {
-              item.obligations[parentIndex].responses[index].response_options =
-                {};
-            }
-          } else if (fieldType === "textarea") {
-            if (value.length <= 500) {
-              item.obligations[parentIndex].responses[index].response_options =
-                [value];
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.obligations[parentIndex].responses[index].response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
+            item.obligations[parentIndex].responses[index].response_options =
+              {};
+          }
+        } else if (fieldType === "textarea") {
+          if (value.length <= 500) {
             item.obligations[parentIndex].responses[index].response_options = [
               value,
             ];
           }
+        } else {
+          item.obligations[parentIndex].responses[index].response_options = [
+            value,
+          ];
         }
       }
     });
@@ -287,6 +285,7 @@ const IntegrationComplyPolicyPlan = ({
       return (
         <div className="flex w-full">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {
@@ -411,14 +410,12 @@ const IntegrationComplyPolicyPlan = ({
         ) {
           errorPresent = true;
         }
-      } else {
-        if (field.response_options) {
-          if (!field.response_options[0]) {
-            errorPresent = true;
-          }
-        } else {
+      } else if (field.response_options) {
+        if (!field.response_options[0]) {
           errorPresent = true;
         }
+      } else {
+        errorPresent = true;
       }
     });
     return errorPresent;
@@ -556,15 +553,14 @@ const IntegrationComplyPolicyPlan = ({
       if (!item?.showNoTokenButton || !item.isDependantComplied) {
         className += " disable";
       }
-    } else {
-      if (
-        validateButton(item) ||
-        !item.can_comply ||
-        !item.isDependantComplied
-      ) {
-        className += " disable";
-      }
+    } else if (
+      validateButton(item) ||
+      !item.can_comply ||
+      !item.isDependantComplied
+    ) {
+      className += " disable";
     }
+
     return className;
   };
 
@@ -604,7 +600,7 @@ const IntegrationComplyPolicyPlan = ({
                 >
                   {item.status_text}
                 </div>
-                {item.verified_at ? (
+                {item?.verified_at && item?.status == 3 ? (
                   <>
                     <div className="mt-[2px]">
                       {moment(item.verified_at).format("DD/MM/YYYY")}
@@ -615,7 +611,10 @@ const IntegrationComplyPolicyPlan = ({
               </div>
               <div className="min-w-[80px] px-6p"></div>
             </div>
-
+            <GreyBox
+              item={item}
+              setViewResourceLinkModel={setViewResourceLinkModel}
+            />
             <div className="pl-[70px] pr-2 flex justify-between gap-1 mt-20p min-w-[1062px]">
               <div className={`flex flex-wrap items-start gap-x-1 w-full`}>
                 {item?.responses?.map((field, index) => (
@@ -654,10 +653,6 @@ const IntegrationComplyPolicyPlan = ({
                 )}
               </div>
             </div>
-            <GreyBox
-              item={item}
-              setViewResourceLinkModel={setViewResourceLinkModel}
-            />
             {item?.remarks != null &&
             Array.isArray(item?.remarks) &&
             item.remarks?.[item.remarks.length - 1] != "" &&

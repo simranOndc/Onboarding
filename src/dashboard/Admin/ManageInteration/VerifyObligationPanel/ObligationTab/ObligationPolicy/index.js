@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../../../../common/FormsFields/DateInput/DateInput";
@@ -30,6 +30,7 @@ const ObligationPolicy = ({
   tableBody,
   updateTableBody,
   setuploadedFile,
+  is_deferred = false,
 }) => {
   const innertblWidth = document.querySelector(
     ".complyTbListInside"
@@ -165,6 +166,7 @@ const ObligationPolicy = ({
       return (
         <div className="flex">
           <DropdownInput
+            title={item?.possible_options?.label}
             id={"dropdown" + subIndex + "_" + index}
             name={"dropdown" + subIndex + "_" + index}
             value={
@@ -249,7 +251,12 @@ const ObligationPolicy = ({
                 <div className=" text-colorDarkGrey shrink-0 w-[5%] min-w-[50px] px-6p">{`${
                   index + 1
                 }.${String.fromCharCode(97 + subIndex)}`}</div>
-                <div className="text-colorLightBlack flex-auto min-w-[250px] w-[47%] px-6p flex flex-wrap">
+                <div
+                  className={`${subIndex} ${
+                    is_deferred &&
+                    "deffered-screen obl-col flex-[0_0_39%] md:flex-[0_0_45%]"
+                  }  text-colorLightBlack flex-auto min-w-[250px] w-[47%] px-6p flex flex-wrap`}
+                >
                   {item?.title?.split(":")?.map((innerItem, index) => {
                     return (
                       <p className=" text-colorGrey w-full" key={index}>
@@ -258,24 +265,41 @@ const ObligationPolicy = ({
                     );
                   })}
                 </div>
-                <div className=" text-colorLightBlack w-[15%] min-w-[120px] pl-[18px] pr-6p">
+                <div
+                  className={`text-colorLightBlack ${
+                    is_deferred &&
+                    "deffered-screen stage-col flex-[0_0_15%] pl-[6px] !ml-[0]"
+                  } ${
+                    is_deferred
+                      ? "md:ml-[9%] sm:ml-0 w-[11%]"
+                      : "w-[15%] pl-[18px]"
+                  } min-w-[120px] pr-6p`}
+                >
                   {data.stage_text}
                 </div>
-                <div className=" text-colorLightBlack w-[15%] min-w-[120px] px-6p">
-                  {" "}
-                  {item.end_date
-                    ? moment(item.end_date).format("DD/MM/YYYY")
-                    : null}
-                </div>
-                <div className={` w-[15%] min-w-[120px] ml-[18px] px-6p`}>
+                {!is_deferred && (
+                  <div className=" text-colorLightBlack w-[15%] min-w-[120px] px-6p">
+                    {" "}
+                    {item.end_date
+                      ? moment(item.end_date).format("DD/MM/YYYY")
+                      : null}
+                  </div>
+                )}
+                <div
+                  className={` ${
+                    is_deferred
+                      ? "lg:w-[460px] md:w-[208px] ml-0 sm:pl-[12px]"
+                      : "w-[15%] px-6p"
+                  } min-w-[120px] sm:min-w-[94px]`}
+                >
                   <div
-                    className={
-                      getStagingColor(item.status_text) + " w-fit ml-1"
-                    }
+                    className={`${getStagingColor(item.status_text)} w-fit ${
+                      is_deferred ? "ml-0" : "ml-0"
+                    }`}
                   >
                     {item.status_text}
                   </div>
-                  {item.verified_at ? (
+                  {item?.verified_at && item?.status == 3 ? (
                     <>
                       <div className="mt-[2px]">
                         {moment(item.verified_at).format("DD/MM/YYYY")}
@@ -285,6 +309,13 @@ const ObligationPolicy = ({
                   ) : null}
                 </div>
                 <div className="w-[13%] min-w-[120px] px-6p"></div>
+              </div>
+              <div className="">
+                <GreyBox
+                  item={item}
+                  setViewResourceLinkModel={setViewResourceLinkModel}
+                  userScreen="ADMIN"
+                />
               </div>
               <div className="pl-[70px] pr-2 justify-between gap-1 mt-20p w-full">
                 <div
@@ -299,13 +330,6 @@ const ObligationPolicy = ({
                       {fieldRenderer(field)}
                     </div>
                   ))}
-                </div>
-                <div className="">
-                  <GreyBox
-                    item={item}
-                    setViewResourceLinkModel={setViewResourceLinkModel}
-                    userScreen="ADMIN"
-                  />
                 </div>
                 <div className="flex justify-between mb-12p gap-1 flex-wrap">
                   <div
@@ -415,7 +439,7 @@ const ObligationPolicy = ({
                         }
                       />
                     )}
-                    {item?.admin_actions?.can_approve && (
+                    {item?.admin_actions?.can_approve && !is_deferred && (
                       <SubmitBtn
                         type="button"
                         name="Approve-Exceptions"
@@ -666,7 +690,7 @@ const ObligationPolicy = ({
         <ul className="complyTbListInside tablehead flex shrink-0 p-1 bg-colorGreyLight/40 w-full">
           <li>#</li>
           {tHead.map((item, key) => (
-            <li key={key}>{item.title}</li>
+            <li key={key}>{item?.name}</li>
           ))}
         </ul>
         {tableBody.map((item, index) => {
@@ -677,18 +701,22 @@ const ObligationPolicy = ({
                   <li>{index + 1}</li>
                   <li>{item.title}</li>
                   <li>{item.stage_text}</li>
+                  {!is_deferred && (
+                    <li>
+                      {item.end_date
+                        ? moment(item.end_date).format("DD/MM/YYYY")
+                        : null}
+                    </li>
+                  )}
                   <li>
-                    {item.end_date
-                      ? moment(item.end_date).format("DD/MM/YYYY")
-                      : null}
-                  </li>
-                  <li>
-                    {expenededRow.item === index &&
-                    expenededRow.isExpended ? null : (
-                      <span className={getStagingColor(item.status_text)}>
-                        {item.status_text}
-                      </span>
-                    )}
+                    {!is_deferred ? (
+                      expenededRow.item === index &&
+                      expenededRow.isExpended ? null : (
+                        <span className={getStagingColor(item.status_text)}>
+                          {item.status_text}
+                        </span>
+                      )
+                    ) : null}
                   </li>
                   <li
                     className="cursor-pointer "
@@ -730,7 +758,7 @@ const ObligationPolicy = ({
               status: false,
             })
           }
-          viewResourceLinkModel={viewResourceLinkModel?.data}
+          viewResourceLinkModel={viewResourceLinkModel?.data?.resources}
         />
       )}
     </>

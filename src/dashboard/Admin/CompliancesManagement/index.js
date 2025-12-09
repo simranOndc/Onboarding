@@ -1,4 +1,3 @@
-import React from "react";
 import CompilanceTable from "./CompilanceTable";
 
 const VerifyCompliances = () => {

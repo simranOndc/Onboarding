@@ -9,7 +9,7 @@ export const AdminNavBox = styled.div`
   width: 260px;
   transition: transform 0.4s;
   transform: translateX(-280px);
-  z-index: 10;
+  z-index: 9;
   padding: 40px 8px 20px;
   border-right: 1px solid #e7e7f0;
   background-color: #fff;

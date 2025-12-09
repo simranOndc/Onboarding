@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";

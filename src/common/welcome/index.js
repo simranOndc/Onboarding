@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiCallPost } from "../../utils/api";
 import { URLS } from "../../utils/endpoints";
@@ -31,7 +31,7 @@ const Welcome = () => {
     });
     if (ctxData?.status === 200) {
       getMeData?.getPermissions();
-      navigate("/");
+      navigate("/home");
     }
   };
 

@@ -1,4 +1,3 @@
-import React from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn/index";
 import { apiCallPost } from "../../../utils/api";
@@ -56,7 +55,7 @@ const Popup = ({
                 ? "Are you sure you want to Accept the selected Config?"
                 : "Are you sure you want to Reject the selected Config?"}
             </div>
-          </div>
+          </div>   
 
           <div className="p-24p pt-20p grid grid-cols-2 gap-24p">
             <SubmitBtn

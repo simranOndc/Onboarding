@@ -1,10 +1,16 @@
-import React, { useContext } from "react";
-import { useSelector } from "react-redux";
-import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
+import { useContext } from "react";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import SubmitBtn from "../../../common/submitBtn";
 import { PermissionContext } from "../../../context/roleAccessPermissions/accessContext";
-import { emailPattern, isValidMob, numberPattern } from "../../../utils/common";
+import {
+  emailPattern,
+  isEmpty,
+  ISSUE_RESOLUTION_HUB,
+  isValidMob,
+  numberPattern,
+  USER_TYPE,
+} from "../../../utils/common";
+import DropdownInput from "../../../common/FormsFields/DropdownInput";
 
 const AddUsers = ({ addUser, addInputsData, setAddInputsData }) => {
   // Access the permission context to check if the current user has the 'addUser' permission for managing users
@@ -15,16 +21,38 @@ const AddUsers = ({ addUser, addInputsData, setAddInputsData }) => {
   const isAddUser = +accessPermissions === 1 ? false : true;
 
   // Get current user data from the Redux store
-  const userData = useSelector((state) => state.userDetails.user);
 
   // Function to handle input changes, updates the state based on input field name and value
-  const handleChange = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setAddInputsData({
-      ...addInputsData,
-      [name]: value,
-    });
+  const handleChange = (e, dropDownName = "") => {
+    if (dropDownName) {
+      let temp;
+      if ([1, 3]?.includes(e.value)) {
+        temp = {
+          ...addInputsData,
+          [dropDownName]: e,
+          ["issue_resolution_hub"]: ISSUE_RESOLUTION_HUB,
+        };
+      } else if (e.value == 2) {
+        temp = {
+          ...addInputsData,
+          [dropDownName]: e,
+          ["issue_resolution_hub"]: [],
+        };
+      } else {
+        temp = {
+          ...addInputsData,
+          [dropDownName]: e,
+        };
+      }
+      setAddInputsData(temp);
+    } else {
+      const name = e.target.name;
+      const value = e.target.value;
+      setAddInputsData({
+        ...addInputsData,
+        [name]: value,
+      });
+    }
   };
 
   // Validation function for checking mandatory fields and valid formats (mobile and email)
@@ -35,6 +63,12 @@ const AddUsers = ({ addUser, addInputsData, setAddInputsData }) => {
       !addInputsData?.last_name?.trim() ||
       !isValidMob(addInputsData.mobile) ||
       !emailPattern.test(addInputsData.email)
+    ) {
+      errorPresent = true;
+    }
+    if (
+      addInputsData?.user_type?.value == 3 &&
+      isEmpty(addInputsData?.issue_resolution_hub)
     ) {
       errorPresent = true;
     }
@@ -100,23 +134,45 @@ const AddUsers = ({ addUser, addInputsData, setAddInputsData }) => {
           errorMessage="Please enter valid Mobile Number"
           required={true}
         />
-        {userData.is_representative && (
-          <div className="flex items-center mb-24p">
-            <CheckboxInput
-              className="cursor-pointer text-sm form-check-input mb-0"
-              name="rememberMe"
-              label="Adding this user as Representative?"
-              checked={addInputsData?.is_representative_user}
-              onChange={() => {
-                setAddInputsData({
-                  ...addInputsData,
-                  is_representative_user:
-                    !addInputsData?.is_representative_user,
-                });
-              }}
-            />
-          </div>
-        )}
+        <div className="flex mb-24p">
+          <DropdownInput
+            title="User Type"
+            name="user_type"
+            placeholder="User Type"
+            value={addInputsData?.user_type}
+            options={USER_TYPE}
+            onChange={(selectedOption) =>
+              handleChange(selectedOption, "user_type")
+            }
+            className="w-full"
+            validateSelf={false}
+          />
+        </div>
+        <div className="flex items-center mb-24p">
+          <DropdownInput
+            title="Issue Resolution Hub"
+            name="issue_resolution_hub"
+            placeholder="Issue Resolution Hub"
+            value={addInputsData?.issue_resolution_hub}
+            options={ISSUE_RESOLUTION_HUB}
+            onChange={(selectedOption) =>
+              handleChange(selectedOption, "issue_resolution_hub")
+            }
+            className={`w-full ${
+              addInputsData?.user_type?.value == 1 ? "disable" : ""
+            }`}
+            isDisabled={addInputsData?.user_type?.value == 1 ? true : false}
+            required={addInputsData?.user_type?.value == 3 ? true : false}
+            validateSelf={addInputsData?.user_type?.value == 3 ? true : false}
+            errorMessage={
+              addInputsData?.user_type?.value == 3
+                ? "Please select valid Issue Resolution Hub"
+                : ""
+            }
+            isMulti={true}
+            chips={true}
+          />
+        </div>
       </div>
       <div className="grid gap-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
         <SubmitBtn

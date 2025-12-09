@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn";
 import { apiCallPost } from "../../../../utils/api";
@@ -102,14 +102,15 @@ const AddAccountManager = ({
             </div>
           </div>
           <div className="px-24p pt-24p pb-4p relative">
-        
-            {selectedUser?.action?.edit_account_manage &&
-            <div className="p-12p bg-colorGreyLight/40 border border-colorGreyLight text-sm text-colorDarkGrey rounded-[4px] mb-24p">
+            {selectedUser?.action?.edit_account_manage && (
+              <div className="p-12p bg-colorGreyLight/40 border border-colorGreyLight text-sm text-colorDarkGrey rounded-[4px] mb-24p">
                 Current Account Manager:{" "}
                 <span className="font-bold text-colorLightBlack">
-                {selectedUser?.account_manager_name} - {selectedUser?.account_manager_id}
+                  {selectedUser?.account_manager_name} -{" "}
+                  {selectedUser?.account_manager_id}
                 </span>
-              </div>}
+              </div>
+            )}
 
             {userSearch && (
               <span
@@ -133,7 +134,7 @@ const AddAccountManager = ({
                     setUserSearch(true);
                   }}
                 />
-                <label>Select User</label>
+                <span>Select User</span>
                 <span
                   className={`${
                     userSearch ? `rotate-180` : ``

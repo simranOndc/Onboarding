@@ -1,13 +1,13 @@
-import React from "react";
 import { Link, matchPath, useLocation } from "react-router-dom";
 import { hideNavigation } from "../../../utils/common";
 import FacebookIcon from "../../icons/FacebookIcon";
 import InstagramIcon from "../../icons/InstagramIcon";
-import KooIcon from "../../icons/KooIcon";
+// import KooIcon from "../../icons/KooIcon";
 import LinkedinIcon from "../../icons/LinkedinIcon";
 import TwitterIcon from "../../icons/TwitterIcon";
 import YoutubeIcon from "../../icons/YoutubeIcon";
 import { FooterBox } from "./styled";
+import moment from "moment";
 
 const Footer = () => {
   // Function to hide navigation based on path pattern
@@ -17,7 +17,7 @@ const Footer = () => {
   };
   if (usePathPattern()) {
     // Hide footer based on path pattern
-    return false;
+    return <></>;
   }
 
   return (
@@ -39,7 +39,7 @@ const Footer = () => {
           </Link>
         </div>
         <div className="text-sm text-colorDarkGrey">
-          ONDC | Open Network for Digital Commerce © 2023
+          ONDC | Open Network for Digital Commerce © {moment().format("YYYY")}
         </div>
         <div className="social-icons flex gap-10p">
           <Link
@@ -60,12 +60,12 @@ const Footer = () => {
           <Link to="https://www.youtube.com/@ondc1300" target="_blank">
             <YoutubeIcon />
           </Link>
-          <Link
+          {/* <Link
             to="https://www.kooapp.com/profile/OpenNetworkForDigitalCommerce"
             target="_blank"
           >
             <KooIcon />
-          </Link>
+          </Link> */}
           <Link to="https://www.instagram.com/ondc_official/" target="_blank">
             <InstagramIcon />
           </Link>

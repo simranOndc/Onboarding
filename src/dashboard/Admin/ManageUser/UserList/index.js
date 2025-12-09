@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext } from "react";
 import Breadcrum from "../../../../common/breadCrum";
 import SearchField from "../../../../common/FormsFields/SearchField";
 import { apiCallPost } from "../../../../utils/api";
@@ -174,10 +174,9 @@ const ManageUserList = () => {
             </div>
             <div
               onClick={() => openFilterPopup()}
-              className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+              className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
             >
               <FilterIcon width="18" height="18" />
-              <span className="hidden md:inline-flex">Filter</span>
               {filterCount > 0 && (
                 <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                   {filterCount}

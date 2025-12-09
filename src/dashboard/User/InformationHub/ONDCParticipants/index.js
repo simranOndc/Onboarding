@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import FilterPopup from "../../../../common/FilterPopup";
 import FilterIcon from "../../../../common/icons/FilterIcon";
@@ -31,7 +31,7 @@ const ONDCParticipants = () => {
   const [pageNumber, setPageNumber] = useState(1);
   const [totalPages, setTotalPages] = useState("");
 
-  const userData = useSelector((state) => state?.userDetails?.user); // User data from Redux store
+  const userData = useSelector((state) => state?.userDetails?.user) || {}; // User data from Redux store
 
   // Fetch participant list when search or filters change
   useEffect(() => {
@@ -225,7 +225,7 @@ const ONDCParticipants = () => {
                     </>
                   );
                 })}
-                {charLength?.length > 30 && (
+                {(charLength?.length > 30 || data[item.key]?.length > 1) && (
                   <div
                     className=" cursor-pointer mt-8p text-colorDarkBlue text-sm font-bold"
                     onClick={() => {
@@ -337,10 +337,9 @@ const ONDCParticipants = () => {
                     <div className="relative">
                       <div
                         onClick={() => openFilterPopup()}
-                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                       >
                         <FilterIcon width="18" height="18" />
-                        <span className="hidden md:inline-flex">Filter</span>
                         {filterCount > 0 && (
                           <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                             {filterCount}

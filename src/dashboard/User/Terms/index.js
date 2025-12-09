@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import BackArrowIcon from "../../../common/icons/BackArrowIcon";
 import { termsCondition } from "./constant";

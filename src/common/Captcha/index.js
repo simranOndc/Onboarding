@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Captcha from "react-canvas-captcha";
 import TextInput from "../FormsFields/TextInput/TextInput";
 
@@ -29,6 +29,8 @@ const CanvasCaptcha = ({
       } else {
         setIsCaptchError(true);
       }
+    } else {
+      setIsCaptchError(true);
     }
   };
 

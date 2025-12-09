@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn/index";
@@ -140,6 +140,7 @@ const ClonePlanSetPopup = ({
           <div className="px-24p pt-4p pb-4p relative">
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Role Type"
                 name="role_type"
                 placeholder="Role Type"
                 value={createPlanData.role_id}
@@ -156,6 +157,7 @@ const ClonePlanSetPopup = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="Domain"
                 name="category"
                 placeholder="Domain"
                 value={createPlanData.category_id}
@@ -173,6 +175,7 @@ const ClonePlanSetPopup = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="Transaction Type"
                 name="transaction_type"
                 placeholder="Transaction Type"
                 value={createPlanData.transaction_type_id}
@@ -191,6 +194,7 @@ const ClonePlanSetPopup = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="API Version"
                 name="API_version"
                 placeholder="API Version"
                 value={createPlanData.api_version_id}

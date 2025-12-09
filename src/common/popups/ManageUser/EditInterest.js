@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiCallPost } from "../../../utils/api";
 import { isEmpty } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
@@ -154,6 +154,7 @@ const EditInterest = ({
           <div className="px-24p pt-24p pb-4p relative overflow-y-auto flex-auto">
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Role"
                 name="role"
                 placeholder="Role"
                 value={createDetails.role_id}
@@ -169,6 +170,7 @@ const EditInterest = ({
               />
 
               <DropdownInput
+                title="Domain"
                 name="category"
                 placeholder="Domain"
                 value={createDetails.category_id}
@@ -184,6 +186,7 @@ const EditInterest = ({
               />
 
               <DropdownInput
+                title="Transaction Type"
                 name="transaction_type"
                 placeholder="Transaction type"
                 value={createDetails.transaction_type_id}
@@ -198,6 +201,7 @@ const EditInterest = ({
                 required={true}
               />
               <DropdownInput
+                title="API Version"
                 name="api_version"
                 placeholder="API Version"
                 value={createDetails.api_version_id}
@@ -212,6 +216,7 @@ const EditInterest = ({
                 required={true}
               />
               <DropdownInput
+                title="Vertical Type"
                 name="vertical_type"
                 placeholder="Vertical Type"
                 value={createDetails.vertical_type}

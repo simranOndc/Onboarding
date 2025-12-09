@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../common/icons/CloseIcon";
@@ -151,6 +151,7 @@ const CreateCategoryPopup = ({
                 required={true}
               />
               <DropdownInput
+                title="Parent Domain"
                 name="parent_category_id"
                 placeholder="Parent Domain"
                 value={addCreateCategoryData.parent_category_id}
@@ -190,6 +191,7 @@ const CreateCategoryPopup = ({
               />
             </div>
             <DropdownInput
+              title="Status"
               name="status"
               placeholder="Status"
               value={addCreateCategoryData?.status}

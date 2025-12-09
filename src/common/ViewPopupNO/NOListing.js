@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import TableCrud from "../../common/tableCrud";
 import GetStreakColor from "../StreakColor";
 import { NetworkList } from "./styled";

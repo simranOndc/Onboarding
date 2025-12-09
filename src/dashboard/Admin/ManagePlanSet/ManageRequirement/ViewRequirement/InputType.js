@@ -1,6 +1,10 @@
-import React from "react";
 import {
   BETA_PROD_NO_DATA_STATUS,
+  CATALOGUE_REJECT,
+  CATALOGUE_SCORE,
+  CORE_LOG_VERIFICATION,
+  IGM_LOG_VERIFICATION,
+  PRAMAAN,
   PRE_PROD_NO_DATA,
   PRE_PROD_NO_DATA_STATUS,
   PRE_PROD_REGISTRY,
@@ -8,6 +12,7 @@ import {
   PROD_NO_DATA,
   PROD_REGISTRY,
   PROD_SUBS_ID,
+  RSF_LOG_VERIFICATION,
   STAG_REGISTRY,
   STAG_SUBS_ID,
 } from "../constant";
@@ -71,6 +76,24 @@ const InputType = ({ lists }) => {
             break;
           case 17:
             type = BETA_PROD_NO_DATA_STATUS;
+            break;
+          case 18:
+            type = PRAMAAN;
+            break;
+          case 19:
+            type = CORE_LOG_VERIFICATION;
+            break;
+          case 20:
+            type = IGM_LOG_VERIFICATION;
+            break;
+          case 21:
+            type = RSF_LOG_VERIFICATION;
+            break;
+          case 22:
+            type = CATALOGUE_REJECT;
+            break;
+          case 23:
+            type = CATALOGUE_SCORE;
             break;
         }
         return (

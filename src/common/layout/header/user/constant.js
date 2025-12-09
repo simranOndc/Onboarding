@@ -1,9 +1,8 @@
-import { getCookie } from "../../../../common/CookieUtil";
-const ticket_URL = process.env.REACT_APP_TICKET_BASE_URL;
+// const ticket_URL = process.env.REACT_APP_TICKET_BASE_URL;
 export const headerJSON = [
   {
     name: "Home",
-    route: "/",
+    route: "/home",
     selected: true,
   },
   {
@@ -20,7 +19,7 @@ export const headerJSON = [
         route: "/manage-user",
       },
       {
-        name: "Manage Service Providers",
+        name: "Manage TSP",
         route: "/service-provider",
       },
       {
@@ -34,17 +33,17 @@ export const headerJSON = [
     selected: true,
     route: "/integration-create-plan",
   },
-  {
-    name: "Compliances",
-    selected: false,
-    menuOpen: false,
-    subMenu: [
-      {
-        name: "Compliance Dashboard",
-        route: "/manage-compliances",
-      },
-    ],
-  },
+  // {
+  //   name: "Compliances",
+  //   selected: false,
+  //   menuOpen: false,
+  //   subMenu: [
+  //     {
+  //       name: "Compliance Dashboard",
+  //       route: "/manage-compliances",
+  //     },
+  //   ],
+  // },
   {
     name: "Operational Excellence",
     selected: false,
@@ -54,18 +53,22 @@ export const headerJSON = [
         name: "Dashboard",
         route: "/ops-exce-dashboard",
       },
-      {
-        name: "Manage Offers",
-        route: "/manage-offer",
-      },
+      // {
+      //   name: "Manage Offers",
+      //   route: "/manage-offer",
+      // },
       {
         name: "Operational Activity",
         route: "/operational-activity",
       },
+      {
+        name: "Compliance Dashboard",
+        route: "/manage-compliances",
+      },
     ],
   },
   {
-    name: "Information Hub",
+    name: "Search on Network",
     selected: false,
     menuOpen: false,
     subMenu: [
@@ -74,42 +77,49 @@ export const headerJSON = [
         route: "/ondc-participant-details",
       },
       {
-        name: "Declarations",
+        name: "Declarations and KYC",
         route: "/declarations",
       },
-      {
-        name: "Offers",
-        route: "/offers",
-      },
       // {
-      //   name: "Sellers who want to join",
-      //   route: "/merchants-paticipants",
+      //   name: "Offers",
+      //   route: "/offers",
       // },
+      {
+        name: "Sellers who want to join",
+        route: "/merchants-paticipants",
+      },
     ],
   },
+  // {
+  //   name: "Tickets",
+  //   selected: false,
+  //   menuOpen: false,
+  //   subMenu: [
+  //     {
+  //       name: "Create Ticket",
+  //       route: "/create-ticket",
+  //     },
+  //     {
+  //       name: "My Tickets",
+  //       route: `${ticket_URL}/en/customer/login?token=${getCookie(
+  //         "uv_desk_token"
+  //       )}`,
+  //       target: "_blank",
+  //     },
+  //     {
+  //       name: "My Assigned Tickets",
+  //       route: `${ticket_URL}/en/member/login?token=${getCookie(
+  //         "uv_desk_token"
+  //       )}`,
+  //       target: "_blank",
+  //     },
+  //   ],
+  // },
   {
-    name: "Tickets",
-    selected: false,
-    menuOpen: false,
-    subMenu: [
-      {
-        name: "Create Ticket",
-        route: "/create-ticket",
-      },
-      {
-        name: "My Tickets",
-        route: `${ticket_URL}/en/customer/login?token=${getCookie(
-          "uv_desk_token"
-        )}`,
-        target: "_blank",
-      },
-      {
-        name: "My Assigned Tickets",
-        route: `${ticket_URL}/en/member/login?token=${getCookie(
-          "uv_desk_token"
-        )}`,
-        target: "_blank",
-      },
-    ],
+    name: "Issue Resolution Hub",
+    selected: true,
+    route: "/issues",
   },
 ];
+
+export const unsavedChangesRoutes = ["/admin/issue-form", "/view-issues"];

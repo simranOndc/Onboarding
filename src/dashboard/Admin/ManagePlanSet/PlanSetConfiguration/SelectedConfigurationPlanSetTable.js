@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DeleteIconOutline from "../../../../common/icons/DeleteIconOutline";
 import EyeShow from "../../../../common/icons/EyeShow";
 import MoreIcon from "../../../../common/icons/MoreIcon";
@@ -92,7 +92,7 @@ const SelectedConfigurationPlanSetTable = ({
     },
     {
       name: "Seq.",
-      selector: (data, index) => index + 1,
+      selector: (data) => data.list_sequence_number,
     },
     {
       name: "Actions",

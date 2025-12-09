@@ -1,17 +1,19 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import { PermissionContext } from "../../../context/roleAccessPermissions/accessContext";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
 import AddUsers from "./AddUsers";
 import UserList from "./UserList";
+import { ISSUE_RESOLUTION_HUB } from "../../../utils/common";
 
 const initialAddData = {
   first_name: "",
   last_name: "",
   email: "",
   mobile: "",
-  is_representative_user: false,
+  user_type: { value: 1, label: "Admin" },
+  issue_resolution_hub: ISSUE_RESOLUTION_HUB,
 };
 
 const Users = () => {
@@ -22,15 +24,31 @@ const Users = () => {
   const accessPermissions =
     useContext(PermissionContext)?.accessPermissions?.["manage-user"]?.addUser;
   const isAddUser = +accessPermissions === 1 ? false : true;
-  // useEffect(() => {
-  // getData();
-  // }, []);
 
   const addUser = async (data) => {
     const payload = {
-      ...data,
-      is_representative_user: data.is_representative_user ? 1 : 0,
+      first_name: data.first_name,
+      last_name: data.last_name,
+      email: data.email,
+      mobile: data.mobile,
+      user_type: data.user_type.value,
+      is_ondc_issue_manager: data?.issue_resolution_hub?.find(
+        (item) => item?.value == "ondc_issues"
+      )
+        ? 1
+        : 0,
+      is_np_issue_manager: data?.issue_resolution_hub?.find(
+        (item) => item?.value == "participant_issues"
+      )
+        ? 1
+        : 0,
+      is_dc_issue_manager: data?.issue_resolution_hub?.find(
+        (item) => item?.value == "direct_customer_issues"
+      )
+        ? 1
+        : 0,
     };
+
     const res = await apiCallPost(URLS.POST_MANAGE_ADD_USER, payload, true);
     if (res?.data?.status === "success") {
       getData();
@@ -59,7 +77,11 @@ const Users = () => {
         </div>
       ) : null}
       <div className="rounded-[20px] p-14p md:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite">
-        <UserList userTableData={userTableData} getData={getData} />
+        <UserList
+          userTableData={userTableData}
+          getData={getData}
+          setUserTableData={setUserTableData}
+        />
       </div>
       {showMsg && (
         <ToastSucessMsg

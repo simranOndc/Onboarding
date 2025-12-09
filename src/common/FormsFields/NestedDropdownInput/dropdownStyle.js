@@ -12,6 +12,7 @@ export const NestedDropdown = styled.div`
     pointer-events: none;
   }
   .nested-val-box {
+    margin-top: 3px;
     position: absolute;
     top: 44px;
     left: 0;

@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import swal from "sweetalert";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
@@ -106,26 +106,23 @@ const CompliancesPlan = ({ tableData = {}, getData, dataSet, tabsData }) => {
             item.obligations[parentIndex].responses[index].response_options =
               getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.obligations[parentIndex].responses[index].response_options =
-                {
-                  file: value,
-                  uploaded_path: value,
-                  name: value?.name,
-                  size: value?.size,
-                  filetype: "",
-                };
-            } else {
-              item.obligations[parentIndex].responses[index].response_options =
-                {};
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.obligations[parentIndex].responses[index].response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
-            item.obligations[parentIndex].responses[index].response_options = [
-              value,
-            ];
+            item.obligations[parentIndex].responses[index].response_options =
+              {};
           }
+        } else {
+          item.obligations[parentIndex].responses[index].response_options = [
+            value,
+          ];
         }
       }
     });
@@ -244,6 +241,7 @@ const CompliancesPlan = ({ tableData = {}, getData, dataSet, tabsData }) => {
       return (
         <div className="flex w-full">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { apiCallPost } from "../../utils/api";
 import { isEmpty, passwordPattern } from "../../utils/common";
@@ -6,7 +6,6 @@ import { URLS } from "../../utils/endpoints";
 import CanvasCaptcha from "../Captcha";
 import TextInput from "../FormsFields/TextInput/TextInput";
 import { ToastSucessMsg } from "../ToastMessages";
-import MailTo from "../mailTo";
 import SubmitBtn from "../submitBtn";
 import { tailwindClass } from "./tailwindClasses";
 
@@ -230,11 +229,16 @@ const ForgotPassword = () => {
             />
           </div>
           <div className={`${tailwindClass.signup_footer}`}>
-            For problems related to login, please reach out to <br /> us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org "
-              label="portal-support@ondc.org "
-            />
+            For problems related to login, please&nbsp;{" "}
+            <a
+              target="_blank"
+              className="font-bold text-[#00aeef]"
+              rel="noreferrer"
+              href="http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+            >
+              click here
+            </a>{" "}
+            to request support.
           </div>
         </div>
       </div>

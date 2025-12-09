@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 
@@ -167,7 +167,7 @@ const CreateMapping = ({
           if (editMode && valueReset == 1) {
             selectedData?.obligations.map((item) => {
               if (item?.stage == data?.stage) {
-                options?.map((itemInner) => {
+                options?.forEach((itemInner) => {
                   if (itemInner?.value == item.obligation_id) {
                     selectedOption.label = itemInner.label;
                     selectedOption.value = itemInner.value;
@@ -280,6 +280,7 @@ const CreateMapping = ({
           <div className="px-24p pt-12p pb-4p relative overflow-y-auto flex-auto">
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
               <DropdownInput
+                title="Role Type"
                 name="status_type"
                 placeholder="Role Type"
                 value={createPlanData.role_id}
@@ -296,6 +297,7 @@ const CreateMapping = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="Domain"
                 name="status_type"
                 placeholder="Domain"
                 value={createPlanData.domain}
@@ -313,6 +315,7 @@ const CreateMapping = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="Transaction Type"
                 name="status_type"
                 placeholder="Transaction Type"
                 value={createPlanData.transaction_type_id}
@@ -331,6 +334,7 @@ const CreateMapping = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="API Version"
                 name="status_type"
                 placeholder="API Version"
                 value={createPlanData.api_version_id}
@@ -347,6 +351,7 @@ const CreateMapping = ({
                 validateSelf={true}
               />
               <DropdownInput
+                title="Registry Mapping Status"
                 name="status_type"
                 placeholder="Registry Mapping Status"
                 value={createPlanData.status}
@@ -367,6 +372,7 @@ const CreateMapping = ({
             {requirementData?.requirments?.map((data, key) => (
               <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p " key={key}>
                 <DropdownInput
+                  title={`${data?.stage_name} Requirement ID`}
                   name="requirementID"
                   placeholder={`${data?.stage_name} Requirement ID`}
                   value={data.selectedOption}

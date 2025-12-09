@@ -5,7 +5,7 @@ export const routes = [
   { path: "/admin/manage-resource", name: "Others" },
   { path: "/admin/manage-np-profile", name: "InfoHub" },
   { path: "/admin/view-interests-user", name: "Manage Integrations" },
-  { path: "/admin/view-declarations", name: "InfoHub" },
+  { path: "/admin/view-declarations", name: "Manage Integrations" },
   { path: "/admin/verify-requirement", name: "Verify Requirements" },
   { path: "/admin/verify-requirement-panel", name: "Verify Requirements" },
   { path: "/admin/verify-compliances-dashboard", name: "Verify Requirements" },

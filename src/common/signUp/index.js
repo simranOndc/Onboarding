@@ -1,18 +1,26 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import { login } from "../../redux/login/loginSlice";
 import { user } from "../../redux/userDetails/userSlice";
 import { apiCallPost } from "../../utils/api";
-import { emailPattern, isValidMob, passwordPattern } from "../../utils/common";
+import {
+  emailPattern,
+  INDIAN_CODE_LABEL,
+  INDIAN_MOBILE_CODE,
+  isEmpty,
+  isValidMob,
+  passwordPattern,
+} from "../../utils/common";
 import { URLS } from "../../utils/endpoints";
 import CanvasCaptcha from "../Captcha";
 import { setCookie } from "../CookieUtil";
 import TextInput from "../FormsFields/TextInput/TextInput";
 import ArrowRightAlt from "../icons/ArrowRightAlt";
 import TickIcon from "../icons/TickIcon";
+import InternationalMobile from "../InternationalMobile";
 import SlickSlider from "../login/slider";
 import MailTo from "../mailTo";
 import OtpInputs from "../otpInput/OtpInput";
@@ -32,7 +40,7 @@ const SignUp = () => {
     confirm_password: "",
   };
   const isLogin = useSelector((state) => state?.isLogin?.isLogin); //  check if user is logged in
-  const userData = useSelector((state) => state.userDetails.user); // get user details
+  const userData = useSelector((state) => state?.userDetails?.user) || {}; // get user details
 
   const navigate = useNavigate(); // navigate to different routes
   const dispatch = useDispatch(); // dispatch actions
@@ -65,6 +73,18 @@ const SignUp = () => {
 
   const [googleSsoAlert, setGoogleSsoAlert] = useState(""); // google sso alert
   const [showAlert, setShowAlert] = useState(false); // show alert
+  const [countryCode, setCountryCode] = useState({
+    label: `${INDIAN_CODE_LABEL} ${INDIAN_MOBILE_CODE}`,
+    value: INDIAN_MOBILE_CODE,
+  });
+
+  useEffect(() => {
+    if (countryCode?.value != INDIAN_MOBILE_CODE) {
+      const tempData = { ...vefData };
+      tempData.mobileVerified = true;
+      setVefData(tempData);
+    }
+  }, [countryCode]);
 
   useEffect(() => {
     // check if mobile otp value is greater than 5
@@ -85,7 +105,7 @@ const SignUp = () => {
   // check if user is logged in and redirect to respective routes
   useEffect(() => {
     if (isLogin && !userData.is_admin) {
-      navigate("/");
+      navigate("/home");
     }
     if (isLogin && userData.is_admin) {
       navigate("/admin");
@@ -259,11 +279,11 @@ const SignUp = () => {
 
   // check for errors in form fields
   const checkErrors = () => {
-    let localErr = true;
+    let localErr = false;
     if (
       !loginData?.first_name ||
       !loginData?.last_name ||
-      !isValidMob(loginData?.mobile) ||
+      isEmpty(loginData?.mobile) ||
       !emailPattern.test(loginData?.mail) ||
       !loginData?.password ||
       !passwordPattern.test(loginData?.password) ||
@@ -271,10 +291,18 @@ const SignUp = () => {
       loginData?.password !== loginData?.confirm_password
     ) {
       localErr = true;
-    } else {
-      localErr = false;
     }
-    if (isValidMob(loginData?.mobile) && !vefData.mobileVerified) {
+    if (
+      countryCode?.value === INDIAN_MOBILE_CODE &&
+      !isValidMob(loginData?.mobile)
+    ) {
+      localErr = true;
+    }
+    if (
+      countryCode?.value === INDIAN_MOBILE_CODE &&
+      isValidMob(loginData?.mobile) &&
+      !vefData.mobileVerified
+    ) {
       localErr = true;
       swal({
         text: "Please verify mobile",
@@ -315,6 +343,7 @@ const SignUp = () => {
         email: loginData?.mail?.toLowerCase(),
         password: loginData?.password?.trim(),
         confirm_password: loginData?.confirm_password,
+        mobile_country_code: String(countryCode?.value),
       };
       const data = await apiCallPost(URLS.POST_SIGNUP, payload, false);
       if (data?.data?.data?.token) {
@@ -344,13 +373,20 @@ const SignUp = () => {
     if (
       !loginData?.first_name ||
       !loginData?.last_name ||
-      !isValidMob(loginData?.mobile) ||
+      // !isValidMob(loginData?.mobile) ||
+      isEmpty(loginData?.mobile) ||
       !emailPattern.test(loginData?.mail) ||
       !loginData?.password ||
       !passwordPattern.test(loginData?.password) ||
       !loginData?.confirm_password ||
       loginData?.password !== loginData?.confirm_password ||
       isCaptchError
+    ) {
+      isValid = false;
+    }
+    if (
+      countryCode?.value == INDIAN_MOBILE_CODE &&
+      !isValidMob(loginData?.mobile)
     ) {
       isValid = false;
     }
@@ -480,33 +516,13 @@ const SignUp = () => {
               )}
             </div>
             <div className="form_row relative mobileField">
-              <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
-                <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
-                  <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-                    IND
-                  </span>
-                  +91
-                </li>
-              </ul>
-              <TextInput
-                type={"text"}
-                label="Mobile Number "
-                name="mobile"
-                validationType="mobile"
-                value={loginData?.mobile}
-                onChange={(e) => {
-                  if (
-                    e.target.value.length <= 10 &&
-                    (/^\d+$/.test(e.target.value) || !e.target.value)
-                  ) {
-                    handleLogin(e);
-                  }
-                }}
-                errorMessage="Please enter valid mobile"
-                className="padding-right-9 mobileNoInput"
-                required={true}
+              <InternationalMobile
+                loginData={loginData}
+                handleLogin={handleLogin}
+                countryCode={countryCode}
+                setCountryCode={setCountryCode}
               />
-              {vefData.mobileBtn ? (
+              {countryCode.value == INDIAN_MOBILE_CODE && vefData.mobileBtn ? (
                 <div
                   className={`${tailwindClass.signup_otp} ${
                     mobClickNone && "pointer-events-none"
@@ -631,16 +647,23 @@ const SignUp = () => {
             <p className="text-center mt-20p">
               <span>Already have an account -</span>
               <span className={`${tailwindClass.signup_signIn_link}`}>
-                <Link to="/"> Sign-In</Link>
+                <Link to="/home"> Sign-In</Link>
               </span>
             </p>
           </div>
-          <div className={`${tailwindClass.signup_footer} md:block`}>
-            For problems related to login, please reach out to <br /> us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org"
-              label="portal-support@ondc.org"
-            />
+          <div
+            className={`${tailwindClass.signup_footer} md:block mb-auto !justify-self-start`}
+          >
+            For problems related to login, please{" "}
+            <a
+              className="font-bold text-[#00aeef]"
+              target="_blank"
+              rel="noreferrer"
+              href=" http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+            >
+              click here
+            </a>{" "}
+            to request support.
           </div>
         </div>
       </div>

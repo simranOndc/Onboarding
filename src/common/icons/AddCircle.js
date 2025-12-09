@@ -1,5 +1,3 @@
-import React from "react";
-
 const AddCircle = (props) => {
   return (
     <svg width={props?.width || 25}

@@ -16,23 +16,25 @@ export const NpMailList = styled.div`
     div[class*="rdt_TableRow"] {
     cursor: pointer;
   }
+  // .crud_tbale.np-mailList
+  //   div[class*="rdt_TableHeadRow"]
+  //   > div[data-column-id="1"] {
+  //   background-color: #f9f9f9;
+  //   min-width: 90px; 
+  //   max-width: 100px;
+  // }
   .crud_tbale.np-mailList
     div[class*="rdt_TableHeadRow"]
     > div[data-column-id="1"] {
     background-color: #f9f9f9;
     min-width: 90px;
-    max-width: 100px;
-  }
-  .crud_tbale.np-mailList
-    div[class*="rdt_TableHeadRow"]
-    > div[data-column-id="1"]
-    .crud_tbale.np-mailList
-    div[id*="cell-1"] {
-    background-color: #fff;
-    min-width: 90px;
-    max-width: 100px;
+    max-width: 200px;
   }
 
+  .crud_tbale div[class*="_TableRow"] div:first-child {
+      min-width: 90px;
+    max-width: 200px;
+  }
   .crud_tbale.np-mailList div[id*="cell-1"] > div,
   .crud_tbale.np-mailList div[id*="cell-11"] > div {
     display: block;
@@ -48,7 +50,7 @@ export const NpMailList = styled.div`
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(2) {
     min-width: 120px;
-    max-width: 150px;
+    max-width: 250px;
   }
   .crud_tbale.np-mailList
     div[class*="_TableHeadRow"]

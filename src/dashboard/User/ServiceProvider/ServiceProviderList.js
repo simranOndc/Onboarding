@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import SearchField from "../../../common/FormsFields/SearchField";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
@@ -490,6 +490,7 @@ const ServiceProviderList = ({ filterDropdown }) => {
             </div>
             <div className="px-24p pt-10p overflow-y-auto flex-auto">
               <DropdownInput
+                title="Alliance Status"
                 name="allianceStatus"
                 placeholder="Alliance Status"
                 value={optionRenderer(statusField)}
@@ -500,6 +501,7 @@ const ServiceProviderList = ({ filterDropdown }) => {
                 chips={true}
               />
               <DropdownInput
+                title="SP Type"
                 name="SPType"
                 placeholder="SP Type"
                 value={optionRenderer(spType)}
@@ -538,7 +540,7 @@ const ServiceProviderList = ({ filterDropdown }) => {
     <>
       <div className="flex justify-between items-center text-base text-colorLightBlack flex-wrap">
         <span className="font-bold block md:inline-block mb-1 md:mb-0 leading-3 md:leading-1.5">
-          Service Provider (SP) List
+          Technology Service Provider (TSP) List
         </span>
         <div className="flex relative w-full md:w-auto">
           <div className="flex flex-col relative w-full md:w-auto">
@@ -552,10 +554,9 @@ const ServiceProviderList = ({ filterDropdown }) => {
           </div>
           <div
             onClick={handleSPFilter}
-            className="rounded-lg border border-colorDarkGrey/20 ml-12p min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
+            className="rounded-lg border border-colorDarkGrey/20 ml-12p flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
           >
             <FilterIcon />
-            Filter{" "}
             {filterLength > 0 && (
               <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                 {filterLength}
@@ -587,10 +588,10 @@ const ServiceProviderList = ({ filterDropdown }) => {
         ) : (
           <div className="text-center py-7">
             <div className="font-bold text-md text-colorDarkBlack">
-              No Service Provider Mapped!
+              No Technology Service Provider (TSP) Mapped!
             </div>
             <p className="text-sm text-colorDarkGrey mt-4p">
-              Please map to see service providers listed here.
+              Please map to see TSP listed here.
             </p>
           </div>
         )}

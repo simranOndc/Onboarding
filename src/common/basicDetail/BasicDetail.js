@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiCallPost } from "../../utils/api";
 import { URLS } from "../../utils/endpoints";
 import SlickSlider from "../login/slider";
 import MailTo from "../mailTo";
+import DomainDetails from "./DomainDetails";
 import FirstScreen from "./FirstScreen";
 import RoleDescription from "./RoleDescription";
 import RoleWizard from "./RoleWizard";
@@ -15,11 +16,13 @@ import { tailwindClass } from "./tailwindClasses";
 // Component for gathering basic details during signup process
 const BasicDetail = () => {
   const navigate = useNavigate();
+  const formDisplay = ["step-1", "step-2", "step-3", "step-4", "step-5"];
+
   // State variables for managing form steps and user info
   const [formStep, setFormStep] = useState(1);
   const [infoDetals, setInfoDetals] = useState();
   const [storeId, setStoreId] = useState([]); // State for storing selected role IDs
-
+  const [domainDropDown, setDomainDropDown] = useState({});
   const [openRoleDesc, setOpenRoleDesc] = useState(false);
 
   // Fetch basic user information on component mount
@@ -31,7 +34,7 @@ const BasicDetail = () => {
     const res = await apiCallPost(URLS.GET_BASIC_INFO_DETAILS, {}, true); // API call to fetch basic info
     if (res?.status === 200 && res?.data?.data) {
       const currentStep = res?.data?.data?.current_step;
-      if (currentStep >= 3) return navigate("/"); // Redirect if already completed signup
+      if (currentStep >= 4) return navigate("/home"); // Redirect if already completed signup
       setInfoDetals(res?.data?.data); // Update user info
       setFormStep(currentStep || 1); // Update form step
     }
@@ -55,9 +58,9 @@ const BasicDetail = () => {
 
   return (
     <BasicInfoBox className="container-fluid BasicInfoWrapper">
-      <div className={`${formStep == 3 ? Rolewizard_main : Signup_wrapper}`}>
-        <div className={`${formStep == 3 ? Rolewizard_left : Signup_left}`}>
-          {formStep == 3 ? (
+      <div className={`${formStep == 4 ? Rolewizard_main : Signup_wrapper}`}>
+        <div className={`${formStep == 4 ? Rolewizard_left : Signup_left}`}>
+          {formStep == 4 ? (
             <RoleWizard
               getRoles={getRoles}
               storeId={storeId}
@@ -73,33 +76,38 @@ const BasicDetail = () => {
             </>
           )}
         </div>
-        <div className={`${formStep == 3 ? Rolewizard_right : Signup_right}`}>
+        <div className={`${formStep == 4 ? Rolewizard_right : Signup_right}`}>
           <div className="mx-auto mb-10p w-full xl:max-w-[85%] lg:max-w-full px-20p md:pl-0 md:pr-24p">
             {!openRoleDesc ? (
               <div
                 className={`mx-auto flex w-full max-w-[470px] duration-150  flex-col ${
-                  formStep == 1 ? "step-1" : formStep == 2 ? "step-2" : "step-3"
+                  formDisplay[formStep - 1]
                 }`}
               >
                 <FirstScreen
                   setFormStep={setFormStep}
                   info_1={infoDetals?.info_1}
                   setInfoDetals={setInfoDetals}
+                  setDomainDropDown={setDomainDropDown}
                 />
                 <SecondScreen
                   setFormStep={setFormStep}
                   info_2={infoDetals?.info_2}
                   formStep={formStep}
-                  getBasicInfo={getBasicInfo}
                   setInfoDetals={setInfoDetals}
                 />
                 <ThirdScreen
                   setFormStep={setFormStep}
-                  info_3={infoDetals?.info_3}
+                  info_4={infoDetals?.info_4}
                   setOpenRoleDesc={setOpenRoleDesc}
-                  getBasicInfo={getBasicInfo}
                   storeId={storeId}
                   setStoreId={setStoreId}
+                />
+                <DomainDetails
+                  domainDropDown={domainDropDown}
+                  info_3={infoDetals?.info_3}
+                  setFormStep={setFormStep}
+                  setInfoDetals={setInfoDetals}
                 />
               </div>
             ) : (
@@ -107,12 +115,16 @@ const BasicDetail = () => {
             )}
           </div>
           <div className={`${tailwindClass.signup_footer}`}>
-            For problems related to login, please reach out to <br /> us at
-            &nbsp;
-            <MailTo
-              mail="portal-support@ondc.org"
-              label="portal-support@ondc.org"
-            />
+            For problems related to login, please{" "}
+            <a
+              className="font-bold text-[#00aeef]"
+              target="_blank"
+              rel="noreferrer"
+              href=" http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+            >
+              click here
+            </a>{" "}
+            to request support.
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import StepBar from "../../../common/StepBar";
 import BackArrowIcon from "../../../common/icons/BackArrowIcon";

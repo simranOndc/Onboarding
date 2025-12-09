@@ -1,9 +1,10 @@
 import styled from "styled-components";
 
 export const DatePickerStyle = styled.div`
-  &.ondc-error { 
+  margin-bottom: 24px;
+  &.ondc-error {
     input {
-      border: 1px solid rgba(225,46,46,1);
+      border: 1px solid rgba(225, 46, 46, 1);
     }
   }
   input {

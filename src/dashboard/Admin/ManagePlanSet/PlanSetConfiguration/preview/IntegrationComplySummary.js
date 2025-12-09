@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import TableCrud from "../../../../../common/tableCrud";
 
 const IntegrationComplySummary = ({ summeryTable, changeTab, metaData }) => {

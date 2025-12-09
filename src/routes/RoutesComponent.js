@@ -1,21 +1,68 @@
-import React, { Suspense, lazy } from "react";
+import { Suspense, lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import SellerDetails from "../common/MarchantRegister/SellerDetails";
-import ManageMerchantProfile from "../dashboard/Admin/ManageMerchantProfile";
-import ManageNpProfile from "../dashboard/Admin/ManageNpProfile";
-import OperationalActivity from "../dashboard/Admin/ManageOpsExcellence/OperationalActivity";
-import OperationalRequirement from "../dashboard/Admin/ManageOpsExcellence/OperationalActivity/OperationalRequirement";
-import OperationalConfig from "../dashboard/Admin/ManageOpsExcellence/OperationalConfig";
-import ViewOffers from "../dashboard/Admin/ManageOpsExcellence/ViewOffers";
-import ManageProfileDetails from "../dashboard/Admin/ManageProfileDetails";
-import ViewInterestUser from "../dashboard/Admin/ManageProfileDetails/ViewInterestUser";
-import ViewDeclarations from "../dashboard/Admin/ViewDeclarations";
-import Declarations from "../dashboard/User/Declarations";
-import InfoHub from "../dashboard/User/InformationHub";
-// import MerchantsPaticipants from "../dashboard/User/InformationHub/MerchantsPaticipants";
-import ONDCParticipants from "../dashboard/User/InformationHub/ONDCParticipants";
-import ManageNpClient from "../dashboard/User/ManageNpClient";
-import OpsExceDashboardNP from "../dashboard/User/OpsExceDashboard";
+import LoginV2 from "../common/login-v2";
+const GuestRaiseRequest = lazy(() =>
+  import(
+    "../dashboard/CommonDashboard/guest-support-request/guest-raise-request"
+  )
+);
+const GuestRaiseAddMore = lazy(() =>
+  import(
+    "../dashboard/CommonDashboard/guest-support-request/guest-raise-add-more"
+  )
+);
+
+const SellerDetails = lazy(() =>
+  import("../common/MarchantRegister/SellerDetails")
+);
+const ManageMerchantProfile = lazy(() =>
+  import("../dashboard/Admin/ManageMerchantProfile")
+);
+const ManageNpProfile = lazy(() =>
+  import("../dashboard/Admin/ManageNpProfile")
+);
+const OperationalActivity = lazy(() =>
+  import("../dashboard/Admin/ManageOpsExcellence/OperationalActivity")
+);
+const OperationalRequirement = lazy(() =>
+  import(
+    "../dashboard/Admin/ManageOpsExcellence/OperationalActivity/OperationalRequirement"
+  )
+);
+const OperationalConfig = lazy(() =>
+  import("../dashboard/Admin/ManageOpsExcellence/OperationalConfig")
+);
+const ViewOffers = lazy(() =>
+  import("../dashboard/Admin/ManageOpsExcellence/ViewOffers")
+);
+const ManageProfileDetails = lazy(() =>
+  import("../dashboard/Admin/ManageProfileDetails")
+);
+const ViewInterestUser = lazy(() =>
+  import("../dashboard/Admin/ManageProfileDetails/ViewInterestUser")
+);
+const ViewDeclarations = lazy(() =>
+  import("../dashboard/Admin/ViewDeclarations")
+);
+const IssuesSection = lazy(() => import("../dashboard/CommonDashboard/Issues"));
+const ViewIssues = lazy(() =>
+  import("../dashboard/CommonDashboard/Issues/ViewIssues")
+);
+const Declarations = lazy(() => import("../dashboard/User/Declarations"));
+// const InfoHub = lazy(() => import("../dashboard/User/InformationHub"));
+const MerchantsPaticipants = lazy(() =>
+  import("../dashboard/User/InformationHub/MerchantsPaticipants")
+);
+const ONDCParticipants = lazy(() =>
+  import("../dashboard/User/InformationHub/ONDCParticipants")
+);
+const ManageNpClient = lazy(() => import("../dashboard/User/ManageNpClient"));
+const NewIssue = lazy(() =>
+  import("../dashboard/CommonDashboard/Issues/NewIssue")
+);
+const OpsExceDashboardNP = lazy(() =>
+  import("../dashboard/User/OpsExceDashboard")
+);
 const ChangePassword = lazy(() => import("../common/ChangePassword"));
 const ForgotPassword = lazy(() => import("../common/ForgotPassword"));
 const FortgotComp = lazy(() => import("../common/ForgotPassword/fortgotComp"));
@@ -25,7 +72,7 @@ const SetPassword = lazy(() => import("../common/SetPassword"));
 const SuccessfullSignUp = lazy(() => import("../common/SuccessfullSignUp"));
 const BasicDetail = lazy(() => import("../common/basicDetail/BasicDetail"));
 const Login = lazy(() => import("../common/login"));
-const SignUp = lazy(() => import("../common/signUp"));
+// const SignUp = lazy(() => import("../common/signUp"));
 const Welcome = lazy(() => import("../common/welcome"));
 const DemoRequest = lazy(() =>
   import("../dashboard/Admin/DemoRequest/DemoRequest")
@@ -94,25 +141,17 @@ const EnvirornmentAccessRequest = lazy(() =>
 const Help = lazy(() => import("../dashboard/User/Help"));
 const CreateTicket = lazy(() => import("../dashboard/User/Help/CreateTicket"));
 const HomePage = lazy(() => import("../dashboard/User/Home"));
-// const SubmitInterest = lazy(() =>
-//   import("../dashboard/User/Integration/SubmitInterest")
-// );
-// const IntegrationJourneyComply = lazy(() =>
-//   import(
-//     "../dashboard/User/IntegrationCreatePlan/Comply/IntegrationJourneyComply"
-//   )
-// );
 const IntegrationJourneyCreatePlan = lazy(() =>
   import("../dashboard/User/IntegrationCreatePlan/IntegrationJourneyCreatePlan")
 );
 const IntegrationCreatePlan = lazy(() =>
   import("../dashboard/User/IntegrationCreatePlan/index")
 );
-const ManageOffer = lazy(() => import("../dashboard/User/ManageOffer"));
+// const ManageOffer = lazy(() => import("../dashboard/User/ManageOffer"));
 const ManageUser = lazy(() =>
   import("../dashboard/User/ManageUser/ManageUser")
 );
-const MessagesSection = lazy(() => import("../dashboard/User/MessagesSection"));
+// const MessagesSection = lazy(() => import("../dashboard/User/MessagesSection"));
 
 const OperationsPerformance = lazy(() =>
   import("../dashboard/User/OperationsPerformance")
@@ -179,10 +218,24 @@ const NotificationInbox = lazy(() =>
   import("../common/NotificationMessage/NotificationInbox")
 );
 
-import OpsExceDashboardAdmin from "../dashboard/Admin/ManageOpsExcellence/OpsExceDashboard";
-import OperationalRequirementOps from "../dashboard/Admin/ManageOpsExcellence/OpsExceDashboard/OperationalRequirement";
-import ViewNetworkParticipant from "../dashboard/Admin/ManageOpsExcellence/OpsExceDashboard/View";
-import IntegrationJourney from "../dashboard/User/IntegrationJourney";
+const OpsExceDashboardAdmin = lazy(() =>
+  import("../dashboard/Admin/ManageOpsExcellence/OpsExceDashboard")
+);
+const OperationalRequirementOps = lazy(() =>
+  import(
+    "../dashboard/Admin/ManageOpsExcellence/OpsExceDashboard/OperationalRequirement"
+  )
+);
+const ViewNetworkParticipant = lazy(() =>
+  import("../dashboard/Admin/ManageOpsExcellence/OpsExceDashboard/View")
+);
+const IntegrationJourney = lazy(() =>
+  import("../dashboard/User/IntegrationJourney")
+);
+const Landing = lazy(() => import("../Landing"));
+const Survey = lazy(() => import("../common/Survey"));
+import SelectOrganisation from "../common/SelectOrganisation";
+
 const RoutesComponent = () => {
   return (
     // <AccessState>
@@ -192,7 +245,9 @@ const RoutesComponent = () => {
         <Route path="/404" element={<PageNotFound />} />
         <Route path="*" element={<Navigate to="/404" />} />{" "}
         {/* 404 Not found */}
+        <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
+        <Route path="/survey" element={<Survey />} />
         <Route
           path="/successfull-signup"
           element={
@@ -221,7 +276,7 @@ const RoutesComponent = () => {
         </Route>
         <Route path="/forgot-page" element={<FortgotComp />} />
         <Route path="/set-password">
-          <Route path=":id" element={<SetPassword />} />
+          <Route path=":id/:organisation_id" element={<SetPassword />} />
         </Route>
         <Route path="/merchant-registration" element={<SellerDetails />} />
         <Route path="/user-confirmation" element={<UserConfirmation />} />
@@ -232,11 +287,19 @@ const RoutesComponent = () => {
         <Route path="/unsubscribe" element={<MerchantVerification />} />
         <Route path="/merchant-interest" element={<MerchantInterest />} />
         <Route
-          path="/"
+          path="/home"
           element={
             <ProtectedRoute>
               <HomePage />
             </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/select-organisation"
+          element={
+            // <ProtectedRoute>
+            <SelectOrganisation />
+            // </ProtectedRoute>
           }
         />
         <Route
@@ -256,6 +319,30 @@ const RoutesComponent = () => {
           }
         />
         <Route
+          path="/issues"
+          element={
+            <ProtectedRoute>
+              <IssuesSection />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/view-issues"
+          element={
+            <ProtectedRoute>
+              <ViewIssues />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/issue-form"
+          element={
+            <ProtectedRoute>
+              <NewIssue />
+            </ProtectedRoute>
+          }
+        />
+        <Route
           path="/service-provider"
           element={
             <ProtectedRoute>
@@ -271,7 +358,7 @@ const RoutesComponent = () => {
             </ProtectedRoute>
           }
         />
-        <Route path="/sign-up" element={<SignUp />} />
+        {/* <Route path="/sign-up" element={<SignUp />} /> */}
         <Route
           path="/change-password"
           element={
@@ -411,22 +498,22 @@ const RoutesComponent = () => {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/message"
           element={
             <ProtectedRoute>
               <MessagesSection />
             </ProtectedRoute>
           }
-        />
-        <Route
+        /> */}
+        {/* <Route
           path="/manage-offer"
           element={
             <ProtectedRoute>
               <ManageOffer />
             </ProtectedRoute>
           }
-        />
+        /> */}
         <Route
           path="/operational-activity"
           element={
@@ -451,14 +538,14 @@ const RoutesComponent = () => {
             </ProtectedRoute>
           }
         />
-        <Route
+        {/* <Route
           path="/offers"
           element={
             <ProtectedRoute>
               <InfoHub />
             </ProtectedRoute>
           }
-        />
+        /> */}
         <Route
           path="/declarations"
           element={
@@ -475,14 +562,14 @@ const RoutesComponent = () => {
             </ProtectedRoute>
           }
         />
-        {/* <Route
+        <Route
           path="/merchants-paticipants"
           element={
             <ProtectedRoute>
               <MerchantsPaticipants />
             </ProtectedRoute>
           }
-        /> */}
+        />
         {/* Admin Route */}
         <Route
           path="/admin"
@@ -820,6 +907,36 @@ const RoutesComponent = () => {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/admin/issues"
+          element={
+            <ProtectedRoute>
+              <IssuesSection />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/view-issues"
+          element={
+            <ProtectedRoute>
+              <ViewIssues />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin/issue-form"
+          element={
+            <ProtectedRoute>
+              <NewIssue />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="sign-up" element={<LoginV2 />} />
+        <Route path="/new-registration" element={<LoginV2 />} />
+        <Route path="/guest-support-request" element={<GuestRaiseRequest />} />
+        <Route path="/guest-support-add-more">
+          <Route path=":grievanceId" element={<GuestRaiseAddMore />} />
+        </Route>
       </Routes>
     </Suspense>
   );

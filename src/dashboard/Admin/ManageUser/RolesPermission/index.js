@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import FilterPopup from "../../../../common/FilterPopup";
 import SearchField from "../../../../common/FormsFields/SearchField";
 import { ToastSucessMsg } from "../../../../common/ToastMessages";
@@ -172,10 +172,9 @@ const ManageUserRolesPermission = () => {
                 </div>
                 <div
                   onClick={() => setFilterPopup(!filterPopup)}
-                  className="rounded-[4px] border border-colorDarkGrey/20 min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
+                  className="rounded-[4px] border border-colorDarkGrey/20 flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
                 >
                   <FilterIcon />
-                  Filter
                   {filterCount > 0 && (
                     <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                       {filterCount}

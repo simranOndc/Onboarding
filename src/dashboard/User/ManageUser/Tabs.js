@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   createSearchParams,
   useNavigate,
@@ -6,9 +6,7 @@ import {
 } from "react-router-dom";
 import AddUser from "../../../common/icons/AddUser";
 import HelpIcon from "../../../common/icons/HelpIcon";
-import RoleIcon from "../../../common/icons/RoleIcon";
 import VerifiedTickIcon from "../../../common/icons/VerifiedTickIcon";
-import MapUser from "./MapUser";
 import Users from "./Users";
 import { tabData } from "./utils";
 
@@ -29,30 +27,33 @@ const Tabs = () => {
   };
 
   // Function to display icons depending on the tab name
-  const showIcon = (tabName, color) => {
-    if (tabName === "Add User") {
-      return <AddUser color={color} />;
-    } else if (tabName === "Map/ Un-Map User") {
-      return <RoleIcon color={color} />;
-    }
-  };
+  // const showIcon = (tabName, color) => {
+  //   if (tabName === "Add User") {
+  //     return <AddUser color={color} />;
+  //   } else if (tabName === "Map/ Un-Map User") {
+  //     return <RoleIcon color={color} />;
+  //   }
+  // };
 
   // useEffect hook to update tab selection based on URL parameter
   useEffect(() => {
-    if (searchParam) {
-      const updatedData = _tabsData.map((tab) => {
-        if (tab.name === searchParam) {
-          return { ...tab, selected: true };
-        } else {
-          return { ...tab, selected: false };
-        }
-      });
-      setTabsData(updatedData);
-    } else {
-      const updatedData = [..._tabsData];
-      updatedData[0].selected = true;
-      setTabsData(updatedData);
-    }
+    // if (searchParam) {
+    //   const updatedData = _tabsData.map((tab) => {
+    //     if (tab.name === searchParam) {
+    //       return { ...tab, selected: true };
+    //     } else {
+    //       return { ...tab, selected: false };
+    //     }
+    //   });
+    //   setTabsData(updatedData);
+    // } else {
+    //   const updatedData = [..._tabsData];
+    //   updatedData[0].selected = true;
+    //   setTabsData(updatedData);
+    // }
+    const updatedData = [..._tabsData];
+    updatedData[0].selected = true;
+    setTabsData(updatedData);
   }, [searchParam]);
 
   // useMemo to find the currently selected tab name
@@ -71,17 +72,16 @@ const Tabs = () => {
                 key={tab.uniID}
                 id={tab.uniID ? tab.uniID : ""}
                 onClick={() => changeTab(tab.id)}
-                className={`${tab.disable && "hidden"}   ${
-                  tab.selected &&
+                className={`${tab.disable && "hidden"}   ${tab.selected &&
                   "active text-colorDarkBlue bg-colorDarkBlue/[0.06]"
-                } ${
-                  tab.completed && "font-bold "
-                } tab rounded-lg text-left w-full sm:basis-[48%] md:basis-[48%] relative colorGrey pt-12p pb-[11px] px-12p hover:text-colorDarkBlue focus:outline-none text-sm md:text-base font-bold flex justify-between items-center`}
+                  } ${tab.completed && "font-bold "
+                  } tab rounded-lg text-left w-full sm:basis-[48%] md:basis-[48%] relative colorGrey pt-12p pb-[11px] px-12p hover:text-colorDarkBlue focus:outline-none text-sm md:text-base font-bold flex justify-between items-center`}
               >
                 <span className="flex items-center">
                   {" "}
                   <span className="mr-8p inline-block">
-                    {showIcon(tab.name, tab.selected ? "#00AEEF" : "#838383")}
+                    {/* {showIcon(tab.name, tab.selected ? "#00AEEF" : "#838383")} */}
+                    <AddUser color={tab.selected ? "#00AEEF" : "#838383"} />
                   </span>{" "}
                   {tab.name}
                 </span>{" "}
@@ -133,14 +133,13 @@ const Tabs = () => {
       <div id="panels" className={`right-sidebar`}>
         {selectedTab === "Add User" ? (
           <div
-            className={`panel-1 tab-content ${
-              selectedTab === "Add User" ? "active" : ""
-            }`}
+            className={`panel-1 tab-content ${selectedTab === "Add User" ? "active" : ""
+              }`}
           >
             <Users />
           </div>
         ) : null}
-        {selectedTab === "Map/ Un-Map User" ? (
+        {/* {selectedTab === "Map/ Un-Map User" ? (
           <div
             className={`panel-2 tab-content ${
               selectedTab === "Map/ Un-Map User" ? "active" : ""
@@ -150,7 +149,7 @@ const Tabs = () => {
               <MapUser />
             </div>
           </div>
-        ) : null}
+        ) : null} */}
       </div>
     </div>
   );

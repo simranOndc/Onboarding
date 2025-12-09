@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CallIcon from "../../../common/icons/CallIcon";
 import MessageIcon from "../../../common/icons/MessageIcon";
-import TicketReviewIcon from "../../../common/icons/TicketReviewIcon";
-import MailTo from "../../../common/mailTo";
-import SubmitBtn from "../../../common/submitBtn";
+// import TicketReviewIcon from "../../../common/icons/TicketReviewIcon";
+// import SubmitBtn from "../../../common/submitBtn";
 import { helpData } from "./constant";
 
 const Help = () => {
@@ -24,7 +23,7 @@ const Help = () => {
 
   const getComponent = (data, icon, i) => {
     if (icon === "mail") {
-      return <MailTo className="no-underline" label={data} mail={data} />;
+      return <></>; // Client chamge the requirement
     } else {
       return (
         <>
@@ -53,8 +52,21 @@ const Help = () => {
           <div className="text-sm text-colorGrey mt-8p">
             {helpData?.subTitle}
           </div>
+          <div className="mt-[32px]">
+            <span className="text-colorLightBlack font-bold">
+              Raise request for support here:{" "}
+              <a
+                href=" http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+                target="_blank"
+                rel="noreferrer"
+                className="ml-[18px] border border-2 border-[#00aeef] font-bold text-[#00aeef] w-auto mt-20p p-[4px_10px] rounded-[4px]"
+              >
+                Request support
+              </a>
+            </span>
+          </div>
           <div className="mt-36p sm:flex justify-start gap-1">
-            {helpData.data.map((item) => {
+            {helpData?.data?.map((item) => {
               return (
                 <div
                   key={item.key}
@@ -75,7 +87,7 @@ const Help = () => {
           </div>
         </div>
 
-        <div className="rounded-[20px] p-12p lg:p-24p mb-24p bg-bgDarkBlue/[0.06] paragraph-content text-sm font-normal">
+        {/* <div className="rounded-[20px] p-12p lg:p-24p mb-24p bg-bgDarkBlue/[0.06] paragraph-content text-sm font-normal">
           <div className="relative pl-[76px]">
             <div className=" bg-white rounded-[50%] w-[66px] h-[66px] flex items-center justify-center absolute left-0 top-0">
               <TicketReviewIcon />
@@ -96,7 +108,7 @@ const Help = () => {
               }}
             />
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );

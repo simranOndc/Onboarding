@@ -1,9 +1,10 @@
 import moment from "moment";
-import React from "react";
 import DateInput from "../FormsFields/DateInput/DateInput";
 import DropdownInput from "../FormsFields/DropdownInput";
 import NestedDropdownInput from "../FormsFields/NestedDropdownInput";
 import TextInput from "../FormsFields/TextInput/TextInput";
+import AsyncDropdownInput from "../FormsFields/AsyncDropdownInput";
+import TagsFields from "../FormsFields/TagsFields";
 
 export const dummy = [
   //TEXT INPUT
@@ -85,12 +86,21 @@ export const dummy = [
   },
 ];
 
-export const renderInputs = (data, index, handleChange) => {
+export const renderInputs = (
+  data,
+  index,
+  handleChange,
+  route,
+  loadBuyerOptions = () => {},
+  buyerOptionIsLoading = false,
+  isAdmin
+) => {
   const disable = false;
   if (data.type === "dropdown") {
     return (
-      <div className="relative">
+      <div className={`relative ${route}`}>
         <DropdownInput
+          title={data.name}
           value={data.value}
           onChange={(e) => handleChange(e, index, data)}
           options={data.options}
@@ -107,12 +117,12 @@ export const renderInputs = (data, index, handleChange) => {
     );
   } else if (data.type === "nested-dropdown") {
     return (
-      <div className="relative">
+      <div className={`relative ${route}`}>
         <NestedDropdownInput
           value={data.value}
           onChange={(e) => handleChange(e, index, data)}
           options={data.options}
-          className={`${data.className}`}
+          className={`${data.className} ${route}`}
           disable={disable}
           placeholder={" "}
           validateSelf={data.required || false}
@@ -122,9 +132,43 @@ export const renderInputs = (data, index, handleChange) => {
         />
       </div>
     );
+  } else if (data.type == "async-dropdown") {
+    return (
+      <div className={`relative ${route}`}>
+        <AsyncDropdownInput
+          value={data.value}
+          onChange={(e) => handleChange(e, index, data)}
+          className={`${data.className} ${route}`}
+          disable={disable}
+          options={data?.options || []}
+          placeholder={" "}
+          validateSelf={data.required || false}
+          required={data.required}
+          label={data.name}
+          errorMessage={data.errorMessage}
+          defaultOptions={data?.options || []}
+          loadOptions={(newInputValue, callback) =>
+            loadBuyerOptions(newInputValue, callback, data.fetchKey, data.searchKey)
+          }
+          isLoading={buyerOptionIsLoading}
+          isMulti={data.multiSelect || false}
+          chips={data.multiSelect || false}
+        />
+      </div>
+    );
   } else if (data.type === "date") {
     return (
-      <div className="w-full mb-24p">
+      <div
+        className={`my-26p ${
+          route === "issues" ? "relative w-[46%] mr-[2%]" : "w-full"
+        } ${
+          route === "issues" ? data?.name === "From Date"
+            ? isAdmin
+              ? "issue-admin issue-page float-left"
+              : "issue-page float-left"
+            : "float-right" : ""
+        } label${index}`}
+      > 
         <DateInput
           name={data.name}
           passDateToComponent={(e) => handleChange(e, index, data)}
@@ -139,6 +183,22 @@ export const renderInputs = (data, index, handleChange) => {
         />
       </div>
     );
+  } else if (data.type == "tags") {
+    return (
+      <TagsFields
+        index={index}
+        label={data.name}
+        type={data.type}
+        name={data.key}
+        validationType={data.required || data.value ? data.validation : ""}
+        value={data.value}
+        className={`${route} ${data.className || ""}`}
+        handleChange={handleChange}
+        errorMessage={data.errorMessage}
+        required={data.required}
+        disable={disable}
+      />
+    );
   } else {
     return (
       <TextInput
@@ -147,7 +207,7 @@ export const renderInputs = (data, index, handleChange) => {
         name={data.key}
         validationType={data.required || data.value ? data.validation : ""}
         value={data.value}
-        className={`${data.className || ""}`}
+        className={`${route} ${data.className || ""}`}
         onChange={(e) => {
           handleChange(e, index, data);
         }}
@@ -163,6 +223,17 @@ export const makePayloadFieldsInJS = (fieldsData) => {
   let count = 0;
   fieldsData?.map((field) => {
     if (field.type === "dropdown") {
+      if (field.multiSelect) {
+        if (!field.value?.length) return;
+        const value = field?.value?.map((d) => d.value);
+        payload[field.key] = value;
+        count++;
+      } else {
+        if (!field?.value?.value) return;
+        payload[field.key] = field.value.value || "";
+        count++;
+      }
+    } else if (field.type === "async-dropdown") {
       if (field.multiSelect) {
         if (!field.value?.length) return;
         const value = field?.value?.map((d) => d.value);

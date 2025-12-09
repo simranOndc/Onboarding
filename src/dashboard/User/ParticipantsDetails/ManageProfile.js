@@ -1,4 +1,3 @@
-import React from "react";
 import BackIcon from "../../../common/icons/BackIcon";
 
 const ManageProfile = ({ setIsShowDetails }) => {

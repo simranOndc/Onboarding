@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BackIcon from "../../../common/icons/BackIcon";
 import { ENV_ACCESS_TABS } from "../../../utils/common";
@@ -10,7 +10,7 @@ const EnvirornmentAccessRequest = () => {
 
   // tab code start
   const [tabsData, setTabsData] = useState(
-    ENV_ACCESS_TABS.filter((tab) => tab.id !== 0).map((tab, index) => ({
+    ENV_ACCESS_TABS.filter((tab) => tab.id !== 2).map((tab, index) => ({
       ...tab,
       selected: index === 0,
     }))
@@ -44,7 +44,7 @@ const EnvirornmentAccessRequest = () => {
           >
             <BackIcon />
           </span>{" "}
-          Environment Access Request
+          Request whitelisting in Staging registry
         </div>
         <nav className="tabs flex gap-8p items-center relative shrink-0 mb-20p overflow-y-hidden overflow-x-auto hide-scrollbar">
           {tabsData.map((tab) => {

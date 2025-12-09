@@ -1,4 +1,3 @@
-import React from "react";
 import DropdownInput from "../../../../../common/FormsFields/DropdownInput";
 import SubmitBtn from "../../../../../common/submitBtn";
 
@@ -10,6 +9,7 @@ const SearchNp = (props) => {
       </div>
       <div className="grid gap-x-1 grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
         <DropdownInput
+          title="Role"
           label="Role"
           options={props?.listing?.roles}
           value={props?.formValue?.role_id}
@@ -23,6 +23,7 @@ const SearchNp = (props) => {
           error={props?.formValue?.role_id ? false : true}
         />
         <DropdownInput
+          title="Domain"
           label="Domain"
           options={props?.listing?.categories}
           value={props?.formValue?.category_id}
@@ -35,6 +36,7 @@ const SearchNp = (props) => {
           error={props?.formValue?.category_id ? false : true}
         />
         <DropdownInput
+          title="Transaction Type"
           label="Transaction Type"
           options={props?.listing?.transaction_types}
           validationType="dropDown"
@@ -48,6 +50,7 @@ const SearchNp = (props) => {
           error={props?.formValue?.transaction_type_id ? false : true}
         />
         <DropdownInput
+          title="API"
           label="Api"
           options={props?.listing?.api_versions}
           validationType="dropDown"
@@ -62,6 +65,7 @@ const SearchNp = (props) => {
         />
 
         <DropdownInput
+          title="Status"
           label="Status"
           options={props?.listing?.onboardingStage}
           validationType="dropDown"

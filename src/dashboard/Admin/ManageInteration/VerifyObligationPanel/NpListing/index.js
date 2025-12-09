@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FilterPopup from "../../../../../common/FilterPopup";
 import SearchField from "../../../../../common/FormsFields/SearchField";
@@ -25,7 +25,7 @@ const NpListing = (props) => {
   const [filterInputs, setFilterInputs] = useState(inputsJSON);
 
   useEffect(() => {
-    if (searchKey != null) {
+    if (searchKey) {
       props.getList(1, perPage, searchKey, filtersPayload);
     }
   }, [searchKey]);
@@ -81,6 +81,8 @@ const NpListing = (props) => {
             return data?.index;
           } else if (item.key == "Pending") {
             return data?.["pending"]?.length;
+          } else if (item.key == "Deferred") {
+            return data?.deferred.length;
           } else if (item?.key == "statusText") {
             return data[item.key];
           } else {
@@ -92,6 +94,8 @@ const NpListing = (props) => {
             return data?.index;
           } else if (item.key == "Pending") {
             return data?.["pending"]?.length;
+          } else if (item.key == "Deferred") {
+            return data?.deferred.length;
           } else if (item?.key == "statusText") {
             return (
               <div className={getStagingColor(data[item.key])}>
@@ -121,9 +125,13 @@ const NpListing = (props) => {
                 );
               }}
             >
-              {item?.onboarding_stage == 4 ||
-              (item?.onboarding_stage == 2 && item?.pending?.length == 0) ||
-              (item?.onboarding_stage == 3 && item?.pending?.length == 0)
+              {(item?.onboarding_stage == 4 && item?.deferred?.length == 0) ||
+              (item?.onboarding_stage == 2 &&
+                item?.pending?.length == 0 &&
+                item?.deferred?.length == 0) ||
+              (item?.onboarding_stage == 3 &&
+                item?.deferred?.length == 0 &&
+                item?.pending?.length == 0)
                 ? "View"
                 : "Verify"}
             </button>
@@ -198,11 +206,9 @@ const NpListing = (props) => {
             </div>
             <div
               onClick={() => openFilterPopup()}
-              className="rounded-[4px] border border-colorDarkGrey/20 ml-12p min-w-[40px] md:min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-[36px]"
+              className="rounded-[4px] border border-colorDarkGrey/20 ml-12p min-w-[40px] flex justify-between items-center px-8p text-sm cursor-pointer h-[36px]"
             >
               <FilterIcon />
-              <span className=" hidden md:inline-flex">Filter</span>
-
               {filterCount > 0 && (
                 <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                   {filterCount}

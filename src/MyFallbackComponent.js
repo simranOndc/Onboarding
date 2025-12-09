@@ -1,5 +1,3 @@
-import React from "react";
-
 const MyFallbackComponent = () => {
   return (
     <div role="alert">

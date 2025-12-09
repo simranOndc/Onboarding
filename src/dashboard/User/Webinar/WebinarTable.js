@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import TableCrud from "../../../common/tableCrud";
 import { apiCallPost } from "../../../utils/api";

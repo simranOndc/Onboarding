@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SubmitBtn from "../../../../common/submitBtn";
 import TableCrud from "../../../../common/tableCrud";
 import { getStagingColor } from "../../../../utils/common";

@@ -1,25 +1,25 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import FilterPopup from "../../../../common/FilterPopup";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import SearchField from "../../../../common/FormsFields/SearchField";
 import { ToastSucessMsg } from "../../../../common/ToastMessages";
-import TimerIconBlue from "../../../../common/icons/TimerIconBlue";
 import EyeShow from "../../../../common/icons/EyeShow";
-import TickWcircleOutline from "../../../../common/icons/TickWcircleOutline";
+import FilterIcon from "../../../../common/icons/FilterIcon";
+import InfoIcon from "../../../../common/icons/InfoIcon";
 import RejectIcon from "../../../../common/icons/RejectIcon";
+import TickWcircleOutline from "../../../../common/icons/TickWcircleOutline";
+import TimerIconBlue from "../../../../common/icons/TimerIconBlue";
+import CommonPopup from "../../../../common/popup";
 import SubmitBtn from "../../../../common/submitBtn";
 import TableCrud from "../../../../common/tableCrud";
+import { PermissionContext } from "../../../../context/roleAccessPermissions/accessContext";
 import { apiCallPost } from "../../../../utils/api";
 import { getStagingColor, isEmpty } from "../../../../utils/common";
 import { URLS } from "../../../../utils/endpoints";
 import ViewList from "../ViewList";
+import ErrorModal from "./ErrorModal";
 import { ManageEnvTable } from "./styled";
-import { PermissionContext } from "../../../../context/roleAccessPermissions/accessContext";
-import FilterPopup from "../../../../common/FilterPopup";
-import FilterIcon from "../../../../common/icons/FilterIcon";
-import CommonPopup from "../../../../common/popup";
-import InformationPopUp from "../../ManagePlanSet/PlanSetConfiguration/preview/InformationPopUp";
-import InfoIcon from "../../../../common/icons/InfoIcon";
 
 const EnvAccessRequest = (props) => {
   const {
@@ -135,9 +135,15 @@ const EnvAccessRequest = (props) => {
             name={"all"}
             value={"all"}
             checked={
-              multiActivity?.find((item) => item?.isCheck) ? checkedAll : false
+              !isEmpty(multiActivity) &&
+              tableBody?.length === multiActivity.length
             }
-            onChange={(e) => setCheckedAll(e.target.checked)}
+            onChange={(e) => {
+              setCheckedAll(!checkedAll);
+              if (!e.target.checked) {
+                setMultiActivity([]);
+              }
+            }}
           />
         ),
       });
@@ -150,9 +156,15 @@ const EnvAccessRequest = (props) => {
             name={"all"}
             value={"all"}
             checked={
-              multiActivity?.find((item) => item?.isCheck) ? checkedAll : false
+              !isEmpty(multiActivity) &&
+              tableBody?.length === multiActivity.length
             }
-            onChange={(e) => setCheckedAll(e.target.checked)}
+            onChange={(e) => {
+              setCheckedAll(!checkedAll);
+              if (!e.target.checked) {
+                setMultiActivity([]);
+              }
+            }}
           />
         ),
       };
@@ -160,11 +172,11 @@ const EnvAccessRequest = (props) => {
     tableHeads?.map((item) => {
       let obj = {
         name: item.title,
-        selector: (data) =>
+        selector: (data, i) =>
           item.key == "status_text"
             ? data[item.key]
-            : contentRenderer(data, item),
-        cell: (data) => contentRenderer(data, item),
+            : contentRenderer(data, item, i),
+        cell: (data, i) => contentRenderer(data, item, i),
         sortable: item.key !== "#" ? true : false,
       };
       column.push(obj);
@@ -237,12 +249,14 @@ const EnvAccessRequest = (props) => {
         });
       });
       setMultiActivity(multiSelected);
-    } else {
-      setMultiActivity([]);
     }
   }, [checkedAll]);
 
-  const contentRenderer = (data, item) => {
+  const contentRenderer = (data, item, i) => {
+    const showError =
+      (data.stage_id === 1 || data.stage_id === 2) &&
+      data.status === 5 &&
+      data?.subscriber_api_response;
     if (item.key == "created_at") {
       return moment(data[item.key]).format("DD/MM/YYYY");
     } else if (item?.key === "status_text") {
@@ -251,22 +265,27 @@ const EnvAccessRequest = (props) => {
           <div className={getStagingColor(data[item.key])}>
             {data[item.key]}
           </div>
-          {data[item.key]?.toLowerCase() == "not whitelisted" &&
-            data?.error_info && (
-              <span
-                className="ml-0.5 w-2 cursor-pointer"
-                onClick={() => informationPopUpHandler(data["error_info"])}
-              >
-                <InfoIcon />
-              </span>
-            )}
+          {showError && (
+            <span
+              className="ml-0.5 w-2 cursor-pointer"
+              onClick={() =>
+                informationPopUpHandler(
+                  data?.subscriber_api_response
+                    ? JSON.stringify(data?.subscriber_api_response, null, 2)
+                    : ""
+                )
+              }
+            >
+              <InfoIcon />
+            </span>
+          )}
         </>
       );
     } else if (item.key === "#") {
       return (
         <CheckboxInput
           className="flex cursor-pointer text-sm form-check-input mb-0 w-24p h-24p"
-          name={data?.environment_access_id}
+          name={data?.environment_access_id + "-" + i}
           value={data?.environment_access_id}
           label={""}
           checked={
@@ -452,7 +471,7 @@ const EnvAccessRequest = (props) => {
         <div className="flex justify-between gap-8p">
           <span className="font-bold block md:inline-block ">
             {selectedTabId === 0 && "ONDC Sandbox Request Listings"}
-            {selectedTabId === 1 && "Staging Request Listings "}
+            {selectedTabId === 1 && "Staging Request"}
             {selectedTabId === 2 && "Pre-prod/Beta-Prod Request Listings"}
           </span>
         </div>
@@ -499,10 +518,9 @@ const EnvAccessRequest = (props) => {
           </div>
           <div
             onClick={() => openFilterPopup()}
-            className="rounded-[4px] border border-colorDarkGrey/20 min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p md:order-last"
+            className="relative rounded-[4px] border border-colorDarkGrey/20 flex justify-between items-center px-8p text-sm cursor-pointer h-36p md:order-last"
           >
             <FilterIcon />
-            Filter
             {filterCount > 0 && (
               <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                 {filterCount}
@@ -557,8 +575,8 @@ const EnvAccessRequest = (props) => {
           handleClosePopup={() => setRegDomainData(false)}
         >
           <ul className="ml-20p list-disc">
-            {regDomains?.map((regDomain, index) => (
-              <li key={index}>{regDomain}</li>
+            {regDomains?.map((regDomain, i) => (
+              <li key={i}>{regDomain}</li>
             ))}
           </ul>
         </CommonPopup>
@@ -584,7 +602,7 @@ const EnvAccessRequest = (props) => {
         ""
       )}
       {showInformationPopUp && (
-        <InformationPopUp
+        <ErrorModal
           title="Error"
           setShowInformationPopUp={setShowInformationPopUp}
           informationPopUpData={informationPopUpData}

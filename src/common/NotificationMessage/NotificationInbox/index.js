@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { apiCallPost } from "../../../utils/api";
@@ -51,7 +51,7 @@ const NotificationInbox = () => {
     },
   });
 
-  const is_admin = useSelector((state) => state.userDetails.user?.is_admin); // Check if user is admin
+  const is_admin = useSelector((state) => state?.userDetails?.user?.is_admin) || false; // Check if user is admin
 
   // Effect to fetch notification list
   useEffect(() => {

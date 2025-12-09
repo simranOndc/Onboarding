@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import BouncyLoader from "../../../../common/BouncyLoader";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import TableCrud from "../../../../common/tableCrud";

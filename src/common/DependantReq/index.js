@@ -1,5 +1,3 @@
-import React from "react";
-
 const DependantReq = ({ data }) => {
   return (
     <div className=" bg-colorRed/[.06] px-1 py-12p rounded-[4px]">

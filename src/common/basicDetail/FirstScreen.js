@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiCallPost } from "../../utils/api";
 import { isEmpty, pattern } from "../../utils/common";
 import { URLS } from "../../utils/endpoints";
@@ -10,7 +10,12 @@ import SubmitBtn from "../submitBtn";
 import { tailwindClass } from "./tailwindClasses";
 
 // FirstScreen Component
-const FirstScreen = ({ setFormStep, info_1, setInfoDetals }) => {
+const FirstScreen = ({
+  setFormStep,
+  info_1,
+  setInfoDetals,
+  setDomainDropDown,
+}) => {
   const initialSelfDetals = {
     organisation_name: info_1 ? info_1?.organisation_name : "",
     url: info_1 ? info_1?.website_url : "",
@@ -51,42 +56,50 @@ const FirstScreen = ({ setFormStep, info_1, setInfoDetals }) => {
       {},
       true
     );
-    const dropOptions = data?.data?.data?.turnover_of_organisation;
-    setTurnOver(dropOptions);
+    if (data?.status === 200 && data?.data?.data) {
+      setDomainDropDown({
+        ["category_of_products"]: data?.data?.data?.category_of_products,
+        ["how_you_find_us"]: data?.data?.data?.how_you_find_us,
+      });
+      const dropOptions = data?.data?.data?.turnover_of_organisation;
+      setTurnOver(dropOptions);
 
-    let newData = initialSelfDetals;
-    //getting label by already selected value by API.
-    if (info_1?.turnover) {
-      const selectedOption = dropOptions.find(
-        (d) => d.value === info_1?.turnover
-      );
-      newData = {
-        ...initialSelfDetals,
-        turnover_of_org: selectedOption || initialSelfDetals.turnover_of_org,
-      };
+      let newData = initialSelfDetals;
+      //getting label by already selected value by API.
+      if (info_1?.turnover) {
+        const selectedOption = dropOptions.find(
+          (d) => d.value === info_1?.turnover
+        );
+        newData = {
+          ...initialSelfDetals,
+          turnover_of_org: selectedOption || initialSelfDetals.turnover_of_org,
+        };
+      }
+      getEmpRange(newData);
     }
-    getEmpRange(newData);
   };
 
   // Function to get employee count ranges from API and update state
   const getEmpRange = async (newData) => {
     const data = await apiCallPost(URLS.GET_BASIC_INFO_EMPL, {}, true);
-    const dropOptions = data?.data?.data?.employee_count_ranges;
-    setEmployee(dropOptions);
+    if (data?.status === 200 && data?.data?.data) {
+      const dropOptions = data?.data?.data?.employee_count_ranges;
+      setEmployee(dropOptions);
 
-    //getting label by already selected value by API.
-    if (info_1?.employee_count_range) {
-      const selectedOption = dropOptions.find(
-        (d) => d.value === info_1?.employee_count_range
-      );
+      //getting label by already selected value by API.
+      if (info_1?.employee_count_range) {
+        const selectedOption = dropOptions.find(
+          (d) => d.value === info_1?.employee_count_range
+        );
 
-      setSelfDetals({
-        ...newData,
-        no_of_employee: selectedOption || newData.no_of_employee,
-      });
-      return;
+        setSelfDetals({
+          ...newData,
+          no_of_employee: selectedOption || newData.no_of_employee,
+        });
+        return;
+      }
+      setSelfDetals(newData);
     }
-    setSelfDetals(newData);
   };
 
   // Handler for input changes
@@ -209,6 +222,7 @@ const FirstScreen = ({ setFormStep, info_1, setInfoDetals }) => {
       </div>
       <div className="form_row relative">
         <DropdownInput
+          title="Employee Strength"
           name="no_of_employee"
           placeholder="Employee Strength"
           value={selfDetals?.no_of_employee}
@@ -224,6 +238,7 @@ const FirstScreen = ({ setFormStep, info_1, setInfoDetals }) => {
       </div>
       <div className="form_row relative">
         <DropdownInput
+          title="Turnover of Organization"
           name="turnover_of_org"
           placeholder="Turnover of Organization"
           value={selfDetals?.turnover_of_org}
@@ -248,6 +263,7 @@ const FirstScreen = ({ setFormStep, info_1, setInfoDetals }) => {
             !selfDetals?.date_o_inc ||
             !selfDetals?.organisation_name?.trim() ||
             !selfDetals?.turnover_of_org?.value ||
+            !pattern.test(selfDetals?.url?.trim()) ||
             !selfDetals?.url?.trim()) &&
           "disable"
         }`}

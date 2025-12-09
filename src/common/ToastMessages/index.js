@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import swal from "sweetalert";
 import errorIcon from "./Error.svg";
 import blueTickIcon from "./blueTickIcon.svg";

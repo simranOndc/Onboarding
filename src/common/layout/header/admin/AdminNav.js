@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
 import { apiCallPost } from "../../../../utils/api";
 import { URLS } from "../../../../utils/endpoints";
@@ -65,6 +65,10 @@ const AdminNav = () => {
     } else if (name === "Messages") {
       return <MessageIcon />;
     } else if (name === "Others") {
+      return <MenuIcon color="#838383" />;
+    } else if (name === "Issue Resolution Hub") {
+      return <MenuIcon color="#838383" />;
+    } else {
       return <MenuIcon color="#838383" />;
     }
   };

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DownOutlineArrow from "../../../../common/icons/DownOutlineArrow";
 import FilledDownArrow from "../../../../common/icons/FilledDownArrow";
 import TableCrud from "../../../../common/tableCrud";
@@ -119,7 +119,7 @@ const ConfigDetails = ({ selectedData }) => {
   return (
     <OtherDetailUI>
       <div className="mb-1 text-base font-bold text-colorLightBlack">
-        Configuration Details
+        Business Profile Info
       </div>
       <div
         className={`relative overflow-x-auto border-colorGreyLight rounded-lg text-sm text-left w-full ${

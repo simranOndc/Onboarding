@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import swal from "sweetalert";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import AttachmentIcon from "../../../common/icons/AttachmentIcon";
@@ -8,10 +8,16 @@ import InfoIcon from "../../../common/icons/InfoIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import { PermissionContext } from "../../../context/roleAccessPermissions/accessContext";
 import { apiCallPost, fileCallPost } from "../../../utils/api";
-import { checkValidation, numberPattern } from "../../../utils/common";
+import {
+  checkValidation,
+  MANAGE_PROFILE,
+  numberPattern,
+} from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 import { tailwindClass } from "./tailwindClasses";
 import { authFieldsJSON, makePayloadFields, showInput } from "./utils";
+import CommonPopup from "../../../common/popup";
+import RadioboxInput from "../../../common/FormsFields/RadioboxInput/RadioboxInput";
 
 const AuthririsedSignatory = ({
   getTabData,
@@ -20,11 +26,14 @@ const AuthririsedSignatory = ({
   existingData,
   title,
   getAuthSignData,
-  templateDetails
+  templateDetails,
 }) => {
   const permission =
-    useContext(PermissionContext)?.accessPermissions?.["manage-profile"];
+    useContext(PermissionContext)?.accessPermissions?.[MANAGE_PROFILE];
   const userAccess = +permission?.authorisedSignatory === 1 ? true : false;
+  const esigned_response =
+    existingData?.authorisedSignatorySigner?.esigned_response
+      ?.signing_parties[0];
   const [fieldsData, setFieldsData] = useState([]);
   const [submitStatus, setSubmitStatus] = useState(false);
   const [editForm, setEditForm] = useState(false);
@@ -34,6 +43,8 @@ const AuthririsedSignatory = ({
   const [showHeading, setShowHeading] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [esignClicked, setEsignClicked] = useState(false);
+  const [isESign, setIsESign] = useState(false);
+  const [signType, setSignType] = useState("");
 
   useEffect(() => {
     if (existingData) {
@@ -98,10 +109,8 @@ const AuthririsedSignatory = ({
             if (!field?.value?.length && field.required) {
               errorPresent = true;
             }
-          } else {
-            if (checkValidation(field.validation, field.value)) {
-              errorPresent = true;
-            }
+          } else if (checkValidation(field.validation, field.value)) {
+            errorPresent = true;
           }
         }
       });
@@ -109,7 +118,8 @@ const AuthririsedSignatory = ({
     return errorPresent;
   };
 
-  const handleEsign = async () => {
+  const handleEsign = async (type = signType) => {
+    setIsESign(true);
     let listSequenceNumber = await submitForm();
 
     let payload = {
@@ -117,6 +127,7 @@ const AuthririsedSignatory = ({
       email: fieldsData[0].fields[1].value,
       template_id: templateDetails?.id,
       list_sequence_number: listSequenceNumber,
+      sign_type: type,
     };
 
     const res = await apiCallPost(URLS.CREATE_E_SIGN, payload, true);
@@ -127,11 +138,12 @@ const AuthririsedSignatory = ({
     }
   };
 
-  const handleRegenerateEsign = async () => {
+  const handleRegenerateEsign = async (type = signType) => {
     let payload = {
       email: existingData?.email,
       name: existingData?.name,
       document_id: existingData?.authorisedSignatorySigner?.document_id,
+      sign_type: type,
     };
 
     const res = await apiCallPost(URLS.REGENERATE_E_SIGN, payload, true);
@@ -141,6 +153,7 @@ const AuthririsedSignatory = ({
       } else {
         window.open(res?.data?.data?.signUrl);
       }
+      getAuthSignData();
     }
   };
 
@@ -227,6 +240,22 @@ const AuthririsedSignatory = ({
     }
   };
 
+  const handleChangeRad = (event) => setSignType(event.target.value);
+
+  const onSubmitEsign = () => {
+    let isChecked =
+      existingData?.authorisedSignatorySigner?.document_id &&
+      new Date(
+        existingData?.authorisedSignatorySigner?.sign_request_expires
+      ).getTime() > new Date().getTime();
+
+    isChecked && !existingData?.template_changed
+      ? handleRegenerateEsign(signType)
+      : handleEsign(signType);
+    setSignType("");
+    setIsESign(false);
+  };
+
   return (
     <>
       <div className="border border-solid border-colorLightGrey shadow-grey bg-colorWhite rounded-[4px] p-12p lg:p-20p ">
@@ -269,48 +298,10 @@ const AuthririsedSignatory = ({
             </div>
           );
         })}
-
         {/* Esign NP agreement row  */}
-        {existingData?.authorisedSignatorySigner?.is_esigned ? (
-          <div className="flex flex-wrap items-center justify-between bg-lime-700/[10%] gap-[8px] mt-24p rounded-[8px] px-12p py-8p">
-            <div className="grow ">
-              <AttachmentIcon />
-              <span
-                className="ml-6p text-sm font-bold text-green-700 text-ellipsis overflow-hidden whitespace-nowrap"
-                title={"E-Signed NP Agreement"}
-              >
-                E-Signed NP Agreement
-              </span>
-            </div>
 
-            <span className="text-colorDarkGrey text-xs sm:text-sm grow">
-              Signed by:{" "}
-              {
-                existingData?.authorisedSignatorySigner?.esigned_response
-                  ?.signing_parties[0]?.pki_signature_details?.name
-              }
-              , at{" "}
-              {new Date(
-                existingData?.authorisedSignatorySigner?.esigned_response?.signing_parties[0]?.updated_at
-              ).toLocaleString("en-IN", {
-                timeStyle: "short",
-                hour12: false,
-                dateStyle: "short",
-              })}
-            </span>
-
-            <a
-              href={
-                existingData?.authorisedSignatorySigner?.esigned_document_url
-              }
-              target="_blank"
-              rel="noreferrer"
-              className="grow text-right"
-            >
-              <DownloadIcons />
-            </a>
-          </div>
-        ) : (
+        {(!existingData?.authorisedSignatorySigner?.is_esigned ||
+          existingData?.template_changed) && (
           <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 mt-24p">
             <div className="ondc-fileupload">
               <div className="text-sm font-bold mb-[6px] uploadLabel">
@@ -339,7 +330,7 @@ const AuthririsedSignatory = ({
               </div>
             </div>
 
-            {esignClicked ||
+            {/* {esignClicked ||
             (existingData?.authorisedSignatorySigner?.document_id &&
               new Date(
                 existingData?.authorisedSignatorySigner?.sign_request_expires
@@ -350,18 +341,61 @@ const AuthririsedSignatory = ({
                 className={`regenEsign button-outline mt-26p w-auto ${
                   !!validateButton() && "disable"
                 }`}
-                onClickFunc={handleRegenerateEsign}
+                onClickFunc={() => setIsESign(true)}
               />
-            ) : (
-              <SubmitBtn
-                type="button"
-                name="E-Sign NP Agreement"
-                className={`button-outline mt-26p w-auto ${
-                  !!validateButton() && "disable"
-                }`}
-                onClickFunc={handleEsign}
-              />
-            )}
+            ) : ( */}
+            <SubmitBtn
+              type="button"
+              name="E-Sign NP Agreement"
+              className={`${
+                esignClicked && "regenEsign"
+              } button-outline mt-26p w-auto ${
+                !!validateButton() && "disable"
+              }`}
+              onClickFunc={() => setIsESign(true)}
+            />
+
+            {/* )} */}
+          </div>
+        )}
+
+        {existingData?.authorisedSignatorySigner?.is_esigned && (
+          <div className="flex flex-wrap items-center justify-between bg-lime-700/[10%] gap-[8px] mt-24p rounded-[8px] px-12p py-8p">
+            <div className="grow ">
+              <AttachmentIcon />
+              <span
+                className="ml-6p text-sm font-bold text-green-700 text-ellipsis overflow-hidden whitespace-nowrap"
+                title={"E-Signed NP Agreement"}
+              >
+                E-Signed NP Agreement
+              </span>
+            </div>
+
+            <span className="text-colorDarkGrey text-xs sm:text-sm grow">
+              Signed by:{" "}
+              {esigned_response?.pki_signature_details?.name
+                ? esigned_response?.pki_signature_details?.name
+                : esigned_response?.identifier}
+              , at{" "}
+              {new Date(
+                existingData?.authorisedSignatorySigner?.esigned_response?.signing_parties[0]?.updated_at
+              ).toLocaleString("en-IN", {
+                timeStyle: "short",
+                hour12: false,
+                dateStyle: "short",
+              })}
+            </span>
+
+            <a
+              href={
+                existingData?.authorisedSignatorySigner?.esigned_document_url
+              }
+              target="_blank"
+              rel="noreferrer"
+              className="grow text-right"
+            >
+              <DownloadIcons />
+            </a>
           </div>
         )}
       </div>
@@ -415,15 +449,73 @@ const AuthririsedSignatory = ({
               />
             )}
           </div>
-          {showMsg && (
-            <ToastSucessMsg
-              msgData={showMsg}
-              isSuccess={isSuccess}
-              setState={setShowMsg}
-              heading={showHeading}
-            />
-          )}
         </>
+      )}
+      {showMsg && (
+        <ToastSucessMsg
+          msgData={showMsg}
+          isSuccess={isSuccess}
+          setState={setShowMsg}
+          heading={showHeading}
+        />
+      )}
+      {isESign && (
+        <CommonPopup
+          title={"E-sign NP Agreement"}
+          setShowInfo={setIsESign}
+          descriptionClass="justify-center flex"
+          className="!w-[720px]"
+          submitBtn={false}
+          btnOne={"Continue"}
+          callbackFn={() => setSignType("")}
+        >
+          <div className="flex flex-col w-full justify-between gap-24p">
+            <div className="flex justify-between">
+              <div
+                className={`${
+                  signType == "aadhaar"
+                    ? "border-[#00AEEF] text-[#00AEEF] bg-[#00AEEF]/10"
+                    : "bg-white border-colorGrey/20"
+                } border text-[14px] leading-20p rounded-[8px] py-10p px-12p w-[49%] text-left font-bold`}
+              >
+                <RadioboxInput
+                  name="aadhar_otp"
+                  checked={signType == "aadhaar" ? true : false}
+                  value="aadhaar"
+                  label="Aadhar OTP"
+                  id="aadhar_otp"
+                  isHTML={true}
+                  onChange={handleChangeRad}
+                />
+              </div>
+              <div
+                className={`${
+                  signType == "electronic"
+                    ? "border-[#00AEEF] text-[#00AEEF] bg-[#00AEEF]/10"
+                    : "bg-white border-colorGrey/20"
+                } border text-[14px] leading-20p rounded-[8px] py-10p px-12p w-[49%] text-left font-bold`}
+              >
+                <RadioboxInput
+                  name="email_signing"
+                  checked={signType == "electronic" ? true : false}
+                  value="electronic"
+                  label="Email Signing"
+                  id="email_signing"
+                  isHTML={true}
+                  onChange={handleChangeRad}
+                />
+              </div>
+            </div>
+            <div className="w-full flex items-center justify-center mb-0.8">
+              <SubmitBtn
+                type="button"
+                name="Continue"
+                className={`!w-[284px] h-[44px] ${!signType ? "disable" : ""}`}
+                onClickFunc={onSubmitEsign}
+              />
+            </div>
+          </div>
+        </CommonPopup>
       )}
     </>
   );

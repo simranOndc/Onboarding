@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import SearchField from "../../../../common/FormsFields/SearchField";
@@ -32,6 +32,9 @@ const MapPlanItemConfigurationPopup = ({
     search: "",
   });
 
+  const [perPage, setPerPage] = useState(20);
+  const [totalPages, setTotalPages] = useState("");
+
   useEffect(() => {
     if (tabsData?.length) {
       const filterData = tabsData?.find((item) => {
@@ -56,7 +59,7 @@ const MapPlanItemConfigurationPopup = ({
     setSelectedRows(selectedItems);
   }, [selectedItems]);
 
-  const getManagePlanitemList = async (valueSet) => {
+  const getManagePlanitemList = async (valueSet, page = 1, perPage = 20) => {
     const payload = {
       vertical_type: valueSet?.vertical_type
         ? valueSet.vertical_type
@@ -70,10 +73,13 @@ const MapPlanItemConfigurationPopup = ({
           ? 2
           : 1,
       is_planset: 1,
+      page_number: page,
+      page_size: perPage,
     };
     const data = await apiCallPost(URLS.MANAGE_PLAN_ITEM_LIST, payload, true);
     if (data.status === 200 && data.data.data) {
       setTableBody(data?.data?.data?.list);
+      setTotalPages(data?.data?.data?.totalRecords);
     }
   };
 
@@ -138,34 +144,34 @@ const MapPlanItemConfigurationPopup = ({
       ),
     },
   ];
+  const getAutoComplete = async () => {
+    const payload = {
+      vertical_type: filterValues.vertical_type.value
+        ? filterValues.vertical_type.value
+        : "",
+      stage: filterValues.stage.value ? filterValues.stage.value : "",
+      search: debouncedQuery,
+      is_planset: 1,
+    };
+    const res = await apiCallPost(
+      URLS.MANAGE_PLAN_ITEM_LIST,
+      payload,
+      true,
+      false
+    );
+    if (res?.status === 200 && res?.data?.data) {
+      let options = [];
+      res?.data?.data?.list?.map((item) => {
+        let obj = {
+          searchX: item.title,
+        };
+        options.push(obj);
+      });
+      setAutoCompleteOptions(options);
+    }
+  };
 
   useEffect(() => {
-    const getAutoComplete = async () => {
-      const payload = {
-        vertical_type: filterValues.vertical_type.value
-          ? filterValues.vertical_type.value
-          : "",
-        stage: filterValues.stage.value ? filterValues.stage.value : "",
-        search: debouncedQuery,
-        is_planset: 1,
-      };
-      const res = await apiCallPost(
-        URLS.MANAGE_PLAN_ITEM_LIST,
-        payload,
-        true,
-        false
-      );
-      if (res?.status === 200 && res?.data?.data) {
-        let options = [];
-        res?.data?.data?.list?.map((item) => {
-          let obj = {
-            searchX: item.title,
-          };
-          options.push(obj);
-        });
-        setAutoCompleteOptions(options);
-      }
-    };
     if (debouncedQuery?.length > 2) {
       getAutoComplete();
     }
@@ -180,6 +186,31 @@ const MapPlanItemConfigurationPopup = ({
       });
     }
   }, [searchKey]);
+
+  // Function to handle per page change
+  const handlePerRowsChange = (perPageNum) => {
+    setPerPage(perPageNum);
+    getManagePlanitemList(
+      {
+        vertical_type: filterValues.vertical_type.value,
+        stage: filterValues.stage.value,
+        search: searchKey,
+      },
+      1,
+      perPageNum
+    );
+  };
+  const handlePageChange = (pageNum) => {
+    getManagePlanitemList(
+      {
+        vertical_type: filterValues.vertical_type.value,
+        stage: filterValues.stage.value,
+        search: searchKey,
+      },
+      pageNum,
+      perPage
+    );
+  };
 
   const submitHandler = async () => {
     getSelectedRows(selectedRows);
@@ -253,6 +284,7 @@ const MapPlanItemConfigurationPopup = ({
             </div>
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Vertical Type"
                 name="vertical_type"
                 placeholder="Vertical Type"
                 options={
@@ -276,6 +308,7 @@ const MapPlanItemConfigurationPopup = ({
               />
 
               <DropdownInput
+                title="Stage"
                 name="stage_type"
                 placeholder="Stage"
                 options={createOptions(stageData, "label", "value")}
@@ -309,6 +342,12 @@ const MapPlanItemConfigurationPopup = ({
                 tBody={tableBody}
                 expandableRows={false}
                 className="mapRequirement-list border border-colorGreyLight rounded-lg"
+                pagination={true}
+                paginationServer={true}
+                paginationPerPage={perPage}
+                totalPages={totalPages}
+                onChangeRowsPerPage={handlePerRowsChange}
+                onChangePage={handlePageChange}
               />
             </MapRequirementList>
           </div>

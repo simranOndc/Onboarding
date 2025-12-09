@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CommonPopup from "../../../../common/popup";
 import TableCrud from "../../../../common/tableCrud";
 import { apiCallPost } from "../../../../utils/api";

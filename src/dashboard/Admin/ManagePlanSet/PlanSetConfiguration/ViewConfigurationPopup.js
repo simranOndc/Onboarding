@@ -1,6 +1,5 @@
 /* eslint-disable no-unused-vars */
 import moment from "moment";
-import React from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn/index";
 import { getStagingColor } from "../../../../utils/common";

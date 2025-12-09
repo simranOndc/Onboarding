@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ManageHistoryTable } from "./styled";
 import TableCrud from "../../../../../common/tableCrud";
 import moment from "moment";
@@ -237,10 +237,9 @@ const ActivityHistory = (props) => {
           </div>
           <div
             onClick={() => openFilterPopup()}
-            className="rounded-[4px] border border-colorDarkGrey/20 ml-12p min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p absolute right-0 top-[0px] md:static"
+            className="rounded-[4px] border border-colorDarkGrey/20 ml-12p flex justify-between items-center px-8p text-sm cursor-pointer h-36p absolute right-0 top-[0px] md:static"
           >
             <FilterIcon />
-            Filter
             {filterCount > 0 && (
               <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                 {filterCount}

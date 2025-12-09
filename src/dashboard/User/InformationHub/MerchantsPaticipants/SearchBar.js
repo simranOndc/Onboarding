@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SearchField from "../../../../common/FormsFields/SearchField";
 import SubmitBtn from "../../../../common/submitBtn";
 import { apiCallPost } from "../../../../utils/api";
@@ -171,6 +171,7 @@ const SearchBar = ({ setSearchpaylod, getFilterMetaData, filterMeta }) => {
           <DropdownInput
             name="Area of Operation (State)"
             placeholder="Area of Operation (State)"
+            title="Area of Operation (State)"
             value={restState.state}
             options={filterMeta?.statesData}
             className={restState.panIndia ? "disable" : ""}
@@ -181,6 +182,7 @@ const SearchBar = ({ setSearchpaylod, getFilterMetaData, filterMeta }) => {
           <DropdownInput
             name="Area of Operation (City)"
             placeholder="Area of Operation (City)"
+            title="Area of Operation (City)"
             value={restState.city}
             options={filterMeta?.citiesList}
             className={restState.panIndia ? "disable" : ""}

@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { getCookie } from "../../../common/CookieUtil";
 import GetStreakColor from "../../../common/StreakColor";
@@ -105,12 +104,12 @@ const ProfileInfo = ({ profileData }) => {
             <div className={tailwindClass.profile_text_7}>
               {profileData?.messages || "0"}
             </div>
-            <Link
+            {/* <Link
               to="/message?type=Action%20Required"
               className={tailwindClass.profile_text_arrow_icon}
             >
               <ArrowRightAngle className=" " />
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

@@ -1,10 +1,10 @@
 import moment from "moment";
-import React from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import { apiCallPost } from "../../../utils/api";
+import { INDIAN_COUNTRY_CODE } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 
 export const getBasicFieldsJSON = async (payload) => {
@@ -164,7 +164,7 @@ export const getBasicFieldsJSON = async (payload) => {
           validation: "",
           key: "country_id",
           value: {
-            value: 101,
+            value: INDIAN_COUNTRY_CODE,
             label: "India",
           },
           errorMessage: "Please select valid country",
@@ -294,6 +294,7 @@ export const showInput = (
     return (
       <div className="relative">
         <DropdownInput
+          title={data?.name}
           value={data.value}
           onChange={(e) => handleChange(e, index, i, data)}
           options={data.options}
@@ -497,13 +498,19 @@ export const makePayloadFieldsInJS = (fieldsData) => {
 
 export const tabData = [
   { id: 1, name: "Basic Information", uniID: "", selected: true },
-  { id: 2, name: "Authorised Signatory", uniID: "", selected: false },
+  { id: 2, name: "NP Agreement", uniID: "", selected: false },
   {
     id: 3,
-    name: "Role Specific Information",
-    uniID: "RoleSpecific",
+    name: "NBBL Integration Details",
+    uniID: "NBBLIntegrationDetails",
     selected: false,
   },
-  { id: 4, name: "Configuration Details", uniID: "", selected: false },
-  { id: 5, name: "Network Registry", uniID: "", selected: false },
+  // {
+  //   id: 4,
+  //   name: "Role Specific Information",
+  //   uniID: "RoleSpecific",
+  //   selected: false,
+  // },
+  { id: 5, name: "Business Profile Info", uniID: "", selected: false },
+  { id: 6, name: "Network Registry", uniID: "", selected: false },
 ];

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import SearchField from "../../../common/FormsFields/SearchField";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import Breadcrum from "../../../common/breadCrum";
@@ -201,10 +201,9 @@ const ManageCategory = () => {
             </div>
             <div
               onClick={() => openFilterPopup()}
-              className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+              className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
             >
               <FilterIcon width="18" height="18" />
-              <span className="hidden md:inline-flex">Filter</span>
               {filterCount > 0 && (
                 <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                   {filterCount}

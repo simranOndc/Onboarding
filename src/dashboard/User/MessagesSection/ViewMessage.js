@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import AttachmentIcon from "../../../common/icons/AttachmentIcon";
 import BackArrowIcon from "../../../common/icons/BackArrowIcon";

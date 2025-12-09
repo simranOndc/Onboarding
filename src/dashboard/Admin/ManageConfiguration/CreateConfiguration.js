@@ -1,11 +1,11 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
-import { URLS } from "../../../utils/endpoints";
 import { validSeqNum } from "../../../utils/common";
+import { URLS } from "../../../utils/endpoints";
 
 const CreateConfiguration = ({
   setIsOpenCreateRole,
@@ -187,6 +187,7 @@ const CreateConfiguration = ({
           <div className="px-24p pt-12p pb-4p relative overflow-y-auto flex-auto">
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Role"
                 name="roleType"
                 placeholder="Role"
                 value={createRoleData.roleType}
@@ -202,6 +203,7 @@ const CreateConfiguration = ({
                 errorMessage="Please select role"
               />
               <DropdownInput
+                title="Domain"
                 name="category"
                 placeholder="Domain"
                 value={createRoleData.category}
@@ -217,6 +219,7 @@ const CreateConfiguration = ({
                 errorMessage="Please select domain"
               />
               <DropdownInput
+                title="Transaction Type"
                 name="transactionType"
                 placeholder="Transaction Type"
                 value={createRoleData.transactionType}
@@ -232,6 +235,7 @@ const CreateConfiguration = ({
                 errorMessage="Please select transaction type"
               />
               <DropdownInput
+                title="API Version"
                 name="apiVersion"
                 placeholder="API Version"
                 value={createRoleData.apiVersion}
@@ -260,6 +264,7 @@ const CreateConfiguration = ({
                 required={false}
               />
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={createRoleData.status}

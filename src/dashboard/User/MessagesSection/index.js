@@ -1,7 +1,7 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import FilterPopup from "../../../common/FilterPopup";
 import SearchField from "../../../common/FormsFields/SearchField";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
@@ -54,7 +54,7 @@ const MessagesSection = () => {
   const [autoCompleteOptions, setAutoCompleteOptions] = useState([]);
   const [detailPage, setDetailPage] = useState(query ? true : false);
   const [detailID, setDetailID] = useState(Number(query));
-  let navigate = useNavigate();
+  // let navigate = useNavigate();
 
   // Effect to initialize active tab based on search parameters
   useEffect(() => {
@@ -330,7 +330,8 @@ const MessagesSection = () => {
   const backToMainPage = (activetab) => {
     setDetailID("");
     setDetailPage(false);
-    navigate("/message");
+    // navigate("/message");
+    console.error("No message url found");
     if (searchParams.has("type")) {
       searchParams.delete("type");
       setSeachParams(searchParams);
@@ -432,10 +433,9 @@ tab text-left relative text-colorDarkGrey py-10p hover:text-colorLightBlack focu
                       </div>
                       <div
                         onClick={() => openFilterPopup()}
-                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                       >
                         <FilterIcon width="18" height="18" />
-                        <span className="hidden md:inline-flex">Filter</span>
                         {filterCount > 0 && (
                           <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                             {filterCount}
@@ -502,10 +502,9 @@ tab text-left relative text-colorDarkGrey py-10p hover:text-colorLightBlack focu
                       </div>
                       <div
                         onClick={() => openFilterPopup()}
-                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                       >
                         <FilterIcon width="18" height="18" />
-                        <span className="hidden md:inline-flex">Filter</span>
                         {filterCount > 0 && (
                           <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                             {filterCount}

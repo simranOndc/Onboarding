@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
@@ -348,9 +348,9 @@ const MapUserList = ({ tableData, getData }) => {
                   setUserSearch(true);
                 }}
               />
-              <label>
+              <span>
                 Select User <sup className="ondc-required">*</sup>
-              </label>
+              </span>
               <span
                 className={`${
                   userSearch ? `rotate-180` : ``
@@ -404,6 +404,7 @@ const MapUserList = ({ tableData, getData }) => {
           )}
           <div className="relative z-10 ml-12p w-[284px]">
             <DropdownInput
+              title="Select Vertical"
               name=""
               placeholder="Select Vertical"
               value={selectedUserForMap.vertical}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CloseIcon from "../../icons/CloseIcon";
 import DropDownIcon from "../../icons/DropDownIcon";
 import CheckboxInput from "../CheckboxInput/CheckboxInput";
@@ -17,6 +17,8 @@ const NestedDropdownInput = ({
   errorMessage,
   disable,
   label,
+  passLabelValueOptions = null,
+  SHOW_PLACEHOLDER = true,
 }) => {
   // State variables for managing form data and error handling
   const [dropdownOptions, setDropdownOptions] = useState(options);
@@ -115,13 +117,13 @@ const NestedDropdownInput = ({
     if (_set.has(item.value)) {
       // If parent is already selected, remove it and all its children
       _set.delete(item.value);
-      item.options.forEach((data) => {
+      item.options?.forEach((data) => {
         _set.delete(data.value);
       });
     } else {
       // If parent is not selected, add it and all its children
       _set.add(item.value);
-      item.options.forEach((data) => {
+      item.options?.forEach((data) => {
         _set.add(data.value);
       });
     }
@@ -131,7 +133,7 @@ const NestedDropdownInput = ({
   };
 
   // Function to handle selection/deselection of child options
-  const handleChildCheck = (item, childItem) => {
+  const handleChildCheck = (item, childItem, clickedFromChips = false) => {
     const _set = dropdownValues;
     let options = item?.options || [];
     if (_set.has(childItem.value)) {
@@ -139,7 +141,9 @@ const NestedDropdownInput = ({
       const singleChildSelected = options.some((data) => {
         return _set.has(data.value);
       });
-      if (!singleChildSelected) {
+
+      //Parent remains selected even if no children are selected
+      if (!singleChildSelected && clickedFromChips) {
         _set.delete(item.value);
       }
     } else {
@@ -154,6 +158,9 @@ const NestedDropdownInput = ({
     setDropdownValues(_set); // Update the selected values
     onChange(Array.from(_set)); // Update the parent component with the selected values
     setRender((prv) => !prv); // Re-render the component to update the selected values
+    if (clickedFromChips) {
+      getLabelValueData(_set);
+    }
   };
 
   // Function to handle focus loss and close the dropdown
@@ -163,6 +170,26 @@ const NestedDropdownInput = ({
     setOpenID("");
     if (!dropdownValues.size && validateSelf) {
       setError(true);
+    }
+    getLabelValueData();
+  };
+
+  const getLabelValueData = (_dropdownValues = dropdownValues) => {
+    if (typeof passLabelValueOptions === "function") {
+      const labelValArr = [];
+      if (_dropdownValues.size) {
+        dropdownOptions.forEach((data) => {
+          if (_dropdownValues.has(data.value)) {
+            labelValArr.push({ label: data.label, value: data.value });
+          }
+          data.options.forEach((item) => {
+            if (_dropdownValues.has(item.value)) {
+              labelValArr.push({ label: item.label, value: item.value });
+            }
+          });
+        });
+      }
+      passLabelValueOptions(labelValArr);
     }
   };
 
@@ -178,6 +205,7 @@ const NestedDropdownInput = ({
         className={`relative mb-24p nested-dropdown ${className} ${
           focus && "focus"
         }`}
+        title={label}
       >
         <TextInput
           label={label}
@@ -191,6 +219,7 @@ const NestedDropdownInput = ({
           required={required}
           disable={disable}
           onFocus={() => setFocus(true)}
+          SHOW_PLACEHOLDER={SHOW_PLACEHOLDER}
         />
         <DropDownIcon className="drop-arrow" />
         {error && validateSelf && (
@@ -198,7 +227,7 @@ const NestedDropdownInput = ({
             {errorMessage || `Please enter valid info`}
           </div>
         )}
-        <div className="chips pt-4p">
+        <div className={`chips pt-4p ${disable && "disable"}`}>
           {dropdownOptions?.map((item) => {
             const isSelectedParent =
               dropdownValues.has(item.value) ||
@@ -206,7 +235,7 @@ const NestedDropdownInput = ({
             return isSelectedParent ? (
               <div className="flex flex-wrap gap-8p mt-8p">
                 <span className="text-sm text-colorGrey">{item.label}: </span>
-                {item.options.map((child, i) => {
+                {item.options?.map((child, i) => {
                   return (
                     dropdownValues.has(child.value) && (
                       <span
@@ -216,7 +245,7 @@ const NestedDropdownInput = ({
                         {child.label}
                         <span
                           className="ml-4p cursor-pointer shrink-0"
-                          onClick={() => handleChildCheck(item, child)}
+                          onClick={() => handleChildCheck(item, child, true)}
                         >
                           <CloseIcon width="18" height="18" />
                         </span>
@@ -226,7 +255,7 @@ const NestedDropdownInput = ({
                 })}
               </div>
             ) : (
-              ""
+              <></>
             );
           })}
         </div>

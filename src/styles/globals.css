@@ -56,6 +56,16 @@ body.has-modal {
   overflow: hidden;
   max-height: 100vh;
 }
+body.voice-modal .login-head {
+  z-index: 1 !important;
+  overflow: hidden;
+}
+body.no-modal .login-head {
+  z-index: 9999 !important;
+}
+body.voice-modal .visible-view {
+  overflow: hidden;
+}
 
 h1,
 h2,
@@ -169,6 +179,7 @@ button {
   margin-left: auto;
   margin-right: auto;
 }
+
 .header-container {
   max-width: 1360px;
   padding-left: 20px;
@@ -191,6 +202,10 @@ button {
   overflow: auto;
 }
 
+.top-label {
+  margin-bottom: 4px;
+  font-size: 14px;
+}
 a:focus,
 button:focus,
 input:focus {
@@ -238,6 +253,34 @@ input::-webkit-contacts-auto-fill-button {
   height: 62px;
 }
 
+/* Hide home page sidebar for NP screens */
+.np-screen .left-side-container {
+  display: none;
+}
+.admin-screen .np-left-sidebar {
+  display: none;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.shimmer-effect {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 174, 239, 0.8) 25%,
+    rgba(0, 174, 239, 0.4) 50%,
+    rgba(0, 174, 239, 0.8) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
 @media (min-width: 1024px) {
   .ondc-header-height {
     height: 98px;
@@ -257,8 +300,31 @@ input::-webkit-contacts-auto-fill-button {
   -ms-overflow-style: none; /* IE and Edge */
   scrollbar-width: none; /* Firefox */
 }
+
+.mob-layer {
+  z-index: 99;
+  position: relative;
+  &:before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+  }
+}
+.mob-tts {
+  top: 50% !important;
+  left: 0 !important;
+  transform: translateY(-50%) !important;
+}
+
 /*********Manage sidebar***********/
 @media (min-width: 1024px) {
+  .login label {
+    display: flex;
+  }
   .left-sidebar {
     flex: 0 0 342px;
     padding-right: 30px;
@@ -376,6 +442,7 @@ input::-webkit-contacts-auto-fill-button {
   background-position: 0 0;
   z-index: -1;
 }
+
 @media (min-width: 1024px) {
   .bg-logo-img:before {
     background-size: 300px;
@@ -566,10 +633,6 @@ input[type="file"]::-webkit-file-upload-button {
   border-bottom-left-radius: 20px;
   border-bottom-right-radius: 20px;
 }
-.crud_tbale div[class*="_TableRow"] > div {
-  padding: 10px 0 10px;
-  min-height: 72px;
-}
 .userSearchList {
   max-height: 270px;
   overflow: auto;
@@ -593,6 +656,32 @@ input[type="file"]::-webkit-file-upload-button {
   padding-top: 4px;
   font-size: 14px;
   line-height: 20px;
+}
+
+.issue-page::after {
+  position: absolute;
+  top: -29px;
+  font-weight: 700;
+  font-size: 14px;
+}
+.issue-page.label13::after {
+  content: "Due Date";
+}
+.issue-page.label15::after {
+  content: "Raised On Date";
+}
+.issue-page.label17::after {
+  content: "Updated On Date";
+}
+
+.issue-admin.label15::after {
+  content: "Due Date";
+}
+.issue-admin.label17::after {
+  content: "Raised On Date";
+}
+.issue-admin.label19::after {
+  content: "Updated On Date";
 }
 
 /****************/
@@ -673,6 +762,11 @@ input[type="file"]::-webkit-file-upload-button {
   color: rgba(51, 51, 51, 0.5);
   font-weight: bold;
 }
+
+.custom-select .filterDropdown {
+  z-index: 6;
+}
+
 /* end custom-select */
 .adminHumberger {
   position: fixed;
@@ -682,6 +776,40 @@ input[type="file"]::-webkit-file-upload-button {
   display: flex;
   transition: all 0.2s;
 }
+
+.bordered-option__option {
+  border-bottom: 1px solid #f0f0f0;
+}
+.bordered-option__indicator.bordered-option__dropdown-indicator {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  display: inline-block;
+  margin-right: 12px;
+}
+.bordered-option__indicator.bordered-option__dropdown-indicator::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #838383;
+  border-radius: 50%;
+  background: transparent;
+}
+.bordered-option__indicator.bordered-option__dropdown-indicator::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  bottom: 2px;
+  width: 6px;
+  height: 2px;
+  background: #838383;
+  border-radius: 1px;
+  transform: rotate(45deg);
+}
+
 @media (min-width: 1024px) {
   .adminHumberger {
     top: 75px;
@@ -693,7 +821,7 @@ input[type="file"]::-webkit-file-upload-button {
     margin-left: 0;
     width: 100%;
   }
-  .hide-leftmenu .admin-header .ondc-header__logo {
+  .hide-leftmenu .admin-header .ondc-header-logo-v2 {
     margin-left: 40px !important;
   }
   .hide-leftmenu .admin-nav.open {
@@ -704,7 +832,7 @@ input[type="file"]::-webkit-file-upload-button {
   .hide-leftmenu .admin-bg-gray {
     padding-left: 60px;
   }
-  .hide-leftmenu .admin-header .ondc-header__logo {
+  .hide-leftmenu .admin-header .ondc-header-logo-v2 {
     margin-left: 0px !important;
   }
   .compliance-hide-sidebar .admin-bg-gray {
@@ -853,6 +981,7 @@ input[type="file"]::-webkit-file-upload-button {
 }
 .list-style ol {
   list-style-type: decimal;
+  list-style-position: inside; /* Ensures numbers align with text */
   padding-left: 20px;
 }
 .list-style ul {
@@ -944,4 +1073,31 @@ input[type="file"]::-webkit-file-upload-button {
   .overflow-hidden .crud_tbale .crud_tbale > div:first-child {
     padding-bottom: 0px;
   }
+}
+
+@media (min-width: 697px) and (max-width: 853px) {
+  .deffered-screen.obl-col {
+    flex: 0 0 34vw;
+  }
+}
+
+@media (max-width: 500px) {
+  .container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .issue-container {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .issue-container {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+}
+.disable .mention-editor-container {
+    user-select: text !important;
 }

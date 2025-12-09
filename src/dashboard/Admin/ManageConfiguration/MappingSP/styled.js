@@ -12,32 +12,11 @@ export const SpManageConfigurationTable = styled.div`
   .crud_tbale.manageConfigurationList
     div[class*="rdt_TableHeadRow"]
     > div[data-column-id="1"] {
-    // position: sticky;
-    // background-color: #f9f9f9;
-    // left: 0px;
-    // text-align: center;
-    // margin: 0 !important;
     min-width: 100px;
-    // z-index: 1;
     max-width: 100px;
-  }
-  .crud_tbale.manageConfigurationList
-    div[class*="rdt_TableHeadRow"]
-    > div[data-column-id="1"]
-    > div {
-    // justify-content: center;
-    // align-items: center;
   }
 
   .crud_tbale.manageConfigurationList div[id*="cell-1"] {
-    // position: sticky;
-    // background-color: #fff;
-    // left: 0px;
-    // text-align: center;
-    // z-index: 1;
-    // justify-content: center;
-    // align-items: center;
-    // margin: 0;
     min-width: 100px;
     max-width: 100px;
   }
@@ -159,11 +138,11 @@ export const SpManageConfigurationTable = styled.div`
     > div[class*="_TableCol"]:last-child {
     background-color: #f9f9f9;
   }
-  // &.registry {
-  //   .crud_tbale.manageConfigurationList
-  //     div[class*="_TableHeadRow"]
-  //     > div[class*="_TableCol"]:nth-child(8) {
-  //     min-width: 80px;
-  //   }
-  // }
+`;
+
+export const MappingComp = styled.div`
+  .sp-mapping__menu {
+    height: 181px;
+    overflow-y: scroll;
+  }
 `;

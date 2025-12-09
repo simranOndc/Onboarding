@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import SearchField from "../../../common/FormsFields/SearchField";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
@@ -59,25 +59,26 @@ const ManageResource = () => {
     tableRendrer(resourceData);
   }, [resourceData, selectedUser, isMoreItem]);
 
+  const getAutoComplete = async () => {
+    let payload = {};
+    if (!isEmpty(debouncedQuery)) {
+      payload.search = debouncedQuery;
+    }
+    const res = await apiCallPost(URLS.GET_RESOURCE, payload, true, false);
+    if (res?.status === 200 && res?.data?.data) {
+      let options = [];
+      res?.data?.data?.list?.forEach((item) => {
+        let obj = {
+          searchX: item.title,
+          searchY: item.resource_name,
+        };
+        options.push(obj);
+      });
+      setAutoCompleteOptions(options);
+    }
+  };
+
   useEffect(() => {
-    const getAutoComplete = async () => {
-      let payload = {};
-      if (!isEmpty(debouncedQuery)) {
-        payload.search = debouncedQuery;
-      }
-      const res = await apiCallPost(URLS.GET_RESOURCE, payload, true, false);
-      if (res?.status === 200 && res?.data?.data) {
-        let options = [];
-        res?.data?.data?.list?.forEach((item) => {
-          let obj = {
-            searchX: item.title,
-            searchY: item.resource_name,
-          };
-          options.push(obj);
-        });
-        setAutoCompleteOptions(options);
-      }
-    };
     if (debouncedQuery?.length > 2) {
       getAutoComplete();
     }
@@ -113,7 +114,7 @@ const ManageResource = () => {
   };
 
   const getResourceList = async (filters = filtersPayload) => {
-    let payload = { ...filters, search: debouncedQuery };
+    let payload = { ...filters, search: searchKey };
     const data = await apiCallPost(URLS.GET_RESOURCE, payload, true);
     if (data.status === 200 && data.data.data) {
       setResourceData(data.data.data);
@@ -360,10 +361,9 @@ const ManageResource = () => {
             </div>
             <div
               onClick={() => openFilterPopup()}
-              className="rounded-lg border border-colorDarkGrey/20 ml-12p min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
+              className="rounded-lg border border-colorDarkGrey/20 ml-12p flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
             >
               <FilterIcon />
-              Filter
               {filterCount > 0 && (
                 <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                   {filterCount}

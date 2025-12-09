@@ -1,0 +1,9 @@
+.map-service-modal .rdt_TableHead .rdt_TableCol:first-child {
+    flex: 0 0 50px;
+    min-width: unset;
+}
+
+.map-service-modal .rdt_TableRow .rdt_TableCell:first-child {
+    flex: 0 0 50px;
+    min-width: unset;
+}

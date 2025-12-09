@@ -1,17 +1,17 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
-import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
-import SubmitBtn from "../../../../common/submitBtn/index";
 import BackIcon from "../../../../common/icons/BackIcon";
-import FillAngleArrowWcircleIcon from "../../../../common/icons/FillAngleArrowWcircleIcon";
-import DownOutlineArrow from "../../../../common/icons/DownOutlineArrow";
-import { CheckBoxPartial } from "./styled";
 import CheckboxPartialIcon from "../../../../common/icons/CheckboxPartialIcon";
+import DownOutlineArrow from "../../../../common/icons/DownOutlineArrow";
+import FillAngleArrowWcircleIcon from "../../../../common/icons/FillAngleArrowWcircleIcon";
+import CommonPopup from "../../../../common/popup";
+import SubmitBtn from "../../../../common/submitBtn/index";
 import { ToastMessages } from "../../../../common/ToastMessages";
 import { apiCallPost } from "../../../../utils/api";
 import { URLS } from "../../../../utils/endpoints";
-import CommonPopup from "../../../../common/popup";
+import { CheckBoxPartial } from "./styled";
 
 const statusOptions = [
   { label: "Active", value: "1" },
@@ -105,7 +105,7 @@ const CreateRole = ({
         unCheckCount = 0;
 
       parentData?.modules?.forEach((data) => {
-        if (data?.parent_id) return;
+        if (data?.parent_id || data?.slug === "issues") return;
         totalCount = totalCount + 1;
         if (data[fieldName] === 1) {
           checkCount = checkCount + 1;
@@ -223,6 +223,7 @@ const CreateRole = ({
             maxLength={500}
           />
           <DropdownInput
+            title="Status"
             name="status"
             placeholder="Status"
             value={permissionsData.status}
@@ -252,9 +253,8 @@ const CreateRole = ({
           return (
             <div
               key={permission?.module_name}
-              className={`permission-row rounded-[8px] border overflow-hidden ${
-                isExpanded && "border-bgDarkBlue/40"
-              }`}
+              className={`permission-row rounded-[8px] border overflow-auto ${isExpanded && "border-bgDarkBlue/40"
+                }`}
             >
               <div className="px-12p py-[9px] text-sm text-colorLightBlack bg-colorGreyLight/40 font-bold flex justify-between items-center">
                 {permission?.module_name}
@@ -264,9 +264,8 @@ const CreateRole = ({
                       if (permission?.disable === 1) return;
                       handleChange(e, "view", index);
                     }}
-                    className={`${
-                      permission?.disable === 1 && "disable"
-                    } cursor-pointer min-w-[28px] text-center text-xs color-colorDarkGrey relative partial-selected`}
+                    className={`${permission?.disable === 1 && "disable"
+                      } cursor-pointer min-w-[28px] text-center text-xs color-colorDarkGrey relative partial-selected`}
                   >
                     <CheckboxInput
                       className="flex text-xs font-bold mb-0"
@@ -289,9 +288,8 @@ const CreateRole = ({
                       if (permission?.disable === 1) return;
                       handleChange(e, "edit", index);
                     }}
-                    className={`${
-                      permission?.disable === 1 && "disable"
-                    } cursor-pointer min-w-[28px] text-center text-xs color-colorDarkGrey relative partial-selected`}
+                    className={`${permission?.disable === 1 && "disable"
+                      } cursor-pointer min-w-[28px] text-center text-xs color-colorDarkGrey relative partial-selected`}
                   >
                     <CheckboxInput
                       className="flex text-xs font-bold mb-0"
@@ -314,9 +312,8 @@ const CreateRole = ({
                       if (permission?.disable === 1) return;
                       handleChange(e, "delete", index);
                     }}
-                    className={`${
-                      permission?.disable === 1 && "disable"
-                    } cursor-pointer min-w-[28px] text-center text-xs color-colorDarkGrey relative partial-selected`}
+                    className={`${permission?.disable === 1 && "disable"
+                      } cursor-pointer min-w-[28px] text-center text-xs color-colorDarkGrey relative partial-selected`}
                   >
                     <CheckboxInput
                       className="flex text-xs font-bold mb-0"
@@ -372,8 +369,8 @@ const CreateRole = ({
                 </div>
                 <div className="sm:grid md:grid-cols-2 sm:gap-x-1">
                   {permission?.modules?.map((data, childIndex) => {
-                    return (
-                      !data?.parent_id && (
+                    if (!data?.parent_id && data?.slug !== "issues")
+                      return (
                         <div
                           key={data.id}
                           className="px-12p py-[9px] rounded-[4px] text-xs color-colorDarkGrey font-bold flex justify-between items-center border border-colorGreyLight"
@@ -388,9 +385,8 @@ const CreateRole = ({
                               }}
                             >
                               <CheckboxInput
-                                className={`${
-                                  permission?.disable === 1 && "disable"
-                                } w-24p h-24p mb-0 mx-auto`}
+                                className={`${permission?.disable === 1 && "disable"
+                                  } w-24p h-24p mb-0 mx-auto`}
                                 name={`checkbox_1`}
                                 checked={data.view === 1}
                               />
@@ -403,9 +399,8 @@ const CreateRole = ({
                               }}
                             >
                               <CheckboxInput
-                                className={`${
-                                  permission?.disable === 1 && "disable"
-                                } w-24p h-24p mb-0 mx-auto`}
+                                className={`${permission?.disable === 1 && "disable"
+                                  } w-24p h-24p mb-0 mx-auto`}
                                 name={`checkbox_1`}
                                 checked={data.edit === 1}
                               />
@@ -418,17 +413,15 @@ const CreateRole = ({
                               }}
                             >
                               <CheckboxInput
-                                className={`${
-                                  permission?.disable === 1 && "disable"
-                                } w-24p h-24p mb-0 mx-auto`}
+                                className={`${permission?.disable === 1 && "disable"
+                                  } w-24p h-24p mb-0 mx-auto`}
                                 name={`checkbox_1`}
                                 checked={data.delete === 1}
                               />
                             </div>
                           </div>
                         </div>
-                      )
-                    );
+                      );
                   })}
                 </div>
               </div>

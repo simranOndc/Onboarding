@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import DropdownInput from "../../../../../common/FormsFields/DropdownInput";
 import { ToastSucessMsg } from "../../../../../common/ToastMessages";
@@ -89,7 +89,6 @@ const OperationalRequirementOps = () => {
     let tableList = tableData?.list;
     if (tableList) {
       setTableBody(tableList);
-      setTHead(tableHeaders);
     }
     tableHeaders?.map((item) => {
       let obj = {
@@ -100,6 +99,7 @@ const OperationalRequirementOps = () => {
 
       column.push(obj);
     });
+    setTHead(column);
   }, [tableData, showMore]);
   const getMeta = async () => {
     const res = await apiCallPost(URLS.POST_CREATE_PLAN_META, {}, true);
@@ -292,6 +292,7 @@ const OperationalRequirementOps = () => {
               <div className="flex lg:flex-wrap items-center gap-[6px]">
                 <div className="relative custom-select">
                   <DropdownInput
+                    title="Status:"
                     name="filterDropdown"
                     placeholder="Status:"
                     value={selectedStatus}

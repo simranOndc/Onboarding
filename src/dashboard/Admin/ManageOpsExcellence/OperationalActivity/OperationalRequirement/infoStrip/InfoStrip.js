@@ -1,5 +1,3 @@
-import React from "react";
-
 const InfoStrip = ({ selectedRow }) => {
   return (
     <div className="mb-24p border border-orangeColor bg-orangeColor/20 rounded w-full flex flex-wrap items-center lg:justify-between">

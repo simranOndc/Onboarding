@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { checkValidation } from "../../../utils/common";
 import CloseIcon from "../../icons/CloseIcon";
 import { InputBox } from "./styled";

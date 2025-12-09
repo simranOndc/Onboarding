@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 const LinearChart = ({ data }) => {
   // State variable for managing chart data

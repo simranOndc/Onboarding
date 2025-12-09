@@ -1,13 +1,18 @@
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from "axios";
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../../redux/login/loginSlice";
 import { user } from "../../redux/userDetails/userSlice";
 import { apiCallPost } from "../../utils/api";
-import { checkValidation, decryptData, emailPattern } from "../../utils/common";
+import {
+  checkValidation,
+  decryptData,
+  emailPattern,
+  isApiSuccess,
+} from "../../utils/common";
 import { URLS } from "../../utils/endpoints";
 import CanvasCaptcha from "../Captcha";
 import { getCookie, removeCookie, setCookie } from "../CookieUtil";
@@ -18,17 +23,23 @@ import MailTo from "../mailTo";
 import SubmitBtn from "../submitBtn";
 import SlickSlider from "./slider";
 import { tailwindClass } from "./tailwindClasses";
+import { kycVerified } from "../../redux/kyc/kycSlice";
+import {
+  selectedOrgName,
+  selectOrg,
+} from "../../redux/selectOrganisation/selectOrganisationSlice";
+
+const secretKey = process.env.REACT_APP_REDUX_ENCRYPTION_SECRET_KEY;
 
 const Login = () => {
   // State variables for managing form data and error handling
-  const access_credential = decryptData(getCookie("XYTRRF%$##*&YT"));
+  const access_credential = decryptData(getCookie(secretKey));
   const isLogin = useSelector((state) => state?.isLogin?.isLogin);
-  const userData = useSelector((state) => state.userDetails.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
   const [isCaptchError, setIsCaptchError] = useState(true);
   const [resetCaptcha, setResetCaptcha] = useState(true);
   const [isGoogleLogin, setIsGoogleLogin] = useState(false);
   const [googleEmail, setGoogleEmail] = useState();
-
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
@@ -47,7 +58,7 @@ const Login = () => {
   // redirect user to dashboard if already logged in
   useEffect(() => {
     if (isLogin && !userData.is_admin) {
-      navigate("/");
+      navigate("/home");
     }
     if (isLogin && userData.is_admin) {
       navigate("/admin");
@@ -110,26 +121,39 @@ const Login = () => {
         remember_me: isChecked,
       };
       const data = await apiCallPost(URLS.POST_LOGIN, payload, true);
-      if (data?.data?.data?.token) {
+      const response = data?.data?.data;
+      if (response?.token) {
+        dispatch(selectOrg(false));
+        dispatch(kycVerified(response?.user?.is_kyc_verified));
         dispatch(login());
-        dispatch(user({ ...data?.data?.data?.user }));
-        setCookie(
-          "token",
-          data?.data?.data?.token,
-          +data?.data?.data?.token_valid_hours
+        dispatch(
+          user({
+            ...response?.user,
+            ["requires_organization_selection"]:
+              response?.requires_organization_selection,
+          })
         );
+        setCookie("token", response?.token, +response?.token_valid_hours);
         setCookie(
           "token_expire",
-          moment().add(+data?.data?.data?.token_valid_hours, "hours"),
-          +data?.data?.data?.token_valid_hours
+          moment().add(+response?.token_valid_hours, "hours"),
+          +response?.token_valid_hours
         );
         setCookie(
           "uv_desk_token",
-          data?.data?.data?.uv_desk_token,
-          +data?.data?.data?.token_valid_hours
+          response?.uv_desk_token,
+          +response?.token_valid_hours
         );
         rememberSetCookie();
-        navigate(data?.data?.data?.redirect_to || "/");
+        navigate(response?.redirect_to || "/home");
+      } else if (
+        response?.requires_organization_selection &&
+        isApiSuccess(data) &&
+        !response?.user?.is_admin
+      ) {
+        rememberSetCookie();
+        dispatch(selectedOrgName(""));
+        navigate(`/select-organisation?user_id=${response?.user_id}`);
       } else {
         changeCaptcha();
       }
@@ -144,16 +168,16 @@ const Login = () => {
   const rememberSetCookie = () => {
     if (isChecked) {
       setCookie(
-        "XYTRRF%$##*&YT",
+        secretKey,
         {
-          email: loginData?.mail?.toLowerCase(),
-          password: loginData.password,
+          email: loginData?.mail?.toLowerCase() || "",
+          password: loginData.password || "",
           isRemember: isChecked,
         },
         "id"
       );
     } else {
-      removeCookie("XYTRRF%$##*&YT");
+      removeCookie(secretKey);
     }
   };
 
@@ -222,14 +246,14 @@ const Login = () => {
               }
               navigate("/sign-up");
             }
-          });
+          }); // Closing of apiCallPost
         })
         .catch((err) => console.log(err));
     }
   }, [googleOauth]);
 
   return (
-    <div className="container-fluid">
+    <div className="container-fluid login">
       <div className={`${tailwindClass.signin_wrapper}`}>
         <div className={`${tailwindClass.signin_left}`}>
           <SlickSlider />
@@ -335,16 +359,19 @@ const Login = () => {
             <p className="text-center mt-20p">
               <span>New to Portal -</span>
               <span className={`${tailwindClass.signin_signIn_link}`}>
-                <Link to="/user-confirmation"> Sign-Up</Link>
+                <Link to="/sign-up"> Sign-Up</Link>
               </span>
             </p>
           </div>
           <div className={`${tailwindClass.signin_footer} md:block`}>
-            For problems related to login, please reach out to <br /> us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org "
-              label="portal-support@ondc.org "
-            />
+            For problems related to login, please{" "}
+            <Link
+              to="/guest-support-request"
+              className="font-bold text-[#00aeef]"
+            >
+              click here
+            </Link>
+            &nbsp; to request support.
           </div>
         </div>
       </div>

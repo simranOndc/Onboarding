@@ -1,4 +1,3 @@
-import React from "react";
 import CloseIcon from "../icons/CloseIcon";
 import SubmitBtn from "../submitBtn";
 
@@ -27,25 +26,26 @@ const UnmapPopup = ({ rowList, setChildToParentValue, selectedUser }) => {
                 <span className="text-colorGrey font-normal absolute left-0">
                   Role -
                 </span>{" "}
-                {rowList?.role_name}
+                {rowList?.role_name || rowList?.role_title}
               </li>
               <li className="text-sm font-bold color-[#484D68] basis-2/4 mb-1 relative pl-5">
                 <span className="text-colorGrey font-normal absolute left-0">
                   Domain -
                 </span>{" "}
-                {rowList?.category_name}
+                {rowList?.category_name || rowList?.category_title}
               </li>
               <li className="text-sm font-bold color-[#484D68] basis-2/4 relative pl-8">
                 <span className="text-colorGrey font-normal absolute left-0">
                   Transaction Type -
                 </span>{" "}
-                {rowList?.transaction_type_name}
+                {rowList?.transaction_type_name ||
+                  rowList?.transaction_type_title}
               </li>
               <li className="text-sm font-bold color-[#484D68] basis-2/4 relative pl-2">
                 <span className="text-colorGrey font-normal absolute left-0">
                   API -
                 </span>
-                {rowList?.api_version_name}
+                {rowList?.api_version_name || rowList?.api_version_title}
               </li>
             </ul>
           </div>

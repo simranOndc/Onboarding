@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 
 const ViewMoreLess = ({ html, maxChar, className }) => {
   const [isExpanded, setIsExpanded] = useState(false); // Set the initial state of the toggle

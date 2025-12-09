@@ -1,4 +1,3 @@
-import React from "react";
 import { isEmpty } from "../../../utils/common";
 import CloseIcon from "../../icons/CloseIcon";
 import SubmitBtn from "../../submitBtn";
@@ -12,14 +11,12 @@ const DeleteRolePopup = (props) => {
     let value;
     if (ids?.canEnable) {
       value = `Are you sure you want to change the status to “Enable” for ${selectedUser?.name}?`;
-    } else {
-      if (ids?.onlySPOC === false && ids?.canDisable === true) {
-        value = `Would you like to change the status to “Disable” for ${selectedUser?.name}? Disabling will unmap the user from all assigned Interests.`;
-      } else if (ids?.onlySPOC === true && ids?.canDisable === false) {
-        value = `To change the status to “Disable”, please assign another SPOC to the verticals listed below, as ${selectedUser?.name} is sole SPOC for these verticals.`;
-      } else if (ids?.canDisable === true) {
-        value = `Are you sure you want to change the status to “Disable” for ${selectedUser?.name}?`;
-      }
+    } else if (ids?.onlySPOC === false && ids?.canDisable === true) {
+      value = `Would you like to change the status to “Disable” for ${selectedUser?.name}? Disabling will unmap the user from all assigned Interests.`;
+    } else if (ids?.onlySPOC === true && ids?.canDisable === false) {
+      value = `To change the status to “Disable”, please assign another SPOC to the verticals listed below, as ${selectedUser?.name} is sole SPOC for these verticals.`;
+    } else if (ids?.canDisable === true) {
+      value = `Are you sure you want to change the status to “Disable” for ${selectedUser?.name}?`;
     }
     return value;
   };

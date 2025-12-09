@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useLayoutEffect, useState } from "react";
+import { useContext, useEffect, useLayoutEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { Link, createSearchParams, useNavigate } from "react-router-dom";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
@@ -99,12 +99,14 @@ const SubmitInterest = () => {
     };
 
     // Loader state while fetching data
-    !details.api_version_id.value &&
-    (details.role_id.value ||
-      details.category_id.value ||
-      details.transaction_type_id.value)
-      ? setIsLoader(true)
-      : "";
+    if (
+      !details?.api_version_id?.value &&
+      (details?.role_id?.value ||
+        details?.category_id?.value ||
+        details?.transaction_type_id?.value)
+    ) {
+      setIsLoader(true);
+    }
 
     // API call to fetch dropdown data
     const data = await apiCallPost(
@@ -192,11 +194,10 @@ const SubmitInterest = () => {
   const checkError = () => {
     let isValid;
     if (
-      !createDetails ||
-      !createDetails.api_version_id ||
-      !createDetails.category_id ||
-      !createDetails.role_id ||
-      !createDetails.transaction_type_id
+      !createDetails?.api_version_id ||
+      !createDetails?.category_id ||
+      !createDetails?.role_id ||
+      !createDetails?.transaction_type_id
     ) {
       isValid = true;
     } else {
@@ -260,7 +261,8 @@ const SubmitInterest = () => {
           navigate({
             pathname: "/manage-user/",
             search: createSearchParams({
-              tab: "Map/ Un-Map User",
+              // tab: "Map/ Un-Map User",
+              tab: "Add+User",
             }).toString(),
           });
         } else {
@@ -576,6 +578,7 @@ const SubmitInterest = () => {
             </div>
             <div className="px-24p">
               <DropdownInput
+                title="Role"
                 name="role"
                 placeholder="Role"
                 value={editData?.role_id}
@@ -590,6 +593,7 @@ const SubmitInterest = () => {
               />
 
               <DropdownInput
+                title="Domain"
                 name="category"
                 placeholder="Domain"
                 value={editData?.category_id}
@@ -604,6 +608,7 @@ const SubmitInterest = () => {
               />
 
               <DropdownInput
+                title="Transaction Type"
                 name="transaction_type"
                 placeholder="Transaction type"
                 value={editData?.transaction_type_id}
@@ -617,6 +622,7 @@ const SubmitInterest = () => {
                 errorMessage="Please select a value for Transaction Type."
               />
               <DropdownInput
+                title="API Version"
                 name="api_version"
                 placeholder="API Version"
                 value={editData?.api_version_id}

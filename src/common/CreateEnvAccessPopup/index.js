@@ -1,15 +1,15 @@
-import React, { useEffect, useState } from "react";
-import CheckboxInput from "../../../../../common/FormsFields/CheckboxInput/CheckboxInput";
-import DropdownInput from "../../../../../common/FormsFields/DropdownInput";
-import RadioboxInput from "../../../../../common/FormsFields/RadioboxInput/RadioboxInput";
-import TextInput from "../../../../../common/FormsFields/TextInput/TextInput";
-import { ToastMessages } from "../../../../../common/ToastMessages";
-import CloseIcon from "../../../../../common/icons/CloseIcon";
-import InfoIcon from "../../../../../common/icons/InfoIcon";
-import SubmitBtn from "../../../../../common/submitBtn";
-import { apiCallPost } from "../../../../../utils/api";
-import { emailPattern, fqdnPattern } from "../../../../../utils/common";
-import { URLS } from "../../../../../utils/endpoints";
+import { useEffect, useState } from "react";
+import DropdownInput from "../FormsFields/DropdownInput";
+import RadioboxInput from "../FormsFields/RadioboxInput/RadioboxInput";
+import TextInput from "../FormsFields/TextInput/TextInput";
+import { ToastMessages } from "../ToastMessages";
+import CloseIcon from "../icons/CloseIcon";
+// import InfoIcon from "../icons/InfoIcon";
+import { apiCallPost } from "../../utils/api";
+import { emailPattern, fqdnPattern } from "../../utils/common";
+import { URLS } from "../../utils/endpoints";
+import NestedDropdownInput from "../FormsFields/NestedDropdownInput";
+import SubmitBtn from "../submitBtn";
 
 // Initial data structure for form inputs
 const initialData = {
@@ -149,19 +149,11 @@ const CreateEnvAccessRequestPopup = ({
 
   // Handle form input changes
   const handleInputs = (e) => {
-    setInputsData({ ...inputsData, [e.target.name]: e.target.value });
-  };
-
-  // Handle checkbox input changes
-  const handleCheckBox = (e) => {
-    let _domain = inputsData?.domain;
-    const value = +e.target.value;
-    if (_domain.includes(value)) {
-      _domain = _domain.filter((data) => data !== value);
-    } else {
-      _domain.push(value);
+    const _inputsData = { ...inputsData };
+    if (e.target.name === "environment") {
+      _inputsData.env_request_type = "";
     }
-    setInputsData({ ...inputsData, domain: _domain });
+    setInputsData({ ..._inputsData, [e.target.name]: e.target.value });
   };
 
   // Handle dropdown input changes
@@ -196,7 +188,8 @@ const CreateEnvAccessRequestPopup = ({
       !inputsData?.domain?.length ||
       !inputsData?.subscriber_id?.trim() ||
       !inputsData?.subscriber_url?.trim() ||
-      !inputsData?.tsp_organisation_name?.trim()
+      // !inputsData?.tsp_organisation_name?.trim() ||
+      !inputsData?.env_request_type
     ) {
       error = true;
     }
@@ -243,6 +236,7 @@ const CreateEnvAccessRequestPopup = ({
         subscriber_id: inputsData?.subscriber_id,
         subscriber_url: inputsData?.subscriber_url,
         tsp_organisation_name: inputsData?.tsp_organisation_name,
+        env_request_type: inputsData?.env_request_type,
       };
       const data = await apiCallPost(
         URLS.CREATE_ENVIRONMENT_ACCESS,
@@ -287,6 +281,54 @@ const CreateEnvAccessRequestPopup = ({
           </div>
           <div className="px-24p pt-14p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
             {selectedTabId === 2 && (
+              <div className="mb-[32px] border border-orangeColor bg-orangeColor/20 rounded w-full flex flex-wrap justify-between">
+                <div className="relative py-12p mx-12p ">
+                  <div className="text-sm flex cursor-pointer">
+                    <span className="text-[#838383] font-normal mr-10p shrink-0">
+                      Role:
+                    </span>
+                    <span className="block font-bold text-[#484D68]">
+                      {interestLevelData?.role_name ||
+                        interestLevelData?.role_title}
+                    </span>
+                  </div>
+                </div>
+                <div className="relative py-12p mx-12p ">
+                  <div className="text-sm flex cursor-pointer">
+                    <span className="text-[#838383] font-normal mr-10p shrink-0">
+                      Domain:
+                    </span>
+                    <span className="block font-bold text-[#484D68]">
+                      {interestLevelData?.category_name ||
+                        interestLevelData?.category_title}
+                    </span>
+                  </div>
+                </div>
+                <div className="relative py-12p mx-12p ">
+                  <div className="text-sm flex cursor-pointer">
+                    <span className="text-[#838383] font-normal mr-10p shrink-0">
+                      Transaction Type:
+                    </span>
+                    <span className="block font-bold text-[#484D68]">
+                      {interestLevelData?.transaction_type_name ||
+                        interestLevelData?.transaction_type_title}
+                    </span>
+                  </div>
+                </div>
+                <div className="relative py-12p mx-12p ">
+                  <div className="text-sm flex cursor-pointer">
+                    <span className="text-[#838383] font-normal mr-10p shrink-0">
+                      API:
+                    </span>
+                    <span className="block font-bold text-[#484D68]">
+                      {interestLevelData?.api_version_name ||
+                        interestLevelData?.api_version_title}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            )}
+            {selectedTabId === 2 && (
               <div className="text-sm font-bold text-colorGrey mb-12p">
                 Please Select the Enviroment
               </div>
@@ -322,7 +364,7 @@ const CreateEnvAccessRequestPopup = ({
                     <RadioboxInput
                       name="environment"
                       value="beta-prod"
-                      label="Beta-Prod/Prod"
+                      label="Prod"
                       id="beta-prod"
                       checked={inputsData?.environment === "beta-prod"}
                       onChange={(e) => handleInputs(e)}
@@ -332,35 +374,38 @@ const CreateEnvAccessRequestPopup = ({
               </div>
             )}
 
-            <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
-              <TextInput
-                label="Name of Entity "
-                name="name"
-                validationType="name"
-                value={inputsData?.name}
-                disable={true}
-                onChange={(e) => {
-                  handleInputs(e);
-                }}
-                errorMessage="Please enter valid name"
-                required={true}
-              />
-              <TextInput
-                label="Entity SPOC email Address "
-                name="email"
-                validationType="email"
-                value={inputsData?.email}
-                disable={true}
-                onChange={(e) => {
-                  handleInputs(e);
-                }}
-                errorMessage="Please enter valid email"
-                required={true}
-              />
-            </div>
-            {selectedTabId !== 2 && (
+            {selectedTabId === 1 && (
+              <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
+                <TextInput
+                  label="Name of Entity "
+                  name="name"
+                  validationType="name"
+                  value={inputsData?.name}
+                  disable={true}
+                  onChange={(e) => {
+                    handleInputs(e);
+                  }}
+                  errorMessage="Please enter valid name"
+                  required={true}
+                />
+                <TextInput
+                  label="Entity SPOC email Address "
+                  name="email"
+                  validationType="email"
+                  value={inputsData?.email}
+                  disable={true}
+                  onChange={(e) => {
+                    handleInputs(e);
+                  }}
+                  errorMessage="Please enter valid email"
+                  required={true}
+                />
+              </div>
+            )}
+            {selectedTabId === 1 && (
               <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
                 <DropdownInput
+                  title="Role"
                   name="role"
                   placeholder="Role"
                   value={inputsData?.role}
@@ -374,6 +419,7 @@ const CreateEnvAccessRequestPopup = ({
                 />
 
                 <DropdownInput
+                  title="Domain"
                   name="category"
                   placeholder="Domain"
                   value={inputsData?.category}
@@ -386,6 +432,7 @@ const CreateEnvAccessRequestPopup = ({
                   validateSelf={envRequired}
                 />
                 <DropdownInput
+                  title="Transaction Type"
                   name="transactionType"
                   placeholder="Transaction Type"
                   value={inputsData?.transaction}
@@ -398,6 +445,7 @@ const CreateEnvAccessRequestPopup = ({
                   validateSelf={envRequired}
                 />
                 <DropdownInput
+                  title="API"
                   name="api"
                   placeholder="API"
                   value={inputsData?.api}
@@ -413,42 +461,108 @@ const CreateEnvAccessRequestPopup = ({
             )}
             <div>
               <div className="text-sm font-bold text-colorGrey mb-12p">
-                Please select the domain(s) to subscribe
-              </div>
-              {metaData?.domainOptions?.map((data, index) => {
-                return (
-                  <CheckboxInput
-                    key={data.value}
-                    className="flex text-sm text-blue mb-1"
-                    name={`domain${index}`}
-                    label={data.label}
-                    value={+data.value}
-                    checked={inputsData?.domain.includes(+data.value)}
-                    onChange={(e) => {
-                      handleCheckBox(e);
-                    }}
-                  />
-                );
-              })}
-            </div>
-            <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-1 lg:grid-cols-1 xl:grid-cols-1">
-              <div className="text-sm font-bold text-colorGrey mb-12p">
-                Share TSP Name (If any){" "}
+                Please select Request Type
                 <sup className="text-errorColor font-normal">*</sup>
               </div>
+              <div className="mb-2">
+                <div
+                  className={`flex gap-x-8p flex-wrap ${
+                    inputsData?.environment === "beta-prod" &&
+                    interestLevelData?.onboarding_stage !== 3 &&
+                    interestLevelData?.onboarding_stage !== 4 &&
+                    "disable"
+                  }`}
+                >
+                  {selectedTabId === 1 && (
+                    <div
+                      className={`border rounded-lg py-10p px-12p flex-[0_0_215px] md:flex-[0_0_auto] mb-1 md:mb-0 ${
+                        inputsData?.env_request_type === "1"
+                          ? ` bg-bgDarkBlue/10 border-colorDarkBlue`
+                          : "border-colorGrey/20"
+                      }`}
+                    >
+                      <RadioboxInput
+                        name="env_request_type"
+                        value="1"
+                        label="New Request"
+                        id="1"
+                        checked={inputsData?.env_request_type === "1"}
+                        onChange={(e) => handleInputs(e)}
+                      />
+                    </div>
+                  )}
+                  <div
+                    className={`border rounded-lg py-10p px-12p flex-[0_0_215px] md:flex-[0_0_auto] mb-1 md:mb-0 ${
+                      inputsData?.env_request_type === "2"
+                        ? ` bg-bgDarkBlue/10 border-colorDarkBlue`
+                        : "border-colorGrey/20"
+                    }`}
+                  >
+                    <RadioboxInput
+                      name="env_request_type"
+                      value="2"
+                      label="Domain Add"
+                      id="2"
+                      checked={inputsData?.env_request_type === "2"}
+                      onChange={(e) => handleInputs(e)}
+                    />
+                  </div>
+                  <div
+                    className={`border rounded-lg py-10p px-12p flex-[0_0_215px] md:flex-[0_0_auto] ${
+                      inputsData?.env_request_type === "3"
+                        ? ` bg-bgDarkBlue/10 border-colorDarkBlue`
+                        : "border-colorGrey/20"
+                    }`}
+                  >
+                    <RadioboxInput
+                      name="env_request_type"
+                      value="3"
+                      label="Subscriber Id change"
+                      id="3"
+                      checked={inputsData?.env_request_type === "3"}
+                      onChange={(e) => handleInputs(e)}
+                    />
+                  </div>
+                </div>
+                {inputsData?.environment === "beta-prod" &&
+                  interestLevelData?.onboarding_stage !== 3 &&
+                  interestLevelData?.onboarding_stage !== 4 && (
+                    <div className="text-errorColor">
+                      {" "}
+                      This action is allowed only if the integration status is
+                      in “LIVE(UO)” or “Live”
+                    </div>
+                  )}
+              </div>
+
+              <div>
+                <NestedDropdownInput
+                  required={true}
+                  value={inputsData?.domain || []}
+                  onChange={(e) => handleDropdown(e, "domain")}
+                  options={metaData?.domainOptions || []}
+                  disable={false}
+                  placeholder={" "}
+                  label="Domain of Products or Services"
+                  errorMessage={""}
+                />
+              </div>
+            </div>
+            <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-1 lg:grid-cols-3 xl:grid-cols-3">
               <TextInput
+                label="Share TSP Name (If any)"
                 className=""
                 name="tsp_organisation_name"
-                validationType="name"
+                validationType=""
                 value={inputsData?.tsp_organisation_name}
                 onChange={(e) => {
                   handleInputs(e);
                 }}
                 errorMessage="Please enter valid data"
-                required={true}
+                required={false}
               />
 
-              <div className="text-sm font-bold text-colorGrey mb-12p">
+              {/* <div className="text-sm font-bold text-colorGrey mb-12p">
                 Subscriber Id to be whitelisted{" "}
                 <sup className="text-errorColor font-normal">*</sup>{" "}
                 <span className="relative tooltip-wrap">
@@ -467,11 +581,12 @@ const CreateEnvAccessRequestPopup = ({
                     <span className="tooltip-arrow"></span>
                   </span>
                 </span>
-              </div>
+              </div> */}
 
               <TextInput
                 className=""
                 name="subscriber_id"
+                label="Subscriber Id to be whitelisted"
                 validationType="fqdn"
                 value={inputsData?.subscriber_id}
                 onKeyDown={(evt) => [","] == evt.key && evt.preventDefault()}
@@ -481,7 +596,7 @@ const CreateEnvAccessRequestPopup = ({
                 errorMessage="Please enter valid subscriber id"
                 required={true}
               />
-              <div className="text-sm font-bold text-colorGrey mb-12p">
+              {/* <div className="text-sm font-bold text-colorGrey mb-12p">
                 Subscriber URL to be whitelisted{" "}
                 <sup className="text-errorColor font-normal">*</sup>{" "}
                 <span className="relative tooltip-wrap">
@@ -498,8 +613,9 @@ const CreateEnvAccessRequestPopup = ({
                     <span className="tooltip-arrow"></span>
                   </span>
                 </span>
-              </div>
+              </div> */}
               <TextInput
+                label="Subscriber URL to be whitelisted"
                 className=""
                 name="subscriber_url"
                 validationType="name"

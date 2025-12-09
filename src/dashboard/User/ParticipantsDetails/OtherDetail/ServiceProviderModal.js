@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import TableCrud from "../../../../common/tableCrud";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import { getStagingColor } from "../../../../utils/common";

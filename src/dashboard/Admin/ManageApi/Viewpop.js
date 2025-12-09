@@ -1,4 +1,3 @@
-import React from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import moment from "moment";
 import SubmitBtn from "../../../common/submitBtn";
@@ -23,50 +22,50 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
           <div className="px-24p pt-24p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight rounded-lg">
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   API ID
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.api_version_id}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   API Versions
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.version}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                   Description
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.description}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
-                Sequence Number
-                </label>
+                <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  Sequence Number
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.list_sequence_number}
                 </span>
               </div>
 
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                   Status
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.status_text}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                   Created On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.created_at === null
                     ? ""
@@ -74,9 +73,9 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                   Updated On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.updated_at === null
                     ? ""
@@ -84,15 +83,13 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                   Updated By
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                   {viewPopupData?.updated_by}
                 </span>
               </div>
-
-             
             </div>
           </div>
 

@@ -1,4 +1,3 @@
-import React from "react";
 import TableCrud from "../../../common/tableCrud";
 import { AdminMailList } from "./styled";
 

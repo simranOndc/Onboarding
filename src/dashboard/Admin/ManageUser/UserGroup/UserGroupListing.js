@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useContext } from "react";
+import { useState, useEffect, useContext } from "react";
 import TableCrud from "../../../../common/tableCrud";
 import moment from "moment";
 import { UserGroupList, UserGroupListPopup } from "./styled";
@@ -25,7 +25,7 @@ const UserGroupListing = ({
   isViewDetailPopup,
   setShowMsg,
   disableUser,
-  getGroupData, 
+  getGroupData,
 }) => {
   const [tableHead, setTableHead] = useState([]);
   const [tableBody, setTableBody] = useState([]);
@@ -260,7 +260,7 @@ const UserGroupListing = ({
       getGroupUserList();
       setIsSuccess(true);
       setShowMsg(res?.data?.data?.message);
-      await getGroupData() 
+      await getGroupData();
     }
   };
 

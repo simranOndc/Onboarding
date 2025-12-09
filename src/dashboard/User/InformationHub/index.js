@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import FilterPopup from "../../../common/FilterPopup";
 import MultipleResourceLink from "../../../common/MultipleResourceLink";
@@ -30,7 +30,7 @@ const InfoHub = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [perPage, setPerPage] = useState(20);
   const [totalPages, setTotalPages] = useState("");
-  const userData = useSelector((state) => state?.userDetails?.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
 
   // Fetch the list of offers when search or filter criteria change
   useEffect(() => {
@@ -207,10 +207,9 @@ const InfoHub = () => {
               <div className="relative">
                 <div
                   onClick={() => openFilterPopup()}
-                  className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                  className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                 >
                   <FilterIcon width="18" height="18" />
-                  <span className="hidden md:inline-flex">Filter</span>
                   {filterCount > 0 && (
                     <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                       {filterCount}

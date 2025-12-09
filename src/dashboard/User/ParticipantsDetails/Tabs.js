@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import AuthorityIcon from "../../../common/icons/AuthorityIcon";
 import BasicInfoIcon from "../../../common/icons/BasicInfoIcon";
 import FileWTickIcon from "../../../common/icons/FileWTickIcon";
@@ -34,7 +34,7 @@ const Tabs = ({ entityId, orgNameUpdated, updateOrgName }) => {
       return <AuthorityIcon color={color} />;
     } else if (tabName === "Role Specific Information") {
       return <RoleIcon color={color} />;
-    } else if (tabName === "Configuration Details") {
+    } else if (tabName === "Business Profile Info") {
       return <MenuIcon color={color} />;
     } else if (tabName === "Network Registry") {
       return <NetworkRegistryIcon color={color} />;
@@ -92,7 +92,7 @@ const Tabs = ({ entityId, orgNameUpdated, updateOrgName }) => {
         </div>
         <div
           className={`tab-content ${
-            selectedTab === "Configuration Details" ? "active" : ""
+            selectedTab === "Business Profile Info" ? "active" : ""
           }`}
         >
           <OtherDetail entityId={entityId} />

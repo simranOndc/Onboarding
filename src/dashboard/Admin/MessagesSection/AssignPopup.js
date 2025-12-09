@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import SubmitBtn from "../../../common/submitBtn";
@@ -63,6 +63,7 @@ const AssignPopup = ({
           <div className="px-24p pt-4p pb-4p relative">
             <div className="sm:grid sm:grid-cols-1 sm:gap-x-12p ">
               <DropdownInput
+               title ="Assign To"
                 name="role_type"
                 placeholder="Assign To"
                 value={assignValue}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import { apiCallPost } from "../../../../utils/api";
 import { URLS } from "../../../../utils/endpoints";
@@ -124,6 +124,7 @@ const ConfigurationComplianceAdmin = ({ dataSet, getDetails }) => {
         <div className="flex flex-wrap items-center gap-[6px]">
           <div className="relative custom-select">
             <DropdownInput
+              title="Status:"
               name="filterDropdown"
               placeholder="Status:"
               value={selectedStatus}

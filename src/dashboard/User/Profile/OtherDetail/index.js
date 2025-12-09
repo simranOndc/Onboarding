@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ToastSucessMsg } from "../../../../common/ToastMessages";
 import DownOutlineArrow from "../../../../common/icons/DownOutlineArrow";
 import FilledDownArrow from "../../../../common/icons/FilledDownArrow";
@@ -151,9 +151,9 @@ const OtherDetail = () => {
   return (
     <OtherDetailUI>
       <div className="mb-1 text-base font-bold text-colorLightBlack">
-        Configuration Details
+        List of Business Profiles
       </div>
-      <div className="text-sm text-colorGrey mb-1">List of Configuration</div>
+      {/* <div className="text-sm text-colorGrey mb-1">List of Business Profiles</div> */}
       {loading ? 
         <div className="mb-24p py-[100px]">
           <BouncyLoader fullpage={false}  /> 

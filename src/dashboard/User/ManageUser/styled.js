@@ -5,7 +5,7 @@ export const UserListKebabPopup = styled.div`
   right: ${(_) => _.coorX + "px"};
   top: ${(_) =>
     window.outerHeight > _.coorY + 300 ? _.coorY + "px" : _.coorY - 200 + "px"};
-  width: 195px;
+  width: 225px;
 `;
 
 export const UserBox = styled.div`
@@ -171,7 +171,7 @@ export const UserListTable = styled.div`
   }
   .crud_tbale.userList
     div[class*="rdt_TableHeadRow"]
-    > div[data-column-id="9"] {
+    > div[data-column-id="12"] {
     position: sticky;
     background-color: #f9f9f9;
     right: 0px;
@@ -186,8 +186,9 @@ export const UserListTable = styled.div`
     > div,
   .crud_tbale.userList
     div[class*="rdt_TableHeadRow"]
-    > div[data-column-id="9"]
+    > div[data-column-id="12"]
     > div {
+    position: sticky;
     justify-content: center;
     align-items: center;
   }
@@ -203,7 +204,7 @@ export const UserListTable = styled.div`
     margin: 0;
     min-width: 40px !important;
   }
-  .crud_tbale.userList div[id*="cell-9"] {
+  .crud_tbale.userList div[id*="cell-12"] {
     position: sticky;
     background-color: #fff;
     right: 0px;
@@ -215,7 +216,7 @@ export const UserListTable = styled.div`
     min-width: 70px !important;
   }
   .crud_tbale.userList div[id*="cell-1"] > div,
-  .crud_tbale.userList div[id*="cell-9"] > div {
+  .crud_tbale.userList div[id*="cell-12"] > div {
     display: block;
     width: 100%;
   }
@@ -299,6 +300,30 @@ export const UserListTable = styled.div`
   .crud_tbale.userList
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(9) {
+    min-width: 120px;
+  }
+  .crud_tbale.userList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(10),
+  .crud_tbale.userList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(10) {
+    min-width: 75px;
+  }
+  .crud_tbale.userList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(11),
+  .crud_tbale.userList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(11) {
+    min-width: 100px;
+  }
+  .crud_tbale.userList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(12),
+  .crud_tbale.userList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(12) {
     min-width: 120px;
   }
   .crud_tbale.userList

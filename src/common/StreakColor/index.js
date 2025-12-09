@@ -1,4 +1,3 @@
-import React from "react";
 import { tailwindClass } from "./tailwindClasses";
 
 // Function to get the color of the streak based on the value

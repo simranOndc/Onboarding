@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
+import moment from "moment";
+import { useEffect, useState } from "react";
+import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import FileUpload from "../../../../common/FormsFields/FileUpload/FileUpload";
+import NestedDropdownInput from "../../../../common/FormsFields/NestedDropdownInput";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
+import InfoIcon from "../../../../common/icons/InfoIcon";
 import { apiCallPost } from "../../../../utils/api";
+import { INDIAN_COUNTRY_CODE, isEmpty } from "../../../../utils/common";
 import { URLS } from "../../../../utils/endpoints";
 import { tailwindClass } from "../tailwindClasses";
-import moment from "moment";
-import NestedDropdownInput from "../../../../common/FormsFields/NestedDropdownInput";
-import { isEmpty } from "../../../../utils/common";
-import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 
 const BasicInfoDetails = ({ selectedData }) => {
   const [storeBasicDetails, setStoreBasicDetails] = useState({});
@@ -44,7 +45,7 @@ const BasicInfoDetails = ({ selectedData }) => {
 
   const getStates = async (country_id) => {
     const payload = {
-      countryId: country_id || 101,
+      countryId: country_id || INDIAN_COUNTRY_CODE,
     };
     const data = await apiCallPost(URLS.POST_STATE_LISTING, payload, true);
     if (data.data.status === "success") {
@@ -100,6 +101,7 @@ const BasicInfoDetails = ({ selectedData }) => {
       setStoreBasicDetails(data.data.data);
     }
   };
+
   return (
     <div>
       <div
@@ -153,6 +155,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Number of Employees"
             required={false}
             value={storeDropValue?.employee_count_ranges?.find(
               (xItem) => xItem.value === storeBasicDetails?.employee_count_range
@@ -164,6 +167,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Turnover of Organization"
             required={true}
             value={storeDropValue?.turnover_of_organisation?.find(
               (xItem) => xItem.value === storeBasicDetails?.turnover
@@ -175,6 +179,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Nature of Organization"
             required={true}
             value={storeDropValue?.nature_of_organisation?.find(
               (xItem) =>
@@ -187,6 +192,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Sector of Organization"
             required={true}
             value={storeDropValue?.sector_of_organisation?.find(
               (xItem) =>
@@ -199,6 +205,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Status of product/application"
             required={true}
             value={storeDropValue?.status_of_product?.find(
               (xItem) => +xItem.value === storeBasicDetails?.status_of_product
@@ -219,6 +226,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Area of Operations (State)"
             required={false}
             value={stateData?.filter((xItem) => {
               return storeBasicDetails?.operation_states?.find(
@@ -235,6 +243,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         </div>
         <div className="relative">
           <DropdownInput
+            title="Area of Operations (City)"
             required={false}
             value={cityData?.filter((xItem) => {
               return storeBasicDetails?.operation_cities?.find(
@@ -260,7 +269,6 @@ const BasicInfoDetails = ({ selectedData }) => {
           />
         </div>
       </div>
-
       {tempAddress?.map((item, index) => {
         return (
           <>
@@ -307,6 +315,7 @@ const BasicInfoDetails = ({ selectedData }) => {
               />
               <div className="relative">
                 <DropdownInput
+                  title="State"
                   required={index > 0 ? false : true}
                   value={item?.stateValue}
                   options={stateData}
@@ -316,6 +325,7 @@ const BasicInfoDetails = ({ selectedData }) => {
               </div>
               <div className="relative">
                 <DropdownInput
+                  title="Country"
                   required={index > 0 ? false : true}
                   value={storeDropValue?.countries?.find(
                     (xItem) => xItem?.value === item?.country_id
@@ -366,7 +376,7 @@ const BasicInfoDetails = ({ selectedData }) => {
       <div
         className={`flex justify-between ${tailwindClass.basicInfoForm_heading} text-sm text-colorGrey`}
       >
-        Other Details
+        KYC Details
       </div>
       <div
         className={` grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3`}
@@ -378,6 +388,9 @@ const BasicInfoDetails = ({ selectedData }) => {
           name="pan_number"
           value={storeBasicDetails?.pan_number}
           disable={true}
+          verified={true}
+          showVerifyBtn={storeBasicDetails?.pan_verified}
+          disableVerify={true}
         />
         <TextInput
           required={false}
@@ -388,7 +401,6 @@ const BasicInfoDetails = ({ selectedData }) => {
           disable={true}
         />
       </div>
-
       {storeBasicDetails?.gst?.map((item, index) => {
         return (
           <>
@@ -408,6 +420,9 @@ const BasicInfoDetails = ({ selectedData }) => {
                 name="gstin"
                 value={item?.gst_number}
                 disable={true}
+                verified={true}
+                showVerifyBtn={item?.gst_verified}
+                disableVerify={true}
               />
               <TextInput
                 required={false}
@@ -536,7 +551,7 @@ const BasicInfoDetails = ({ selectedData }) => {
         DUNS Number
       </div>
       <div
-        className={` grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3`}
+        className={`grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3`}
       >
         <TextInput
           required={false}
@@ -545,6 +560,68 @@ const BasicInfoDetails = ({ selectedData }) => {
           name="duns_number"
           value={storeBasicDetails?.duns_number}
           disable={true}
+        />
+      </div>
+      <div
+        className={`mb-[14px] ${tailwindClass.basicInfoForm_heading} text-sm text-colorGrey`}
+      >
+        Documents required for KYC of Participant
+      </div>
+      <div className="mb-[14px]">
+        <span className="mr-[5px]">
+          <InfoIcon width={18} height={18} />
+        </span>
+        <span className="text-sm">
+          Please refer to the attached{" "}
+          <a
+            href="/pdf/guidance_doc_ONDC_NP_uploading_KYC_doc.pdf"
+            download
+            className="cursor-pointer text-[#1C75BC]"
+          >
+            Guidance document
+          </a>
+        </span>
+      </div>
+      {storeBasicDetails?.kyc_attachment_1?.[0]?.filename && (
+        <div className="w-[40%]">
+          <FileUpload
+            accept="application/pdf"
+            id="kyc_attachment"
+            label=""
+            initialSelectedFile={storeBasicDetails?.kyc_attachment_1}
+            formatCriteria=""
+            maxSize={20971520}
+            defaultIcon={true}
+            deleteIcon={false}
+            downloadIcon={true}
+            showHeading={false}
+            disable={true}
+          />
+        </div>
+      )}
+      {!storeBasicDetails?.kyc_attachment_1?.[0]?.filename && (
+        <div className="w-[40%]">
+          <FileUpload
+            accept="application/pdf"
+            id="kyc_attachment"
+            label=""
+            initialSelectedFile={[]}
+            formatCriteria=""
+            maxSize={20971520}
+            defaultIcon={true}
+            deleteIcon={false}
+            downloadIcon={true}
+            showHeading={false}
+            disable={true}
+          />
+        </div>
+      )}
+      <div className="form_row my-[24px] relative">
+        <CheckboxInput
+          className={`flex text-sm disable`}
+          name="consent"
+          label="I authorize ONDC, on behalf of my organization, to share my KYC information with other Network Participants and I certify that the information provided in this KYC section is correct."
+          checked={storeBasicDetails?.consent}
         />
       </div>
     </div>

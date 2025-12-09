@@ -11,6 +11,11 @@ import { validSeqNum } from "../../../../../utils/common";
 import AddInput from "../AddInput";
 import {
   BETA_PROD_NO_DATA_STATUS,
+  CATALOGUE_REJECT,
+  CATALOGUE_SCORE,
+  CORE_LOG_VERIFICATION,
+  IGM_LOG_VERIFICATION,
+  PRAMAAN,
   PRE_PROD_NO_DATA,
   PRE_PROD_NO_DATA_STATUS,
   PRE_PROD_REGISTRY,
@@ -18,6 +23,7 @@ import {
   PROD_NO_DATA,
   PROD_REGISTRY,
   PROD_SUBS_ID,
+  RSF_LOG_VERIFICATION,
   STAG_REGISTRY,
   STAG_SUBS_ID,
 } from "../constant";
@@ -133,7 +139,13 @@ const CreateRequirement = ({
         inputName === PRE_PROD_NO_DATA ||
         inputName === PROD_NO_DATA ||
         inputName === PRE_PROD_NO_DATA_STATUS ||
-        inputName === BETA_PROD_NO_DATA_STATUS
+        inputName === BETA_PROD_NO_DATA_STATUS ||
+        inputName === PRAMAAN ||
+        inputName === CORE_LOG_VERIFICATION ||
+        inputName === IGM_LOG_VERIFICATION ||
+        inputName === RSF_LOG_VERIFICATION ||
+        inputName === CATALOGUE_SCORE ||
+        inputName === CATALOGUE_REJECT
       ) {
         return true;
       } else if (
@@ -220,6 +232,12 @@ const CreateRequirement = ({
       case PROD_NO_DATA:
       case PRE_PROD_NO_DATA_STATUS:
       case BETA_PROD_NO_DATA_STATUS:
+      case PRAMAAN:
+      case CORE_LOG_VERIFICATION:
+      case IGM_LOG_VERIFICATION:
+      case RSF_LOG_VERIFICATION:
+      case CATALOGUE_SCORE:
+      case CATALOGUE_REJECT:
         return <></>;
     }
   };
@@ -274,6 +292,7 @@ const CreateRequirement = ({
             <div className="flex flex-wrap md:flex-nowrap sm:gap-x-12p ">
               <div className="w-full md:w-1/2 lg:w-1/3">
                 <DropdownInput
+                  title="Status"
                   name="status"
                   placeholder="Status"
                   value={status?.[0]}
@@ -328,6 +347,7 @@ const CreateRequirement = ({
               </div>
             </div>
             <DropdownInput
+              title="Resource Link"
               name="resource_link"
               placeholder="Resource Link"
               isMulti={true}
@@ -376,6 +396,7 @@ const CreateRequirement = ({
               </div>
               <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
                 <DropdownInput
+                  title="Vertical Type"
                   name="vertical_type"
                   placeholder="Vertical Type"
                   value={vertical?.[0]}
@@ -395,6 +416,7 @@ const CreateRequirement = ({
                   }}
                 />
                 <DropdownInput
+                  title="Stage"
                   name="stage"
                   placeholder="Stage"
                   value={

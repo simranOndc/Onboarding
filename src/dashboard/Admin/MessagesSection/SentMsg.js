@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import TableCrud from "../../../common/tableCrud";
 import { AdminMailList } from "./styled";

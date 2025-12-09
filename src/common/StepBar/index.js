@@ -1,4 +1,3 @@
-import React from "react";
 import { useSelector } from "react-redux";
 import CircleWithTick from "../icons/CircleWithTick";
 import { tailwindClass } from "./tailwindClasses";

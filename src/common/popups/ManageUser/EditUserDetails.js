@@ -1,10 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { useSelector } from "react-redux";
-import { emailPattern, isValidMob, numberPattern } from "../../../utils/common";
-import CheckboxInput from "../../FormsFields/CheckboxInput/CheckboxInput";
+import { useEffect, useState } from "react";
+import {
+  emailPattern,
+  isEmpty,
+  ISSUE_RESOLUTION_HUB,
+  isValidMob,
+  numberPattern,
+  USER_TYPE,
+} from "../../../utils/common";
 import TextInput from "../../FormsFields/TextInput/TextInput";
 import CloseIcon from "../../icons/CloseIcon";
 import SubmitBtn from "../../submitBtn";
+import DropdownInput from "../../FormsFields/DropdownInput";
 
 // Initial data for user details
 const initialAddData = {
@@ -13,6 +19,7 @@ const initialAddData = {
   email: "",
   mobile: "",
   is_representative_user: false,
+  is_issue_manager: false,
 };
 
 // Component to edit user details
@@ -23,26 +30,74 @@ const EditUserDetails = ({
 }) => {
   // State variables for managing form data and error handling
   const [addInputsData, setAddInputsData] = useState(initialAddData);
-  const userData = useSelector((state) => state.userDetails.user);
+  const permissions = selectedUser?.edit_permissions;
 
   // Effect to set initial data for user details
   useEffect(() => {
+    let temp = {};
+    if (selectedUser) {
+      let issueHub = [];
+      temp["user_type"] = USER_TYPE?.find(
+        (item) => item?.value == selectedUser?.user_type
+      );
+      if (selectedUser.is_ondc_issue_manager == 1) {
+        issueHub.push({ value: "ondc_issues", label: "ONDC Issues" });
+      }
+      if (selectedUser.is_np_issue_manager == 1) {
+        issueHub.push({
+          value: "participant_issues",
+          label: "Participant Issues",
+        });
+      }
+      if (selectedUser.is_dc_issue_manager == 1) {
+        issueHub.push({
+          value: "direct_customer_issues",
+          label: "Direct Customer Issues",
+        });
+      }
+      temp["issue_resolution_hub"] = issueHub;
+    }
+
     setAddInputsData({
-      ...selectedUser,
       last_name: selectedUser.last_name,
       first_name: selectedUser.first_name,
-      is_representative_user: selectedUser.is_representative,
+      email: selectedUser.email,
+      mobile: selectedUser?.mobile?.replace(/^\+91/, "").trim(),
+      ...temp,
     });
   }, [selectedUser]);
 
   // Function to handle user input for user details
-  const handleChange = (e) => {
-    const name = e.target.name;
-    const value = e.target.value;
-    setAddInputsData({
-      ...addInputsData,
-      [name]: value,
-    });
+  const handleChange = (e, dropDownName = "") => {
+    if (dropDownName) {
+      let temp;
+      if ([1, 3]?.includes(e.value)) {
+        temp = {
+          ...addInputsData,
+          [dropDownName]: e,
+          ["issue_resolution_hub"]: ISSUE_RESOLUTION_HUB,
+        };
+      } else if (e.value == 2) {
+        temp = {
+          ...addInputsData,
+          [dropDownName]: e,
+          ["issue_resolution_hub"]: [],
+        };
+      } else {
+        temp = {
+          ...addInputsData,
+          [dropDownName]: e,
+        };
+      }
+      setAddInputsData(temp);
+    } else {
+      const name = e.target.name;
+      const value = e.target.value;
+      setAddInputsData({
+        ...addInputsData,
+        [name]: value,
+      });
+    }
   };
 
   // Function to handle closing of popup
@@ -62,16 +117,17 @@ const EditUserDetails = ({
   // Function to validate form data
   const validate = () => {
     let errorPresent = false;
-    let canNotEdit = userData.is_representative
-      ? !selectedUser.can_edit_user_inputs &&
-        !selectedUser.can_edit_representative_flag
-      : !selectedUser.can_edit_user_inputs;
     if (
       !addInputsData.first_name?.trim() ||
       !addInputsData.last_name?.trim() ||
       !isValidMob(addInputsData.mobile) ||
-      !emailPattern.test(addInputsData.email) ||
-      canNotEdit
+      !emailPattern.test(addInputsData.email)
+    ) {
+      errorPresent = true;
+    }
+    if (
+      addInputsData?.user_type?.value == 3 &&
+      isEmpty(addInputsData?.issue_resolution_hub)
     ) {
       errorPresent = true;
     }
@@ -102,7 +158,7 @@ const EditUserDetails = ({
                 onChange={(e) => handleChange(e)}
                 errorMessage="Please enter valid first name"
                 required={true}
-                disable={!selectedUser.can_edit_user_inputs}
+                disable={!permissions.first_name}
               />
               <TextInput
                 className=""
@@ -113,9 +169,8 @@ const EditUserDetails = ({
                 onChange={(e) => handleChange(e)}
                 errorMessage="Please enter valid last name"
                 required={true}
-                disable={!selectedUser.can_edit_user_inputs}
+                disable={!permissions.last_name}
               />
-
               <TextInput
                 type="text"
                 label="Mobile Number "
@@ -132,7 +187,7 @@ const EditUserDetails = ({
                 }}
                 errorMessage="Please enter valid Mobile Number"
                 required={true}
-                disable={!selectedUser.can_edit_user_inputs}
+                disable={!permissions.mobile}
               />
 
               <TextInput
@@ -144,27 +199,55 @@ const EditUserDetails = ({
                   handleChange(e);
                 }}
                 errorMessage="Please enter valid mail"
-                disable={true}
+                disable={!permissions.email}
                 required={true}
               />
-            </div>
-            {userData.is_representative && (
-              <CheckboxInput
-                className={`${
-                  !selectedUser.can_edit_representative_flag && "disable"
-                } flex cursor-pointer text-sm form-check-input mb-0 mt-[9px]`}
-                name="rememberMeEdit"
-                label="Adding this user as Representative?"
-                checked={addInputsData?.is_representative_user}
-                onChange={() => {
-                  setAddInputsData({
-                    ...addInputsData,
-                    is_representative_user:
-                      !addInputsData?.is_representative_user,
-                  });
-                }}
+              <DropdownInput
+                title="User Type"
+                name="user_type"
+                placeholder="User Type"
+                value={addInputsData?.user_type}
+                options={USER_TYPE}
+                onChange={(selectedOption) =>
+                  handleChange(selectedOption, "user_type")
+                }
+                validateSelf={false}
+                isDisabled={!permissions.user_type}
               />
-            )}
+              <DropdownInput
+                title="Issue Resolution Hub"
+                name="issue_resolution_hub"
+                placeholder="Issue Resolution Hub"
+                value={addInputsData?.issue_resolution_hub}
+                options={ISSUE_RESOLUTION_HUB}
+                onChange={(selectedOption) =>
+                  handleChange(selectedOption, "issue_resolution_hub")
+                }
+                className={` ${
+                  addInputsData?.user_type?.value == 1 ||
+                  !permissions.is_issue_manager
+                    ? "disable"
+                    : ""
+                }`}
+                isDisabled={
+                  addInputsData?.user_type?.value == 1 ||
+                  !permissions.is_issue_manager
+                    ? true
+                    : false
+                }
+                required={addInputsData?.user_type?.value == 3 ? true : false}
+                validateSelf={
+                  addInputsData?.user_type?.value == 3 ? true : false
+                }
+                errorMessage={
+                  addInputsData?.user_type?.value == 3
+                    ? "Please select valid Issue Resolution Hub"
+                    : ""
+                }
+                isMulti={true}
+                chips={true}
+              />
+            </div>
           </div>
           <div className="p-24p grid grid-cols-2 gap-24p">
             <SubmitBtn
@@ -177,7 +260,7 @@ const EditUserDetails = ({
               type="button"
               name="Submit"
               onClickFunc={saveHandler}
-              className={`${validate() && "disable"}`}
+              className={`!${validate() && "disable"}`}
             />
           </div>
         </div>

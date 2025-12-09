@@ -1,5 +1,3 @@
-import React from "react";
-
 const GoogleIcon = (props) => {
   return (
     <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width={props?.width || 24}

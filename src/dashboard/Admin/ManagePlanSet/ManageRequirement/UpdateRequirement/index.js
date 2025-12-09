@@ -11,6 +11,11 @@ import { isEmpty, validSeqNum } from "../../../../../utils/common";
 import AddInput from "../AddInput";
 import {
   BETA_PROD_NO_DATA_STATUS,
+  CATALOGUE_REJECT,
+  CATALOGUE_SCORE,
+  CORE_LOG_VERIFICATION,
+  IGM_LOG_VERIFICATION,
+  PRAMAAN,
   PRE_PROD_NO_DATA,
   PRE_PROD_NO_DATA_STATUS,
   PRE_PROD_REGISTRY,
@@ -18,6 +23,7 @@ import {
   PROD_NO_DATA,
   PROD_REGISTRY,
   PROD_SUBS_ID,
+  RSF_LOG_VERIFICATION,
   STAG_REGISTRY,
   STAG_SUBS_ID,
 } from "../constant";
@@ -40,6 +46,7 @@ const UpdateRequirement = ({
   deleteInputField,
   isCopied,
   controlTypeStatus,
+  setDeletedInputFieldArr,
 }) => {
   const isStageRequired =
     formData?.module == 1 || formData?.module == 2 ? false : true;
@@ -51,6 +58,13 @@ const UpdateRequirement = ({
     formData.add_to_infohub == 1 ? true : false
   );
   const [controlType, setControlType] = useState("");
+
+  //Emptying deleted inputs when popup closes
+  useEffect(() => {
+    return () => {
+      setDeletedInputFieldArr([]);
+    };
+  }, []);
 
   useEffect(() => {
     if (formData?.module == 1 || formData?.module == 2) {
@@ -95,7 +109,13 @@ const UpdateRequirement = ({
         inputName === PRE_PROD_NO_DATA ||
         inputName === PROD_NO_DATA ||
         inputName === PRE_PROD_NO_DATA_STATUS ||
-        inputName === BETA_PROD_NO_DATA_STATUS
+        inputName === BETA_PROD_NO_DATA_STATUS ||
+        inputName === PRAMAAN ||
+        inputName === CORE_LOG_VERIFICATION ||
+        inputName === IGM_LOG_VERIFICATION ||
+        inputName === RSF_LOG_VERIFICATION ||
+        inputName === CATALOGUE_REJECT ||
+        inputName === CATALOGUE_SCORE
       ) {
         return true;
       } else if (
@@ -263,6 +283,12 @@ const UpdateRequirement = ({
       case PROD_NO_DATA:
       case PRE_PROD_NO_DATA_STATUS:
       case BETA_PROD_NO_DATA_STATUS:
+      case PRAMAAN:
+      case CORE_LOG_VERIFICATION:
+      case IGM_LOG_VERIFICATION:
+      case RSF_LOG_VERIFICATION:
+      case CATALOGUE_REJECT:
+      case CATALOGUE_SCORE:
         return <></>;
     }
   };
@@ -319,6 +345,7 @@ const UpdateRequirement = ({
             <div className="flex flex-wrap md:flex-nowrap sm:gap-x-12p ">
               <div className="w-full md:w-1/2 lg:w-1/3">
                 <DropdownInput
+                  title="Status"
                   name="status"
                   placeholder="Status"
                   value={status?.[0]}
@@ -372,6 +399,7 @@ const UpdateRequirement = ({
               </div>
             </div>
             <DropdownInput
+              title="Resource Link"
               name="resource_link"
               placeholder="Resource Link"
               isMulti={true}
@@ -424,6 +452,7 @@ const UpdateRequirement = ({
 
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
               <DropdownInput
+                title="Vertical Type"
                 name="vertical_type"
                 placeholder="Vertical Type"
                 value={vertical?.[0]}
@@ -440,6 +469,7 @@ const UpdateRequirement = ({
                 }}
               />
               <DropdownInput
+                title="Stage"
                 name="stage"
                 placeholder="Stage"
                 value={

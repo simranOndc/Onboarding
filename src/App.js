@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import { useDispatch, useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
@@ -16,32 +16,62 @@ import {
   SERVICE_SHUTDOWN_ALERT,
   refreshTokenBeforeExpire,
 } from "./utils/common";
+import { kycVerified } from "./redux/kyc/kycSlice";
 
 function App() {
-  const [render, setRender] = useState(true);
+  // const [render, setRender] = useState(true);
   const location = useLocation();
   const isLoader = useSelector((state) => state?.misc?.isLoader);
   const isLogin = useSelector((state) => state?.isLogin?.isLogin);
-  const userData = useSelector((state) => state.userDetails.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
+  const isKyc = useSelector((state) => state?.kycSlice?.isKyc);
   const dispatch = useDispatch();
   const serverInfo = process.env.REACT_APP_BOTH_SERVER_DOWN_INFO;
   const serverInfo_NP = process.env.REACT_APP_NP_SERVER_DOWN_INFO;
 
+  // useEffect(() => {
+  //   if (window.self !== window.top) {
+  //     setRender(false);
+  //     window.top.location = window.self.location.href;
+  //   }
+  // }, []);
+
   useEffect(() => {
-    if (window.self !== window.top) {
-      setRender(false);
-      window.top.location = window.self.location.href;
+    if (location.pathname.includes("/admin")) {
+      document.body.classList.add("admin-screen");
+      document.body.classList.remove("np-screen");
+    } else {
+      document.body.classList.add("np-screen");
+      document.body.classList.remove("admin-screen");
     }
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     refreshTokenBeforeExpire();
-    if (location?.pathname === "/") {
-      document.body.classList.add("user-home");
-    } else {
-      document.body.classList.remove("user-home");
+    // if (location?.pathname === "/") {
+    //   document.body.classList.add("user-home");
+    //   navigate("/home");
+    // } else {
+    //   document.body.classList.remove("user-home");
+    // }
+    if (location.pathname != "/home" && !isKyc) {
+      dispatch(kycVerified(true));
     }
   }, [location?.pathname]);
+
+  useEffect(() => {
+    const handleStorageChange = (event) => {
+      if (event.key === "reload_tabs" && event.newValue === "true") {
+        window.location.reload();
+      }
+    };
+
+    window.addEventListener("storage", handleStorageChange);
+
+    return () => {
+      window.removeEventListener("storage", handleStorageChange);
+    };
+  }, []);
 
   // Reset action center redux
   const resetRedux = () => {
@@ -81,7 +111,7 @@ function App() {
   if (
     serverInfo_NP === "YES" &&
     NP_SERVER_SHUTDOWN_MSG &&
-    userData.is_admin === false
+    userData?.is_admin === false
   ) {
     return (
       <div className="h-[90vh] flex flex-wrap justify-center items-center">
@@ -102,23 +132,25 @@ function App() {
         // reset the state of your app here
       }}
     >
-      {render ? (
-        <>
-          {isLoader && <BouncyLoader fullpage={true} />}
-          {isLogin && <Navigation />}
-          {userData.is_admin && <AdminNav />}
-          {(serverInfo === "YES" || serverInfo_NP === "YES") &&
-            SERVICE_SHUTDOWN_ALERT && (
-              <div className="marquee relative z-[99]">
-                <span className="text-[#ff0000]">{SERVICE_SHUTDOWN_ALERT}</span>
-              </div>
-            )}
-          <RoutesComponent />
-          {isLogin && !userData.is_admin && <Footer />}
-        </>
-      ) : (
+      {/* {render ? ( */}
+      <>
+        {isLoader && <BouncyLoader fullpage={true} />}
+        {isLogin && location?.pathname !== "/" && <Navigation />}
+        {userData?.is_admin && <AdminNav />}
+        {(serverInfo === "YES" || serverInfo_NP === "YES") &&
+          SERVICE_SHUTDOWN_ALERT && (
+            <div className="marquee relative z-[99]">
+              <span className="text-[#ff0000]">{SERVICE_SHUTDOWN_ALERT}</span>
+            </div>
+          )}
+        <RoutesComponent />
+        {isLogin && !userData?.is_admin && location?.pathname !== "/" && (
+          <Footer />
+        )}
+      </>
+      {/* ) : (
         <>Not Authorised</>
-      )}
+      )} */}
     </ErrorBoundary>
   );
 }

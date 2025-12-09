@@ -1,10 +1,11 @@
 import classNames from "classnames";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Select from "react-select";
 import CloseIcon from "../../icons/CloseIcon";
 import { DropdownOption } from "./dropdownStyle";
 
 const DropdownInput = (props) => {
+  const { SHOW_PLACEHOLDER = true } = props;
   // Pass any props that react select accepts
   // examples -> autoFocus, className, classNamePrefix, isDisabled, isMulti, isSearchable, name, onChange, options, placeholder, value
   const [error, setError] = useState(false);
@@ -52,9 +53,25 @@ const DropdownInput = (props) => {
         props.isDisabled && "disabled"
       } `}
     >
+      <div
+        className={`top-label  ${
+          !SHOW_PLACEHOLDER ? "flex items-center md:hidden" : "hidden"
+        }`}
+      >
+        {props?.title || ""}
+        {props.required ? <sup className="ondc-required"> *</sup> : ""}
+      </div>
       <div className="relative custom-right-padding" title={props?.title || ""}>
-        <label className="selectOptionLabel">
-          {props.label || props.placeholder}
+        <label
+          title={props?.label || props.placeholder}
+          className={`selectOptionLabel flex ${
+            SHOW_PLACEHOLDER ? "" : "hidden md:flex"
+          }`}
+        >
+          <span className="lable-text">
+            {" "}
+            {props.label || props.placeholder}
+          </span>
           {props.required ? <sup className="ondc-required"> *</sup> : ""}
         </label>
         <Select
@@ -63,7 +80,7 @@ const DropdownInput = (props) => {
           classNamePrefix={props?.classNamePrefix}
           placeholder=" "
           hideSelectedOptions={props?.isMulti}
-          // menuIsOpen={true}
+          // menuIsOpen={menuIsOpen}
           classNames={
             props?.isMulti && {
               option: ({ isDisabled, isFocused, isSelected }) =>

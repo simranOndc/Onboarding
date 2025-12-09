@@ -3,7 +3,8 @@ import styled from "styled-components";
 export const BasicInfoBox = styled.div`
   .firstScreenWrap,
   .secondScreenWrap,
-  .thirdScreenWrap {
+  .thirdScreenWrap,
+  .fourthScreenWrap {
     display: none;
   }
   .role-info-2 {

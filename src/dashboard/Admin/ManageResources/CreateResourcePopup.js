@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
@@ -167,7 +167,7 @@ const CreateResourcePopup = ({
           setShowMsg("Data save as draft");
         }
       }
-      setEditCreateResourcePopup(!editCreateResourcePopup);
+      setEditCreateResourcePopup(false);
       setChildToParentValue(false); // toclose popup
       // when edit
     } else {
@@ -236,7 +236,7 @@ const CreateResourcePopup = ({
               name="title"
               validationType="name"
               value={addResourceData.title}
-              onChange={(e) => changeHandler("title", e.target.value, "name")}
+              onChange={(e) => changeHandler("title", e.target.value)}
               errorMessage="Please enter valid resource title"
               required={true}
             />
@@ -246,20 +246,19 @@ const CreateResourcePopup = ({
               name="description"
               maxLength={2000}
               value={addResourceData.description}
-              onChange={(e) =>
-                changeHandler("description", e.target.value, "text")
-              }
+              onChange={(e) => changeHandler("description", e.target.value)}
             />
             <TextInput
               className=""
               label="Internal Remark"
               name="remarks"
               value={addResourceData.remarks}
-              onChange={(e) => changeHandler("remarks", e.target.value, "text")}
+              onChange={(e) => changeHandler("remarks", e.target.value)}
               required={false}
             />
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
               <DropdownInput
+                title="Vertical"
                 name="vertical_type"
                 placeholder="Vertical"
                 value={addResourceData.vertical_type}
@@ -284,9 +283,7 @@ const CreateResourcePopup = ({
                 name="version"
                 validationType="text"
                 value={addResourceData.version}
-                onChange={(e) =>
-                  changeHandler("version", e.target.value, "text")
-                }
+                onChange={(e) => changeHandler("version", e.target.value)}
                 errorMessage="Please enter valid version"
                 required={true}
               />
@@ -310,6 +307,7 @@ const CreateResourcePopup = ({
                 )}
               </div>
               <DropdownInput
+                title="Document Type"
                 name="resource_type"
                 placeholder="Document Type"
                 value={addResourceData.resource_type}
@@ -347,9 +345,7 @@ const CreateResourcePopup = ({
                       ? addResourceData?.filepath
                       : ""
                   }
-                  onChange={(e) =>
-                    changeHandler("filepath", e.target.value, "name")
-                  }
+                  onChange={(e) => changeHandler("filepath", e.target.value)}
                   errorMessage="Please enter valid resource title"
                   required={true}
                   maxLength={2000}

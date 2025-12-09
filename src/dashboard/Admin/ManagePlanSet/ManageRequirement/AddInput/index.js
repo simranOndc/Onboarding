@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../../../common/FormsFields/DropdownInput/index";
 import RadioboxInput from "../../../../../common/FormsFields/RadioboxInput/RadioboxInput";
@@ -37,7 +37,7 @@ const AddInput = ({
     if (inputTypeHasError && inputTypeHasError.length != 0) {
       setError(inputTypeHasError);
     }
-  }, [inputTypeHasError]);  
+  }, [inputTypeHasError]);
   return (
     <>
       {inputType &&
@@ -50,6 +50,7 @@ const AddInput = ({
               <div className="lg:flex lg:items-start md:gap-x-1">
                 <div className="w-full lg:w-1/3">
                   <DropdownInput
+                    title="Select Type"
                     name="Select_Type"
                     placeholder="Select Type"
                     required
@@ -63,12 +64,20 @@ const AddInput = ({
                     options={responseType}
                     className=""
                     onChange={(selectedOption) => {
-                      setControlType(selectedOption?.label);
-                      selectTypeChangeHandler(
-                        selectedOption?.label,
-                        index,
-                        "input"
-                      );
+                      ToastMessages(
+                        "This will impact the existing responses already captured for the previous input type. Do you want to proceed?",
+                        "",
+                        "Confirm"
+                      ).then((status) => {
+                        if (status === true) {
+                          setControlType(selectedOption?.label);
+                          selectTypeChangeHandler(
+                            selectedOption?.label,
+                            index,
+                            "input"
+                          );
+                        }
+                      });
                     }}
                   />
                 </div>

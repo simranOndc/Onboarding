@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import DoughnutChart from "../../../common/doughnutChart";
 import BackArrowIcon from "../../../common/icons/BackArrowIcon";
@@ -39,7 +39,7 @@ const CompliancesManagementAdmin = () => {
   useEffect(() => {
     if (
       complianceHeader?.network_status?.toLowerCase() === "live" ||
-      complianceHeader?.network_status === "Advance Stage"
+      complianceHeader?.network_status === "LIVE(UO)"
     ) {
       setPageErr(false);
     }

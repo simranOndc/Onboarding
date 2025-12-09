@@ -33,6 +33,18 @@ export const StagInputsJSON = [
     options: [],
     required: false,
   },
+  {
+    name: "Request Type",
+    type: "dropdown",
+    validation: "",
+    key: "env_request_type",
+    fetchKey: "requestType",
+    value: "",
+    multiSelect: true,
+    errorMessage: "Please select valid request type",
+    options: [],
+    required: false,
+  },
 ];
 
 export const inputsJSON = [
@@ -67,6 +79,18 @@ export const inputsJSON = [
     value: "",
     multiSelect: true,
     errorMessage: "Please select valid Environment",
+    options: [],
+    required: false,
+  },
+  {
+    name: "Request Type",
+    type: "dropdown",
+    validation: "",
+    key: "env_request_type",
+    fetchKey: "requestType",
+    value: "",
+    multiSelect: true,
+    errorMessage: "Please select valid request type",
     options: [],
     required: false,
   },

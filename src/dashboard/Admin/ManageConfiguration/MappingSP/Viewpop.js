@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn";
 
@@ -29,66 +29,66 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
           <div className="px-24p pt-4p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight rounded-lg">
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   SP Role
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.spRoleName}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   SP Configuration ID
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.spRoleConfigurationId}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Role
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.RoleName}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   NP Configuration ID
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.RoleConfigurationId}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Status
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.status_text}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Created By
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.created_by_name}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Created On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {moment(viewPopupData?.createdAt).format("DD/MM/YYYY")}
                 </span>
               </div>
 
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Updated On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle">
                   {viewPopupData?.updated_at === null
                     ? ""

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import TableCrud from "../../../common/tableCrud";
 import { tailwindClass } from "./tailwindClasses";

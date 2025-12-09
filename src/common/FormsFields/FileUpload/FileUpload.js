@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import swal from "sweetalert";
 import AttachmentIcon from "../../icons/AttachmentIcon";
 import DeleteIcon from "../../icons/DeleteIcon";
@@ -24,6 +24,7 @@ const FileUpload = ({
   reset = 0, //pass reset count on every other reset (eg. first reset = 1, second reset = 2)
   deleteIcon = true,
   downloadIcon = false,
+  showOnlyLabel = false,
 }) => {
   // State variables for managing form data and error handling
   const [files, setFiles] = useState(initialSelectedFile);
@@ -32,12 +33,9 @@ const FileUpload = ({
   const inputEL = useRef();
   // Function to handle file upload
   useEffect(() => {
-    if (initialSelectedFile.length == 0) {
-      setSelectedFile(initialSelectedFile);
-      setFiles([]);
-    }
+    setSelectedFile([...initialSelectedFile]);
+    setFiles([...initialSelectedFile]);
   }, [initialSelectedFile]);
-
   // Function to handle file upload
   useEffect(() => {
     if (reset) {
@@ -60,12 +58,12 @@ const FileUpload = ({
 
   // handling input hide
   useEffect(() => {
-    setHideInput(false, selectedFile.length);
     if (multiple && selectedFile.length === maxFile) {
       setHideInput(true);
-    }
-    if (!multiple && selectedFile.length === 1) {
+    } else if (!multiple && selectedFile.length === 1) {
       setHideInput(true);
+    } else {
+      setHideInput(false);
     }
   }, [selectedFile]);
 
@@ -116,27 +114,24 @@ const FileUpload = ({
       e.target.files.length + selectedFile.length <= maxFile &&
       selectedFile.length < maxFile
     ) {
+      let _selected = [];
       for (let i = 0; i < e.target.files.length; i++) {
         images.push(e.target.files[i]);
         let reader = new FileReader();
         let file = e.target.files[i];
         reader.onloadend = () => {
-          setSelectedFile((preValue) => {
-            return [
-              ...preValue,
-              {
-                filename: e.target.files[i].name,
-                filetype: e.target.files[i].type,
-                fileimage: reader.result,
-                filesize: filesizes(e.target.files[i].size),
-              },
-            ];
+          _selected.push({
+            filename: e.target.files[i].name,
+            filetype: e.target.files[i].type,
+            fileimage: reader.result,
+            filesize: filesizes(e.target.files[i].size),
           });
         };
         if (e.target.files[i]) {
           reader.readAsDataURL(file);
         }
       }
+      setSelectedFile(_selected);
       imageHandler(images);
       setFiles(images);
     } else {
@@ -178,7 +173,7 @@ const FileUpload = ({
     <FileUploadInput className={`${className} ondc-fileupload`}>
       {showHeading ? (
         <div className="text-sm font-bold mb-[6px] uploadLabel">
-          <span>Attachments</span>
+          {!showOnlyLabel && <span>Attachments</span>}
           <span className="block text-sm font-normal text-[#838383]">
             {label} {required ? <sup className="ondc-required"> *</sup> : ""}
           </span>
@@ -186,11 +181,13 @@ const FileUpload = ({
       ) : (
         ""
       )}
-      <div
-        className={`${disable && "disable"} flex flex-wrap flex-col gap-[8px]`}
-      >
+      <div className={` flex flex-wrap flex-col gap-[8px]`}>
         {!hideInput && (
-          <div className="ondc-fileupload-file rounded-[4px] border border-colorLightBlue/[0.7] border-dashed">
+          <div
+            className={`ondc-fileupload-file rounded-[4px] border border-colorLightBlue/[0.7] border-dashed ${
+              disable && "disable"
+            }`}
+          >
             <div className="py-[9px] px-[10px] flex items-center relative text-xs font-bold color-colorLightBlack">
               <input
                 type="file"
@@ -216,14 +213,18 @@ const FileUpload = ({
               <div className="py-[6px] pl-[10px] pr-[50px] flex items-center relative min-h-[42px]">
                 <AttachmentIcon className="shrink-0" />
                 <div
-                  className="ml-6p text-xs font-bold text-colorLightBlack text-ellipsis overflow-hidden whitespace-nowrap"
+                  className={`${
+                    disable && "opacity-50"
+                  } ml-6p text-xs font-bold text-colorLightBlack text-ellipsis overflow-hidden whitespace-nowrap`}
                   title={item.filename ? item.filename : item.name}
                 >
                   {item.filename ? item.filename : item.name}
                 </div>
                 {deleteIcon ? (
                   <span
-                    className="absolute top-[50%] right-[10px] mt-[-12px] z-10 cursor-pointer"
+                    className={`${
+                      disable && "disable"
+                    } absolute top-[50%] right-[10px] mt-[-12px] z-10 cursor-pointer`}
                     onClick={() => deleteFile(i)}
                   >
                     <DeleteIcon className="block" />

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import BackIcon from "../../../../common/icons/BackIcon";
 import SubmitBtn from "../../../../common/submitBtn";
 import { apiCallPost } from "../../../../utils/api";
@@ -82,6 +82,7 @@ const SelectedConfigurationPlanSet = ({
             vertical_type: dataInner.vertical_type,
             planitem_id: dataInner.planitem_id,
             obligation_ids: [],
+            seq_no: dataInner?.list_sequence_number,
           });
           tempData2.push({
             ...dataInner,
@@ -105,6 +106,7 @@ const SelectedConfigurationPlanSet = ({
           planitem_id: dataInner.planitem_id,
           obligation_ids: dataInner.obligation_ids,
           vertical_type: dataInner.vertical_type,
+          seq_no: dataInner?.list_sequence_number,
         });
         tempData2.push({ ...dataInner, seq: index + 1 });
       });
@@ -289,15 +291,9 @@ const SelectedConfigurationPlanSet = ({
         return item;
       }
     });
-    const addKey = data?.map((item, index) => {
-      return { ...item, seq_no: index + 1 };
-    });
-    const addKeyPayload = dataExtra?.map((item, index) => {
-      return { ...item, seq_no: index + 1 };
-    });
     setShowSequencePopup(false);
-    setSelectedRows([...addKey, ...dataSet]);
-    setPlanItemDataSet([...addKeyPayload, ...dataSetPayload]);
+    setSelectedRows([...data, ...dataSet]);
+    setPlanItemDataSet([...dataExtra, ...dataSetPayload]);
 
     setIsSuccess(true);
     setShowMsg("Sequence updated successfully");
@@ -516,6 +512,7 @@ const SelectedConfigurationPlanSet = ({
         {showSequencePopup && (
           <EditSequence
             heading="Edit Plan Item Sequence"
+            fullValidation={false}
             closeHandler={() => setShowSequencePopup(false)}
             dataSet={selectedRows?.filter((item) => {
               if (item.vertical_type == selectedTabID) {

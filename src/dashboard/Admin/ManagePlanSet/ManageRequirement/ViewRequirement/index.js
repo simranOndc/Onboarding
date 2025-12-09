@@ -1,4 +1,3 @@
-import React from "react";
 import moment from "moment";
 import CloseIcon from "../../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../../common/submitBtn";

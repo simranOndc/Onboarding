@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ToastSucessMsg } from "../../../../common/ToastMessages";
 import DownOutlineArrow from "../../../../common/icons/DownOutlineArrow";
 import FilledDownArrow from "../../../../common/icons/FilledDownArrow";
@@ -156,7 +156,7 @@ const OtherDetail = ({ entityId }) => {
   return (
     <ConfigDetailTable>
       <div className="mb-1 text-base font-bold text-colorLightBlack">
-        Configuration Details
+        Business Profile Info
       </div>
 
       <div

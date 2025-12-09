@@ -1,5 +1,3 @@
-import React from "react";
-
 const FileWithTickIcon = (props) => {
   return (
     <svg

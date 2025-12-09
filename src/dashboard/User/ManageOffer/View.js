@@ -1,4 +1,3 @@
-import React from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import ExternalLinkIcon from "../../../common/icons/ExternalLinkIcon";
 import SubmitBtn from "../../../common/submitBtn/index";
@@ -40,26 +39,26 @@ const View = ({
           {/* for scroll add this class: overflow-y-auto flex-auto */}
           <div className="px-24p pt-24p pb-4p relative overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight border-x-0 border-t-0">
-              <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+              <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                 Name
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                 {selectedUser?.name}
               </span>
             </div>
             <div className="border border-colorGreyLight border-x-0 border-t-0">
-              <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+              <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                 Email
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                 {selectedUser?.email}
               </span>
             </div>
 
             <div className="border border-colorGreyLight border-x-0 border-t-0">
-              <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+              <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                 Eligibility Conditions
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                 <span
                   className="cursor-pointer"
@@ -73,9 +72,9 @@ const View = ({
             </div>
 
             <div className="border border-colorGreyLight border-x-0 border-t-0">
-              <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+              <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                 Other Conditions
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                 <span
                   className="cursor-pointer"

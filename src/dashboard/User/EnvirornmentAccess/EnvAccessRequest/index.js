@@ -1,11 +1,11 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import CreateEnvAccessPopup from "../../../../common/CreateEnvAccessPopup";
 import TableCrud from "../../../../common/tableCrud";
 import { apiCallPost } from "../../../../utils/api";
 import { getStagingColor } from "../../../../utils/common";
 import { URLS } from "../../../../utils/endpoints";
-import CreateEnvAccessRequestPopup from "./CreateEnvAccessRequestPopup";
 import ViewEnvAccessRequest from "./ViewEnvAccessRequest";
 import { EnvirornmentAccess } from "./styled";
 
@@ -102,7 +102,7 @@ const EnvAccessRequest = ({ changeTab, selectedTabId }) => {
     }
   };
 
-  // Function to handle the opening/closing of the environment access request popup
+  // Function to handle the opening/closing of the popup
   const handleAccessRequest = () => {
     setEnvirornmentAccessPopup(!envirornmentAccessPopup);
   };
@@ -120,7 +120,7 @@ const EnvAccessRequest = ({ changeTab, selectedTabId }) => {
         onClick={() => changeTab(selectedTabId)}
       >
         {selectedTabId === 0 && "ONDC Sandbox Request Listings"}
-        {selectedTabId === 1 && "Staging Request Listings"}
+        {selectedTabId === 1 && "Staging Request"}
         <button
           onClick={() => handleAccessRequest()}
           className={`border border-colorDarkBlue rounded py-6p px-12p text-sm text-bgDarkBlue ${
@@ -164,7 +164,7 @@ const EnvAccessRequest = ({ changeTab, selectedTabId }) => {
       </div>
 
       {envirornmentAccessPopup && (
-        <CreateEnvAccessRequestPopup
+        <CreateEnvAccessPopup
           selectedTabId={selectedTabId}
           getEnvAccessList={getEnvAccessList}
           handleAccessRequest={handleAccessRequest}

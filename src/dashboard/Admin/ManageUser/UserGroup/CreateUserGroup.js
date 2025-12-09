@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../../common/icons/CloseIcon";
@@ -118,6 +118,7 @@ const CreateUserGroup = ({
               />
               <DropdownInput
                 name="status"
+                 title="Status"
                 placeholder="Status"
                 value={formData.status}
                 options={[

@@ -1,5 +1,3 @@
-import React from "react";
-
 const ManageUserIcon = (props) => {
   return (
     <svg

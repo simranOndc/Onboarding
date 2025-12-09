@@ -7,7 +7,7 @@ export const tabData = [
   },
   {
     id: 2,
-    name: "Tech",
+    name: "Integration",
     selected: false,
     pending: 0,
   },

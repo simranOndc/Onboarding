@@ -12,6 +12,7 @@ let Buffer = require("buffer").Buffer;
 
 const encrypt = process.env.REACT_APP_ENCRYPT;
 const secretKey = process.env.REACT_APP_REDUX_ENCRYPTION_SECRET_KEY;
+const x_api_key_value = process.env.REACT_APP_ANONYMOUS_X_API_KEY;
 
 let apiInitiatedCount = 0;
 let apiCompletedCount = 0;
@@ -151,7 +152,9 @@ export const apiCallPost = async (
   const performEncryption = encrypt === "YES" && encryption;
   const checksum = makeChecksum();
   body.checksum = checksum;
-  body.slug = getSlug();
+  if (!body.slug) {
+    body.slug = getSlug();
+  }
   if (showLoading) {
     apiInitiatedCount++;
     store.dispatch(startLoader());
@@ -230,102 +233,26 @@ export const apiCallPost = async (
   }
 };
 
-// export const apiCallPost = async (
-//   url,
-//   body,
-//   token = true,
-//   showLoading = true,
-//   encryption = true
-// ) => {
-//   const performEncryption = encrypt === "YES" && encryption;
-//   const checksum = makeChecksum();
-//   body.checksum = checksum;
-//   body.slug = getSlug();
-//   if (showLoading) {
-//     apiInitiatedCount++;
-//     store.dispatch(startLoader());
-//   }
-//   try {
-//     const tokenKey = getCookie("token");
-//     const headers = token ? { Authorization: `Bearer ${tokenKey}` } : {};
-
-//     const encodedBody = performEncryption
-//       ? Buffer.from(JSON.stringify(body)).toString("base64")
-//       : body;
-//     const response = await Axios.post(url, encodedBody, { headers });
-//     if (showLoading) {
-//       apiCompletedCount++;
-//       stopLoaderGFn();
-//     }
-//     const dataDecript = performEncryption
-//       ? Buffer.from(response.data, "base64").toString("utf8")
-//       : JSON.stringify(JSON.stringify(response?.data || ""));
-//     const data = JSON.parse(JSON.parse(dataDecript));
-//     if (data.checksum !== checksum) {
-//       return checkSumFailed();
-//     }
-//     return { ...response, data: data };
-//   } catch (error) {
-//     if (showLoading) {
-//       apiCompletedCount++;
-//       stopLoaderGFn();
-//     }
-//     let dataDecript = performEncryption
-//       ? Buffer.from(error?.response?.data, "base64").toString("utf8")
-//       : JSON.stringify(JSON.stringify(error?.response?.data || ""));
-//     dataDecript = JSON.parse(JSON.parse(dataDecript));
-//     const errorMsg =
-//       dataDecript?.error?.message?.err_msg || "Something went wrong";
-
-//     if (errorMsg) {
-//       if (errorMsg === "Invalid access.") {
-//         // swal("Session expired").then(() => {
-//         swal({
-//           text: "Session expired",
-//           buttons: {
-//             yes: {
-//               text: "Ok",
-//               value: true,
-//             },
-//             closeModal: true,
-//           },
-//         }).then(() => {
-//           systemLogout();
-//         });
-//       } else {
-//         swal({
-//           text: errorMsg,
-//           buttons: {
-//             yes: {
-//               text: "Ok",
-//               value: true,
-//             },
-//             closeModal: true,
-//           },
-//         });
-//       }
-//     }
-//     return { ...error, response: { ...error.response, data: dataDecript } };
-//   }
-// };
-
 export const fileCallPost = async (
   url,
   body,
   token = true,
-  showLoading = true
+  showLoading = true,
+  x_api_key = false
 ) => {
   const checksum = makeChecksum();
   body.append("checksum", checksum);
-  body.append("slug", getSlug());
+  if (!body.has("slug")) {
+    body.append("slug", getSlug());
+  }
   if (showLoading) {
     apiInitiatedCount++;
     store.dispatch(startLoader());
   }
   try {
     const tokenKey = getCookie("token");
-    const headers = token ? { Authorization: `Bearer ${tokenKey}` } : {};
-
+    const headers = token ? { Authorization: `Bearer ${tokenKey}` } : x_api_key ? {"X-API-Key": x_api_key_value} : {};
+    
     const response = await Axios.post(url, body, { headers });
     if (showLoading) {
       apiCompletedCount++;

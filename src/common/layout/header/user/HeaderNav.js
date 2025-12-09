@@ -1,18 +1,36 @@
-import React, { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { Link, NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import CommonPopup from "../../../../common/popup";
 import { getCookie } from "../../../CookieUtil";
 import { headerJSON } from "./constant";
+import { PermissionContext } from "../../../../context/roleAccessPermissions/accessContext";
 
 const HeaderNav = (props) => {
   // State variables for managing header data and show info popup
+  const showOnlyIssueResolutionHub =
+    useContext(PermissionContext)?.meData?.showOnlyIssueResolutionHub;
+
   const [headerData, setHeaderData] = useState(headerJSON);
   const [showInfo, setShowInfo] = useState(false);
   const [subname, setSubname] = useState("");
   const location = useLocation();
-  const userData = useSelector((state) => state?.userDetails?.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
   const ticket_URL = process.env.REACT_APP_TICKET_BASE_URL;
+
+  useEffect(() => {
+    if (showOnlyIssueResolutionHub) {
+      setHeaderData([
+        {
+          name: "Issue Resolution Hub",
+          selected: true,
+          route: "/issues",
+        },
+      ]);
+    } else {
+      setHeaderData(headerJSON);
+    }
+  }, [showOnlyIssueResolutionHub]);
 
   useEffect(() => {
     // Update selected tab based on current location
@@ -107,10 +125,14 @@ const HeaderNav = (props) => {
                 className={`has-submenu ${data.menuOpen ? "submenu-open" : ""}`}
                 onClick={() => openSubMenu(index)}
               >
-                <Link className={data.selected ? "active" : ""}>
+                <span
+                  className={`link cursor-pointer ${
+                    data.selected ? "active" : ""
+                  }`}
+                >
                   {data.name}
-                </Link>
-                {data.name === "Information Hub" &&
+                </span>
+                {data.name === "Search on Network" &&
                 !userData?.show_infohub_tab ? (
                   <>
                     {data.subMenu && (

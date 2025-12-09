@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function Timer({ submitMobileNumber, resetCounter, duration }) {
   const [minutes, setMinutes] = useState(0); // Set minutes to 0

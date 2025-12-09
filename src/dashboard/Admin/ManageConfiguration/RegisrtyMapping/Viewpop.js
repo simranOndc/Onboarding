@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn";
 
@@ -29,65 +29,65 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
           <div className="px-24p pt-24p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight rounded-lg">
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Mapping Id
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.mapping_id}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Config ID
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.configuration_id}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Role
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.role}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Domain
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.category}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Transaction Type
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.transaction_type}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   API Version
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.api_version}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Registry Mapping Status
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.status_text}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Updated On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {viewPopupData?.updated_at === null
                     ? ""
@@ -95,17 +95,17 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Updated By
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {viewPopupData?.updated_by}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Created On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {viewPopupData?.createdAt}
                 </span>
@@ -117,17 +117,17 @@ const ViewPopup = ({ viewPopupData, closeviewPopup }) => {
               {viewPopupData?.obligations?.map((data) => (
                 <>
                   <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                    <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                    <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                       {data?.stage_name} Requirement ID
-                    </label>
+                    </span>
                     <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                       {data?.obligation_id}
                     </span>
                   </div>
                   <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                    <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                    <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                       {data?.stage_name} Requirement Title
-                    </label>
+                    </span>
                     <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                       {data?.title}
                     </span>

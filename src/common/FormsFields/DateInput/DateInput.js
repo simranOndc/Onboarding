@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { checkValidation } from "../../../utils/common";
@@ -9,7 +9,8 @@ const DateInput = ({
   name,
   showYearPicker,
   dateFormat,
-  passDateToComponent,
+  timeFormat = "HH:mm",
+  passDateToComponent = () => {},
   selectedDate,
   classParent = "",
   disabled = false,
@@ -25,6 +26,8 @@ const DateInput = ({
   withPortal = false,
   portalId = "",
   onBlur = () => {},
+  showTimeSelect = false,
+  SHOW_PLACEHOLDER = true,
 }) => {
   // State variables for managing form data and error handling
   const [activeDatePicker, setActiveDatePicker] = useState(false);
@@ -57,40 +60,67 @@ const DateInput = ({
       className={`relative ${disabled ? "disabled" : ""} ${classParent} ${
         activeDatePicker || selectedDate ? "active" : ""
       } ${error && validationError && "ondc-error"}`}
+      title={name}
     >
-      <div className="relative">
-        <ReactDatePicker
-          onChange={onChange}
-          value={(date) => selectedDate(date)}
-          selected={selectedDate}
-          dateFormat={dateFormat}
-          onCalendarOpen={calendarOpen}
-          onCalendarClose={calendarClose}
-          maxDate={maxDate}
-          minDate={minDate ? minDate : ""}
-          peekNextMonth
-          showMonthDropdown
-          showYearDropdown
-          showYearPicker={showYearPicker || false}
-          dropdownMode="select"
-          disabled={disabled}
-          // placeholderText={name}
-          className="w-full"
-          onBlur={() => {
-            onBlur();
-            setError(checkValidation(validationType, selectedDate));
-          }}
-          onFocus={onFocus ? onFocus : () => {}}
-          inline={inline}
-          withPortal={withPortal}
-          portalId={portalId}
-        />
-        <label>
-          {name} {required ? <sup className="ondc-required"> *</sup> : ""}
-        </label>
-        <span className="absolute top-[9px] right-[16px] pointer-events-none">
-          {!inline && <CalenderIcon />}
-        </span>
+      <div>
+        <div
+          className={`top-label ${
+            !SHOW_PLACEHOLDER ? "block md:hidden" : "hidden"
+          }`}
+        >
+          {name}{" "}
+          {required ? (
+            <sup className="ondc-required text-[#e12e2e]"> *</sup>
+          ) : (
+            ""
+          )}
+        </div>
+        <div className="relative">
+          <ReactDatePicker
+            onChange={onChange}
+            value={(date) => selectedDate(date)}
+            selected={selectedDate}
+            dateFormat={dateFormat}
+            timeFormat={timeFormat}
+            onCalendarOpen={calendarOpen}
+            onCalendarClose={calendarClose}
+            maxDate={maxDate}
+            minDate={minDate ? minDate : ""}
+            peekNextMonth
+            showMonthDropdown
+            showYearDropdown
+            showYearPicker={showYearPicker || false}
+            dropdownMode="select"
+            disabled={disabled}
+            // placeholderText={name}
+            showTimeSelect={showTimeSelect}
+            className="w-full"
+            onBlur={() => {
+              onBlur();
+              setValidationError(checkValidation(validationType, selectedDate));
+              setError(checkValidation(validationType, selectedDate));
+            }}
+            onFocus={onFocus ? onFocus : () => {}}
+            inline={inline}
+            withPortal={withPortal}
+            portalId={portalId}
+          />
+          <label
+            className={`max-w-[246px] md:max-w-full ${
+              SHOW_PLACEHOLDER ? "" : "hidden md:block"
+            }`}
+          >
+            {name}{" "}
+            {required ? (
+              <sup className="ondc-required text-[#e12e2e]"> *</sup>
+            ) : (
+              ""
+            )}
+          </label>
+          <span className="absolute top-[9px] right-[16px] pointer-events-none">
+            {!inline && <CalenderIcon />}
+          </span>
+        </div>
       </div>
 
       {error && validationError && (

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ButtonBox } from "./styled";
 
@@ -12,6 +12,9 @@ const SubmitBtn = (props) => {
     children,
     link,
     submitOnEnter = false,
+    isIcon = false,
+    icon = false,
+    wrapperClass,
   } = props;
 
   // Submit on enter key press
@@ -37,13 +40,14 @@ const SubmitBtn = (props) => {
           {children}
         </Link>
       ) : (
-        <ButtonBox>
+        <ButtonBox className={wrapperClass}>
           <button
             type={type}
             className={className}
             onClick={onClickFunc ? () => onClickFunc() : () => {}}
           >
-            {name}
+            {icon && <span className="btn-icon">{icon()}</span>}
+            {name} {isIcon && <i className="right-angle" />}{" "}
           </button>
         </ButtonBox>
       )}

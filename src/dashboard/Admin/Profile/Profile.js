@@ -1,4 +1,4 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import Breadcrum from "../../../common/breadCrum";
 import { PermissionContext } from "../../../context/roleAccessPermissions/accessContext";
 
@@ -16,33 +16,33 @@ const Profile = () => {
         </div>
         <div className="border rounded-lg border-colorGreyLight">
           <div className="border border-x-0 border-t-0 border-colorLightGrey px-12p py-1 flex">
-            <label className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
+            <span className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
               Name
-            </label>
+            </span>
             <span className="text-sm text-colorLightBlack basis-1/2 lg:basis-auto text-right md:text-left">
               {profileData?.first_name + " " + profileData?.last_name}
             </span>
           </div>
           <div className="border border-x-0 border-t-0 border-colorLightGrey px-12p py-1 flex">
-            <label className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
+            <span className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
               Email
-            </label>
+            </span>
             <span className="text-sm text-colorLightBlack basis-1/2 lg:basis-auto text-right md:text-left">
               {profileData?.email}
             </span>
           </div>
           <div className="border border-x-0 border-t-0 border-colorLightGrey px-12p py-1 flex">
-            <label className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
+            <span className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
               Mobile Number
-            </label>
+            </span>
             <span className="text-sm text-colorLightBlack basis-1/2 lg:basis-auto text-right md:text-left">
               {profileData?.mobile}
             </span>
           </div>
           <div className="px-12p py-1 flex">
-            <label className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
+            <span className="text-sm text-colorDarkGrey basis-1/2 md:basis-[203px]">
               Roles & Permissions
-            </label>
+            </span>
             <span className="text-sm text-colorLightBlack basis-1/2 lg:basis-auto text-right md:text-left">
               {profileData?.is_admin ? profileData?.admin_permission : "User"}
             </span>

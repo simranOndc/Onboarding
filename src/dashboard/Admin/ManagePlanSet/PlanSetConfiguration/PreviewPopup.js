@@ -1,4 +1,3 @@
-import React from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import IntegrationJourneyComply from "./preview/IntegrationJourneyComply";
 

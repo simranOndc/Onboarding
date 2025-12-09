@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import BackArrowIcon from "../../../../common/icons/BackArrowIcon";
@@ -7,6 +7,7 @@ import { statusOptions } from "../../../../utils/common";
 import { URLS } from "../../../../utils/endpoints";
 import { ComplyListBox } from "../../IntegrationCreatePlan/complyStyled";
 import ComplyRequirements from "./complyRequirements";
+import RaiseIssueBtn from "../../../../common/RaiseIssueBtn";
 
 const OpsComplyOperational = () => {
   const [tableData, setTableData] = useState({});
@@ -91,6 +92,7 @@ const OpsComplyOperational = () => {
 
   return (
     <div className="body-bg-gray pb-2 pt-24p">
+      <RaiseIssueBtn callFrom="operation" id={+searchParams.get("id")} />
       <div className="container">
         <div className="flex flex-wrap justify-between gap-[10px] xl:gap-1 mb-14p">
           <div className="font-bold text-xl text-colorLightBlack">
@@ -160,6 +162,7 @@ const OpsComplyOperational = () => {
             <div className="flex lg:flex-wrap items-center gap-[6px]">
               <div className="relative custom-select">
                 <DropdownInput
+                  title="Status:"
                   name="filterDropdown"
                   placeholder="Status:"
                   value={selectedStatus}

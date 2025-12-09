@@ -1,5 +1,5 @@
 /* eslint-disable no-unused-vars */
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { validSeqNum } from "../../utils/common";
 import TextInput from "../FormsFields/TextInput/TextInput";
 import CloseIcon from "../icons/CloseIcon";
@@ -12,6 +12,7 @@ const EditSequence = ({
   dataSet = [],
   extraDataSet = [],
   keyName,
+  fullValidation = true,
 }) => {
   const [indexValues, setIndexValues] = useState([]); // State variables for managing form data and error handling
 
@@ -34,7 +35,7 @@ const EditSequence = ({
   // Function to handle user input for sequence number
   const changeHandler = (value, index) => {
     const tempData = [...indexValues];
-    if (value <= tempData.length || value == "") {
+    if (!fullValidation || value <= tempData.length || value == "") {
       tempData[index].value = value;
       tempData[index].error = "";
     }
@@ -46,12 +47,19 @@ const EditSequence = ({
     const tempData = [...indexValues];
     const finalArray = [];
     tempData.forEach((mainItem, mainIndex) => {
-      let checkCopy = tempData.filter((item) => {
-        if (item.value == mainItem.value) {
-          return item;
-        }
-      });
-      if (checkCopy.length >= 2) {
+      let checkCopy = 0;
+      if (fullValidation) {
+        checkCopy = tempData.filter((item) => {
+          if (item.value == mainItem.value) {
+            return item;
+          }
+        });
+      }
+      if (
+        checkCopy.length >= 2 ||
+        mainItem?.value === "0" ||
+        !+mainItem?.value
+      ) {
         tempData[mainIndex].error =
           tempData[mainIndex].value == ""
             ? null
@@ -71,12 +79,29 @@ const EditSequence = ({
 
   // Function to handle form submission
   const submitBtn = () => {
-    const blankArr = [];
-    const blankArrTwo = [];
-    indexValues.forEach((index, key) => {
-      blankArr[index?.value - 1] = dataSet[key];
-      blankArrTwo[index?.value - 1] = extraDataSet[key];
-    });
+    let blankArr = [];
+    let blankArrTwo = [];
+    if (fullValidation) {
+      indexValues.forEach((data, index) => {
+        blankArr[data?.value - 1] = dataSet[index];
+        blankArrTwo[data?.value - 1] = extraDataSet[index];
+      });
+    } else {
+      indexValues.forEach((data, index) => {
+        blankArr.push({
+          ...dataSet[index],
+          seq_no: data.value,
+          list_sequence_number: data.value,
+        });
+        blankArrTwo.push({
+          ...extraDataSet[index],
+          seq_no: data.value,
+          list_sequence_number: data.value,
+        });
+      });
+      blankArr = blankArr.sort((a, b) => a.seq_no - b.seq_no);
+      blankArrTwo = blankArrTwo.sort((a, b) => a.seq_no - b.seq_no);
+    }
     submitHandler(blankArr, blankArrTwo);
   };
 

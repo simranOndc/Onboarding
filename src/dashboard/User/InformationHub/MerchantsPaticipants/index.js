@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import FilterPopup from "../../../../common/FilterPopup";
@@ -33,7 +33,7 @@ const MerchantsPaticipants = () => {
   const [isViewMoreData, setIsViewMoreData] = useState(false);
   const [viewMoreData, setViewMoreData] = useState([]);
   const [titleView, setTitleView] = useState("");
-  const userData = useSelector((state) => state?.userDetails?.user); // User data from Redux store
+  const userData = useSelector((state) => state?.userDetails?.user) || {}; // User data from Redux store
 
   const navigate = useNavigate();
   // Fetch merchant list when search payload or filters payload changes
@@ -287,8 +287,8 @@ const MerchantsPaticipants = () => {
     return (
       <div className="max-w-[360px] mx-auto mt-[150px] mb-[150px] rounded-[20px] p-12p lg:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite">
         This tab is accessible only when your Network Status is either ‘Advanced
-        Stage of Integration’ or ‘Live’. You can check your network
-        status from Profile &gt;&gt; Manage Profile section.
+        Stage of Integration’ or ‘Live’. You can check your network status from
+        Profile &gt;&gt; Manage Profile section.
       </div>
     );
   }
@@ -322,10 +322,9 @@ const MerchantsPaticipants = () => {
               <div className="relative">
                 <div
                   onClick={() => openFilterPopup()}
-                  className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                  className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                 >
                   <FilterIcon width="18" height="18" />
-                  <span className="hidden md:inline-flex">Filter</span>
                   {filterCount > 0 && (
                     <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                       {filterCount}

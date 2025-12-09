@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
@@ -112,6 +112,7 @@ const CreateRoleType = ({
               />
               <DropdownInput
                 name="status"
+                title="Status"
                 placeholder="Status"
                 value={createRoleData.status}
                 options={metaData.status}

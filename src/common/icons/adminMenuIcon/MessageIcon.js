@@ -1,5 +1,3 @@
-import React from "react";
-
 const MessageIcon = (props) => {
   return (
     <svg

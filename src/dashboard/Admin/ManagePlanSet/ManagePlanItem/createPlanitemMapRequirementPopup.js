@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import SearchField from "../../../../common/FormsFields/SearchField";
@@ -213,6 +213,7 @@ const CreatePlanItemMapRequirementPopup = ({
 
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Vertical Type"
                 name="vertical_type"
                 placeholder="Vertical Type"
                 value={initialCreatePlanitem.vertical_type}
@@ -224,6 +225,7 @@ const CreatePlanItemMapRequirementPopup = ({
               />
 
               <DropdownInput
+                title="Stage"
                 name="stage_type"
                 placeholder="Stage"
                 value={initialCreatePlanitem.stage}

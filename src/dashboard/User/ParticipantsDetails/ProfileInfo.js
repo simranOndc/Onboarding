@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DefaultImage from "../../../common/icons/DefaultImage";
 import ViewRoles from "../../../common/popups/ViewRoles";
 import { apiCallPost } from "../../../utils/api";

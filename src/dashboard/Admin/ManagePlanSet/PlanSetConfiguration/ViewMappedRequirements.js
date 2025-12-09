@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import BackIcon from "../../../../common/icons/BackIcon";
 import EyeShow from "../../../../common/icons/EyeShow";
 import MoreIcon from "../../../../common/icons/MoreIcon";
@@ -361,7 +361,10 @@ const ViewMappedRequirements = ({
         <CommonPopup
           setShowInfo={() => setViewResourceLinkModel({ status: false })}
           title="Resource Links"
-          submitBtn={false}
+          submitBtn={true}
+           btnOne={"Close"}
+          btnOneClass="btn primary-btn"
+         
         >
           <>
             {viewResourceLinkModel.data.length > 0 ? (

@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn";
@@ -36,13 +35,11 @@ const ViewResourceLinks = ({
                     key={index}
                   >
                     <div>
-                      <label className="font-bold">Resource Name: </label>
+                      <span className="font-bold">Resource Name: </span>
                       <span>{items?.resources?.label}</span>
                     </div>
                     <div className="flex flex-wrap">
-                      <label className="font-bold">
-                        Resource Url:{" "}
-                      </label>
+                      <span className="font-bold">Resource Url: </span>
                       <Link
                         className="cursor-pointer break-all basis-3/4"
                         target="_blank"

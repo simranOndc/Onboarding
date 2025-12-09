@@ -1,4 +1,3 @@
-import React from "react";
 import BackArrowIcon from "../../../common/icons/BackArrowIcon";
 import { privacyPolicy } from "./constant";
 

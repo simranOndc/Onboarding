@@ -1,14 +1,14 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import CreateEnvAccessPopup from "../../../../../common/CreateEnvAccessPopup";
 import CloseIcon from "../../../../../common/icons/CloseIcon";
+import SubmitBtn from "../../../../../common/submitBtn";
 import TableCrud from "../../../../../common/tableCrud";
 import { apiCallPost } from "../../../../../utils/api";
 import { getStagingColor } from "../../../../../utils/common";
 import { URLS } from "../../../../../utils/endpoints";
-import CreateEnvAccessRequestPopup from "../CreateEnvAccessRequestPopup";
 import ViewEnvAccessRequest from "../ViewEnvAccessRequest";
 import { InterestLevelBox } from "./styled";
-import SubmitBtn from "../../../../../common/submitBtn";
 import TokenDetails from "./TokenDetails";
 
 const IntrestLevelRequest = ({ selectedTabId }) => {
@@ -233,13 +233,12 @@ const IntrestLevelRequest = ({ selectedTabId }) => {
           <div>
             <button
               onClick={() => handleAccessRequestTwo(interestLevelData)}
-              className={`cursor-pointer border-[1.5px] border-colorDarkBlue rounded py-6p px-12p text-sm text-bgDarkBlue ${
-                selectedTabId === 2 &&
+              className={`cursor-pointer border-[1.5px] border-colorDarkBlue rounded py-6p px-12p text-sm text-bgDarkBlue ${selectedTabId === 2 &&
                 innerTableDta?.isBetaProdDisable &&
                 innerTableDta?.isPreProdDisable
-                  ? "disable border border-colorDarkGrey rounded py-6p px-12p text-sm text-colorDarkGrey"
-                  : ""
-              }`}
+                ? "disable border border-colorDarkGrey rounded py-6p px-12p text-sm text-colorDarkGrey"
+                : ""
+                }`}
               disabled={
                 selectedTabId === 2 &&
                 innerTableDta?.isBetaProdDisable &&
@@ -258,9 +257,8 @@ const IntrestLevelRequest = ({ selectedTabId }) => {
             {tableHead2?.map((item, index) => {
               return (
                 <th
-                  className={`bg-bgDarkBlue/10 p-12p text-colorDarkGrey font-bold text-xs ${
-                    item?.name == "Action" && "text-center min-w-[210px]"
-                  }`}
+                  className={`bg-bgDarkBlue/10 p-12p text-colorDarkGrey font-bold text-xs ${item?.name == "Action" && "text-center min-w-[210px]"
+                    }`}
                   key={index}
                 >
                   {item?.name}
@@ -291,24 +289,24 @@ const IntrestLevelRequest = ({ selectedTabId }) => {
                   {item?.created_at}
                 </td>
                 <td className="p-12p flex justify-end text-colorDarkGrey min-w-[210px]">
-                  <>
-                    {item?.showTokenButton && (
-                      <div className="mr-[20px] ml-[-60px]">
-                        <SubmitBtn
-                          type="submit"
-                          className={`h-[32px] !text-[14px] !leading-[20px]`}
-                          name="Get N.O. Token"
-                          onClickFunc={() => getTokenDetails(item)}
-                        />
-                      </div>
-                    )}
-                    <div
-                      onClick={() => viewSandboxRequest(item)}
-                      className="relative cursor-pointer rounded block text-colorDarkBlue text-sm font-bold p-4p"
-                    >
-                      View
+
+                  {item?.showTokenButton && (
+                    <div className="mr-[6px] md:mr-[20px] ml-[-60px]">
+                      <SubmitBtn
+                        type="submit"
+                        className={`h-[32px] !text-[14px] !leading-[20px] !px-[3px] !md:px-[7px]`}
+                        name="Get N.O. Token"
+                        onClickFunc={() => getTokenDetails(item)}
+                      />
                     </div>
-                  </>
+                  )}
+                  <div
+                    onClick={() => viewSandboxRequest(item)}
+                    className="relative cursor-pointer rounded block text-colorDarkBlue text-sm font-bold p-4p"
+                  >
+                    View
+                  </div>
+
                 </td>
               </tr>
             );
@@ -326,9 +324,8 @@ const IntrestLevelRequest = ({ selectedTabId }) => {
             Configuration Level Request
           </div>
           <div
-            className={`relative overflow-x-auto border-colorGreyLight rounded-lg text-sm text-left w-full ${
-              tableBody?.length > 0 ? "border" : ""
-            } `}
+            className={`relative overflow-x-auto border-colorGreyLight rounded-lg text-sm text-left w-full ${tableBody?.length > 0 ? "border" : ""
+              } `}
           >
             {tableBody?.length > 0 ? (
               <InterestLevelBox>
@@ -359,7 +356,7 @@ const IntrestLevelRequest = ({ selectedTabId }) => {
       </div>
 
       {envirornmentAccessPopup && (
-        <CreateEnvAccessRequestPopup
+        <CreateEnvAccessPopup
           selectedTabId={selectedTabId}
           interestLevelData={interestLevelData}
           getEnvAccessList={getData}

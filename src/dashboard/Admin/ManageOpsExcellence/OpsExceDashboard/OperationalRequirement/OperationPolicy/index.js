@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../../../../common/FormsFields/DateInput/DateInput";
@@ -160,6 +160,7 @@ const OperationPolicy = ({
       return (
         <div className="flex w-full">
           <DropdownInput
+            title={item?.possible_options?.label}
             id={"dropdown" + subIndex + "_" + index}
             name={"dropdown" + subIndex + "_" + index}
             value={

@@ -1,20 +1,20 @@
-import React, { useEffect, useState, useContext } from "react";
+import moment from "moment";
+import { useContext, useEffect, useState } from "react";
+import swal from "sweetalert";
 import Breadcrum from "../../../../common/breadCrum";
-import SearchField from "../../../../common/FormsFields/SearchField";
-import { apiCallPost } from "../../../../utils/api";
-import { URLS } from "../../../../utils/endpoints";
-import { ToastSucessMsg } from "../../../../common/ToastMessages";
-import { isEmpty } from "../../../../utils/common";
+import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
-import FilterIcon from "../../../../common/icons/FilterIcon";
+import SearchField from "../../../../common/FormsFields/SearchField";
 import CloseIcon from "../../../../common/icons/CloseIcon";
+import FilterIcon from "../../../../common/icons/FilterIcon";
 import SubmitBtn from "../../../../common/submitBtn";
+import { ToastSucessMsg } from "../../../../common/ToastMessages";
+import { PermissionContext } from "../../../../context/roleAccessPermissions/accessContext";
+import { apiCallPost } from "../../../../utils/api";
+import { isEmpty } from "../../../../utils/common";
+import { URLS } from "../../../../utils/endpoints";
 import CreateUserGroup from "./CreateUserGroup";
 import UserGroupListing from "./UserGroupListing";
-import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
-import moment from "moment";
-import swal from "sweetalert";
-import { PermissionContext } from "../../../../context/roleAccessPermissions/accessContext";
 
 const ManageUserGroup = () => {
   const initialState = {
@@ -135,14 +135,12 @@ const ManageUserGroup = () => {
         let payloadArr = [];
         data?.map((X) => payloadArr.push(X.value));
         payload[item] = [...payloadArr];
-      } else {
-        if (!Array.isArray(data) && data !== "") {
-          if (["fromDate", "toDate"].includes(item)) {
-            let _date = moment(data).format("YYYY-MM-DD");
-            payload[item] = _date;
-          } else {
-            payload[item] = data;
-          }
+      } else if (!Array.isArray(data) && data !== "") {
+        if (["fromDate", "toDate"].includes(item)) {
+          let _date = moment(data).format("YYYY-MM-DD");
+          payload[item] = _date;
+        } else {
+          payload[item] = data;
         }
       }
     });
@@ -218,6 +216,7 @@ const ManageUserGroup = () => {
             </div>
             <div className="px-24p pt-10p overflow-y-auto flex-auto">
               <DropdownInput
+                title="Group Name"
                 name="groupName"
                 placeholder="Group Name"
                 value={optionRenderer(filterMeta["groupName"])}
@@ -228,6 +227,7 @@ const ManageUserGroup = () => {
                 chips={true}
               />
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={optionRenderer(filterMeta["status"])}
@@ -238,6 +238,7 @@ const ManageUserGroup = () => {
                 chips={true}
               />
               <DropdownInput
+                title="Modified By"
                 name="modifiedBy"
                 placeholder="Modified By"
                 value={optionRenderer(filterMeta["modifiedBy"])}
@@ -374,10 +375,9 @@ const ManageUserGroup = () => {
             </div>
             <div
               onClick={handleIntrestFilter}
-              className="rounded-[4px] border border-colorDarkGrey/20 min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
+              className="rounded-[4px] border border-colorDarkGrey/20 flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
             >
               <FilterIcon />
-              Filter
               {totalFilterCount > 0 && (
                 <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                   {totalFilterCount}

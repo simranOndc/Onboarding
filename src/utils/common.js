@@ -3,6 +3,11 @@ import moment from "moment/moment";
 import { getCookie } from "../common/CookieUtil";
 import {
   BETA_PROD_NO_DATA_STATUS,
+  CATALOGUE_REJECT,
+  CATALOGUE_SCORE,
+  CORE_LOG_VERIFICATION,
+  IGM_LOG_VERIFICATION,
+  PRAMAAN,
   PRE_PROD_NO_DATA,
   PRE_PROD_NO_DATA_STATUS,
   PRE_PROD_REGISTRY,
@@ -10,13 +15,22 @@ import {
   PROD_NO_DATA,
   PROD_REGISTRY,
   PROD_SUBS_ID,
+  RSF_LOG_VERIFICATION,
   STAG_REGISTRY,
   STAG_SUBS_ID,
 } from "../dashboard/Admin/ManagePlanSet/ManageRequirement/constant";
 import { globalClasses } from "../styles/statusStyled";
 import { apiCallPost } from "./api";
-import { setCookie } from "./cookies";
+import { removeCookie, setCookie } from "./cookies";
 import { URLS } from "./endpoints";
+import {
+  selectedOrgName,
+  selectOrg,
+} from "../redux/selectOrganisation/selectOrganisationSlice";
+import { selectedFilterSearch } from "../redux/filterSearchPayload/filterSearchSlice";
+import { user } from "../redux/userDetails/userSlice";
+import { store } from "../redux/store";
+import { logout } from "../redux/login/loginSlice";
 
 export const getAdminPermission = (item) => {
   console.log(item);
@@ -85,8 +99,7 @@ export const alphabetsPattern = /^[a-zA-Z ]*$/;
 
 export const usernamePattern = /^[A-Za-z]\w{1,29}$/;
 
-// export const fqdnPattern =
-//   /(?=^.{4,253}\.?$)(^((?!-)[a-zA-Z0-9-]{1,63}(?<!-)\.)+[a-zA-Z]{2,63}\.?$)/;
+export const ifscPattern = /^[A-Z]{4}0[A-Z0-9]{6}$/;
 
 // FQDN validation using regular expressions
 export const fqdnPattern =
@@ -104,6 +117,8 @@ export const pattern = new RegExp(
     "(\\#[-a-z\\d_]*)?$", // fragment locator
   "i"
 );
+
+export const urlValidation = /^(https:|www\.)[^\s]*$/;
 
 export const passwordPattern =
   /^(?!.*\s)(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@!#$%&'*+\-/=?^_`{|}~.]).{8,}$/;
@@ -124,6 +139,9 @@ export const udhyamNumberPattern = /^UDYAM-[A-Z]{2}-\d{2}-\d{7}$/;
 export const pincodePattern = /^[1-9]\d{5}$/;
 
 export const dunsPattern = /^\d{9}$/;
+
+export const kye_64 =
+  /^(MCowBQYDK2VuAyEA[A-Za-z0-9+/]{43}=$|[A-Za-z0-9+/]{43}=)$/;
 
 export const excludeSybmbols = [
   "}",
@@ -153,7 +171,7 @@ export const excludeSybmbols = [
   "°",
   "©",
 ];
-
+export const internationalMobilePattern = /^[0-9()\-\s]+$/;
 export const checkValidation = (validationType, value, generatedCaptcha) => {
   let errorPresent = false;
   if (validationType === "email") {
@@ -165,7 +183,8 @@ export const checkValidation = (validationType, value, generatedCaptcha) => {
     );
     errorPresent = checkMailValidation;
   } else if (validationType === "name") {
-    errorPresent = !value?.trim();
+    // errorPresent = !value?.trim();
+    errorPresent = typeof value === "string" ? !value.trim() : !value;
   } else if (validationType === "mobile") {
     errorPresent = !isValidMob(value);
   } else if (validationType === "gst") {
@@ -175,13 +194,15 @@ export const checkValidation = (validationType, value, generatedCaptcha) => {
   } else if (validationType === "alpha") {
     errorPresent = !alphaNumericPattern.test(value) || !value;
   } else if (validationType === "alphaWithSpace") {
-    errorPresent = !alphaNumericPatternSpace.test(value) || !value;
+    errorPresent = !alphaNumericPatternSpace.test(value) || !value.trim();
   } else if (validationType === "number") {
     errorPresent = !numberPattern.test(value) || !+value;
   } else if (validationType === "password") {
     errorPresent = !value || !passwordPattern.test(value) || value.length < 8;
   } else if (validationType === "url") {
     errorPresent = !pattern.test(value);
+  } else if (validationType === "urlEncrypted") {
+    errorPresent = !urlValidation.test(value);
   } else if (validationType === "text") {
     errorPresent = !value;
   } else if (validationType === "cin") {
@@ -201,9 +222,15 @@ export const checkValidation = (validationType, value, generatedCaptcha) => {
   } else if (validationType === "username") {
     errorPresent = !usernamePattern.test(value);
   } else if (validationType === "date") {
-    errorPresent = value === null;
+    errorPresent = !value || value === null;
   } else if (validationType === "fqdn") {
     errorPresent = !fqdnPattern.test(value);
+  } else if (validationType === "internationMobile") {
+    errorPresent = !internationalMobilePattern.test(value);
+  } else if (validationType === "ifsc") {
+    errorPresent = !ifscPattern.test(value);
+  } else if (validationType === "kye_64") {
+    errorPresent = !kye_64.test(value);
   }
   return errorPresent;
 };
@@ -329,13 +356,16 @@ export const getStagingColor = (stage = "") => {
     case "unsubscribed":
     case "overdue":
     case "consistent":
+    case "disabled":
+    case "disable":
+    case "slabreached":
       key = globalClasses.statusRed;
       break;
     case "submitted":
-    case "advancestage":
     case "booked":
     case "whitelisted":
     case "complete":
+    case "verifying":
       key = globalClasses.statusBlue;
       break;
     case "integrationin-progress":
@@ -346,6 +376,7 @@ export const getStagingColor = (stage = "") => {
     case "draft":
     case "open":
     case "initiated":
+    case "slaapproaching":
       key = globalClasses.statusYellow;
       break;
     case "live":
@@ -359,6 +390,71 @@ export const getStagingColor = (stage = "") => {
     case "subscribed":
     case "closed":
     case "compliant":
+    case "resolved":
+    case "live(uo)":
+      key = globalClasses.statusGreen;
+      break;
+    default:
+      key = globalClasses.statusGrey;
+      break;
+  }
+  return key;
+};
+
+export const getSLAIssuesColor = (stage = "") => {
+  let key = "";
+  const _stage = stage?.toLowerCase().split(" ").join("");
+  switch (_stage) {
+    case "pending":
+    case "onhold":
+    case "rejected":
+    case "suspended":
+    case "slotrejected":
+    case "demorejected":
+    case "unsubscribed":
+    case "overdue":
+    case "consistent":
+    case "disabled":
+    case "slabreached":
+    case "open":
+    case "actionpending":
+    case "actionpendingfromyou":
+    case "actionpendingatcustomer":
+    case "actionpendingatcomplainant":
+      key = globalClasses.statusRed;
+      break;
+    case "submitted":
+    case "live(uo)":
+    case "booked":
+    case "whitelisted":
+    case "complete":
+    case "ondcissues":
+      key = globalClasses.statusBlue;
+      break;
+    case "integrationin-progress":
+    case "inprogress":
+    case "integrationinprogress":
+    case "pendingactivation":
+    case "requested":
+    case "draft":
+    case "initiated":
+    case "slaapproaching":
+    case "directcustomerissues":
+      key = globalClasses.statusYellow;
+      break;
+    case "live":
+    case "liveonnetwork":
+    case "active":
+    case "confirmed":
+    case "verified":
+    case "approved":
+    case "successful":
+    case "completed":
+    case "subscribed":
+    case "closed":
+    case "compliant":
+    case "resolved":
+    case "participantsissues":
       key = globalClasses.statusGreen;
       break;
     default:
@@ -372,8 +468,7 @@ export const MAX_SUBJECT_LIMIT = 150;
 export const MAX_MESSAGE_LIMIT = 2500;
 
 // Encryption and Decryption Impletation
-const secretKey =
-  "YTYTTRTG545434455667FFFF%%Fgffgfgfgxdsekplp%$%$$#@#^))((*&&*%^@!~mnvccf";
+const secretKey = process.env.REACT_APP_REDUX_ENCRYPTION_SECRET_KEY;
 
 // Encrypt data
 export const encryptData = (data) => {
@@ -395,15 +490,15 @@ export const decryptData = (ciphertext) => {
 };
 
 export const ENV_ACCESS_TABS = [
-  {
-    id: 0,
-    name: "ONDC Sandbox Request",
-    selected: true,
-    pending: 0,
-  },
+  // {
+  //   id: 0,
+  //   name: "ONDC Sandbox Request",
+  //   selected: true,
+  //   pending: 0,
+  // },
   {
     id: 1,
-    name: "Staging",
+    name: "Staging Request",
     selected: false,
     pending: 0,
   },
@@ -453,6 +548,18 @@ export const GET_RESPONSE_TYPES_CODE = (code) => {
       return 16;
     case BETA_PROD_NO_DATA_STATUS:
       return 17;
+    case PRAMAAN:
+      return 18;
+    case CORE_LOG_VERIFICATION:
+      return 19;
+    case IGM_LOG_VERIFICATION:
+      return 20;
+    case RSF_LOG_VERIFICATION:
+      return 21;
+    case CATALOGUE_REJECT:
+      return 22;
+    case CATALOGUE_SCORE:
+      return 23;
   }
 };
 
@@ -494,6 +601,18 @@ export const GET_RESPONSE_TYPES_LABEL = (code) => {
       return PRE_PROD_NO_DATA_STATUS;
     case 17:
       return BETA_PROD_NO_DATA_STATUS;
+    case 18:
+      return PRAMAAN;
+    case 19:
+      return CORE_LOG_VERIFICATION;
+    case 20:
+      return IGM_LOG_VERIFICATION;
+    case 21:
+      return RSF_LOG_VERIFICATION;
+    case 22:
+      return CATALOGUE_REJECT;
+    case 23:
+      return CATALOGUE_SCORE;
   }
 };
 
@@ -557,10 +676,10 @@ export const validSeqNum = (evt) =>
 export const statusOptions = [
   { value: "all", label: "All" },
   { value: "1", label: "Pending" },
-  { value: "2", label: "Submitted" },
-  { value: "3", label: "Verified" },
+  { value: "2", label: "Verifying" },
+  { value: "3", label: "Completed" },
   { value: "4", label: "On Hold" },
-  { value: "6", label: "Deferred" },
+  // { value: "6", label: "Deferred" },
 ];
 
 export const verticalOptions = [
@@ -574,7 +693,7 @@ export const verticalOptions = [
   },
   {
     value: "3",
-    label: "Tech",
+    label: "Integration",
   },
   {
     value: "4",
@@ -654,4 +773,217 @@ export const SUBSCRIBER_ID = [
   PROD_NO_DATA,
   PRE_PROD_NO_DATA_STATUS,
   BETA_PROD_NO_DATA_STATUS,
+  PRAMAAN,
+  CORE_LOG_VERIFICATION,
+  IGM_LOG_VERIFICATION,
+  RSF_LOG_VERIFICATION,
+  CATALOGUE_SCORE,
+  CATALOGUE_REJECT,
 ];
+
+export const INDIAN_MOBILE_CODE = "+91";
+export const INDIAN_CODE_LABEL = "IND";
+export const INDIAN_COUNTRY_CODE = 101;
+export const INDIAN_COUNTRY_FULL_NAME = "India";
+
+export const getCurrentPageRecords = (
+  tableBody = [],
+  currentPage,
+  recordsPerPage
+) => {
+  const startIndex = (currentPage - 1) * recordsPerPage;
+  const endIndex = startIndex + recordsPerPage;
+  return tableBody.slice(startIndex, endIndex);
+};
+
+export const MANAGE_PROFILE = "manage-profile";
+
+export const MAX_FILE_NUMBER = 20;
+
+// all constant of issue
+
+export const AGAINST_ME = "Issues Raised Against Me";
+export const KEY_AGAINST_ME = "raised_against_me";
+export const BY_ME = "Issues Raised By Me";
+export const KEY_BY_ME = "raised_by_me";
+
+export const ALL_ISSUES = "All issues";
+export const KEY_ALL_ISSUES = "all";
+export const ONDC_ISSUES = "ONDC issues";
+export const KEY_ONDC_ISSUES = "ondc_issue";
+export const PARTICIPANT_ISSUES = "Participant Issues";
+export const KEY_PARTICIPANT_ISSUES = "participant_issue";
+export const DIRECT_CUSTOMER_ISSUES = "Direct Customer Issues";
+export const KEY_DIRECT_CUSTOMER_ISSUES = "direct_customer_issue";
+export const OTHER_CHANNEL = "Other Issues";
+export const KEY_OTHER_CHANNEL = "other_channel_issue";
+
+export const ISSUE_CATEGORY = [
+  {
+    label: "All",
+    value: "all",
+  },
+  {
+    label: "Tech Issues",
+    value: "tech_issues",
+  },
+  {
+    label: "Compliance",
+    value: "compliance",
+  },
+];
+
+export const ISSUE_TYPE = [
+  {
+    label: ALL_ISSUES,
+    value: KEY_ALL_ISSUES,
+  },
+  {
+    label: ONDC_ISSUES,
+    value: KEY_ONDC_ISSUES,
+  },
+  {
+    label: PARTICIPANT_ISSUES,
+    value: KEY_PARTICIPANT_ISSUES,
+  },
+  {
+    label: DIRECT_CUSTOMER_ISSUES,
+    value: KEY_DIRECT_CUSTOMER_ISSUES,
+  },
+];
+
+// DD/MM/YYYY, H:mm
+export const getDateWithTime = (date) => {
+  if (date) {
+    return moment(date).isValid() ? moment(date).format("DD/MM/YYYY h:mm") : "";
+  }
+};
+
+export const USER_TYPE = [
+  { value: 1, label: "Admin" },
+  { value: 2, label: "Member" },
+  { value: 3, label: "Issue Agent" },
+];
+
+export const ISSUE_RESOLUTION_HUB = [
+  { value: "ondc_issues", label: "ONDC Issues" },
+  { value: "participant_issues", label: "Participant Issues" },
+  { value: "direct_customer_issues", label: "Direct Customer Issues" },
+];
+
+export const SERVICE_PROVIDER = "SERVICE PROVIDER";
+export const MANAGE_USER = "MANAGE USER";
+export const REGISTRY_INFO = "REGISTRY INFO";
+export const DISABLE_CONFIG = "DISABLE CONFIGURATION";
+
+export const addClassInBody = (stateName, clsName, clsNameSecond = "") => {
+  // Edge case: no document
+  if (typeof document === "undefined") {
+    return () => {};
+  }
+
+  // Edge case: Invalid primary class name
+  if (!clsName || typeof clsName !== "string" || !clsName.trim()) {
+    console.warn("addClassInBody: Invalid clsName provided");
+    return () => {};
+  }
+
+  // Normalize class names
+  const primaryClass = clsName.trim();
+  const secondaryClass = clsNameSecond?.trim() || "";
+
+  if (stateName) {
+    document.body.classList.add(primaryClass);
+    // Only remove secondary class if it exists and is not empty
+    if (secondaryClass) {
+      document.body.classList.remove(secondaryClass);
+    }
+  } else {
+    document.body.classList.remove(primaryClass);
+    // Only add secondary class if it exists and is not empty
+    if (secondaryClass) {
+      document.body.classList.add(secondaryClass);
+    }
+  }
+
+  // Cleanup function
+  return () => {
+    document.body.classList.remove(primaryClass);
+    if (secondaryClass) {
+      document.body.classList.remove(secondaryClass);
+    }
+  };
+};
+
+export const selectedFilterSearchRoute = [
+  "/issues",
+  "/view-issues",
+  "/issue-form",
+  "/admin/issues",
+  "/admin/view-issues",
+  "/admin/issue-form",
+];
+
+export const allowKeys = [
+  "raisedBy",
+  "raisedFor",
+  "raisedbydomain",
+  "raisedfordomain",
+];
+
+export const isApiSuccess = (response) =>
+  response?.status === 200 && response?.data?.status === "success";
+
+export const allowedTypes = [
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // docx
+  "application/msword", // doc
+  "image/png",
+  "image/jpeg",
+  "image/heic",
+  ".heic",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", // xlsx
+  "application/vnd.ms-excel", // xls
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation", // pptx
+  "application/vnd.ms-powerpoint", // ppt
+  "application/json",
+  "text/csv",
+  ".mp3",
+  ".mp4",
+  "audio/mpeg",
+  "video/mp4",
+];
+
+export const imageExtensions = ["png", "jpeg", "jpg", "heic"];
+
+export const docExtensions = ["doc", "docx", "xls", "xlsx", "ppt", "pptx"];
+
+export const allowedTypesAnonymous = [
+  "application/pdf",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // docx
+  "application/msword", // doc
+  "image/png",
+  "image/jpeg",
+  "image/heic",
+  ".heic",
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", // xlsx
+  "application/vnd.ms-excel", // xls
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation", // pptx
+  "application/vnd.ms-powerpoint", // ppt
+  "application/json",
+  "text/csv",
+];
+
+// Function to logout user
+export const logoutFunc = async () => {
+  const logoutData = await apiCallPost(URLS.USER_LOGOUT, {}, true);
+  if (logoutData.status === 200) {
+    store.dispatch(selectOrg(false));
+    store.dispatch(selectedOrgName(""));
+    removeCookie("token");
+    store.dispatch(logout());
+    store.dispatch(selectedFilterSearch({}));
+    store.dispatch(user({}));
+    document.body.classList.remove("hide-sidebar");
+  }
+};

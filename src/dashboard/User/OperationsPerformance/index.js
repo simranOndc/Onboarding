@@ -1,4 +1,3 @@
-import React from "react";
 import { OperationsBox } from "./styled";
 import { tailwindClass } from "./tailwindClasses";
 import ContentList from "./ContentList";

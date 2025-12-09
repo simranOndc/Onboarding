@@ -1,10 +1,16 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { apiCallPost } from "../../utils/api";
-import { emailPattern, isValidMob } from "../../utils/common";
+import {
+  emailPattern,
+  INDIAN_CODE_LABEL,
+  INDIAN_MOBILE_CODE,
+  isValidMob,
+} from "../../utils/common";
 import { URLS } from "../../utils/endpoints";
 import CheckboxInput from "../FormsFields/CheckboxInput/CheckboxInput";
 import TextInput from "../FormsFields/TextInput/TextInput";
+import InternationalMobile from "../InternationalMobile";
 import SubmitBtn from "../submitBtn";
 import { tailwindClass } from "./tailwindClasses";
 
@@ -14,13 +20,18 @@ const initialRepDetals = {
   last_name: "",
   email: "",
   mobile: "",
+  mobile_country_code: { label: "", value: "" },
 };
 // SecondScreen Component
 const SecondScreen = ({ setFormStep, info_2, formStep, setInfoDetals }) => {
-  const userData = useSelector((state) => state.userDetails.user); // Get user data from Redux store
+  const userData = useSelector((state) => state?.userDetails?.user) || {}; // Get user data from Redux store
   const [repDetals, setRepDetals] = useState(initialRepDetals); // State for representative details
   const [isChecked, setIsChecked] = useState(false); // State for checkbox
   const [error, setError] = useState(false);
+  const [countryCode, setCountryCode] = useState({
+    label: `${INDIAN_CODE_LABEL} ${INDIAN_MOBILE_CODE}`,
+    value: INDIAN_MOBILE_CODE,
+  });
 
   // Effect to set representative details from info_2 if available
   useEffect(() => {
@@ -33,7 +44,6 @@ const SecondScreen = ({ setFormStep, info_2, formStep, setInfoDetals }) => {
       });
     }
   }, [info_2, formStep]);
-
   // Effect to set checkbox state from info_2
   useEffect(() => {
     if (info_2?.use_same_user) {
@@ -50,30 +60,47 @@ const SecondScreen = ({ setFormStep, info_2, formStep, setInfoDetals }) => {
     });
   };
   // Effect to set representative details from user data if checkbox is checked
+
   useEffect(() => {
     if (
       isChecked &&
       userData?.first_name &&
       userData?.last_name &&
       userData.email.trim() &&
-      userData.mobile.trim()
+      userData.mobile.trim() &&
+      userData?.countryShortName &&
+      userData?.mobile_country_code
     ) {
       setRepDetals({
         first_name: userData?.first_name,
         last_name: userData?.last_name,
         email: userData.email.trim(),
         mobile: userData.mobile.trim(),
+        mobile_country_code: {
+          label:
+            userData?.countryShortName + "  +" + userData?.mobile_country_code,
+          value: userData?.mobile_country_code,
+        },
       });
     } else {
       setRepDetals(initialRepDetals);
     }
   }, [isChecked, userData]);
 
-  // Function to check form errors
   const checkErrors = () => {
     let localErr;
+
+    const _countryCode = isChecked
+      ? userData?.mobile_country_code
+      : countryCode?.value;
+
+    const isIndianNumber = _countryCode == INDIAN_MOBILE_CODE;
+    const isMobileValid = isIndianNumber
+      ? isValidMob(repDetals?.mobile?.trim())
+      : repDetals?.mobile?.trim() !== "";
+
     if (
-      !isValidMob(repDetals?.mobile?.trim()) ||
+      !isMobileValid ||
       !emailPattern.test(repDetals?.email?.trim()) ||
       !repDetals?.first_name?.trim() ||
       !repDetals?.last_name?.trim()
@@ -88,6 +115,9 @@ const SecondScreen = ({ setFormStep, info_2, formStep, setInfoDetals }) => {
   // Function to post data and handle response
   const respPostData = async () => {
     const email = repDetals?.email.trim();
+    const country_code = isChecked
+      ? userData?.countryPhoneCode
+      : countryCode?.value;
     let payload = {
       step: 2,
       use_same_user: isChecked,
@@ -95,6 +125,7 @@ const SecondScreen = ({ setFormStep, info_2, formStep, setInfoDetals }) => {
       last_name: repDetals?.last_name.trim(),
       email: email?.toLowerCase(),
       mobile: repDetals?.mobile.trim(),
+      mobile_country_code: String(country_code),
     };
     const data = await apiCallPost(URLS.POST_BASIC_INFO, payload, true);
     if (data?.data?.status == "success") {
@@ -206,38 +237,18 @@ const SecondScreen = ({ setFormStep, info_2, formStep, setInfoDetals }) => {
         />
       </div>
       <div className="form_row relative mobileField">
-        <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
-          <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
-            <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-              IND
-            </span>
-            +91
-          </li>
-        </ul>
-        <TextInput
-          type={"number"}
-          label="Mobile Number "
-          name="mobile"
-          validationType="mobile"
-          value={repDetals?.mobile}
-          onChange={(e) => {
-            if (
-              e.target.value?.length <= 10 &&
-              (/^\d+$/.test(e.target.value) || !e.target.value)
-            ) {
-              handleLogin(e);
-            }
-          }}
-          errorMessage="Please enter valid mobile"
-          className={`padding-right-9 mobileNoInput ${isChecked && "disable"}`}
-          required={true}
+        <InternationalMobile
+          loginData={repDetals}
+          handleLogin={handleLogin}
+          countryCode={isChecked ? repDetals?.mobile_country_code : countryCode}
+          setCountryCode={setCountryCode}
+          disabled={isChecked}
         />
       </div>
       <SubmitBtn
         type="submit"
-        className={`${tailwindClass.signup_submit_btn} ${
-          checkErrors() && "disable"
-        }`}
+        className={`${tailwindClass.signup_submit_btn} ${checkErrors() && "disable"
+          }`}
         name="Save & Next"
         onClickFunc={() => onSubmit()}
       />

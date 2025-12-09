@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import IntegrationSummary from "./IntegrationSummary";
 import { ResourceListBox } from "./styled";
 import { apiCallPost } from "../../../utils/api";

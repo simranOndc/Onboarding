@@ -1,8 +1,10 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { isEmpty } from "../../../utils/common";
 import CloseIcon from "../../icons/CloseIcon";
 import SearchIcon from "../../icons/SearchIcon";
 import TextInput from "../TextInput/TextInput";
+import { selectedFilterSearch } from "../../../redux/filterSearchPayload/filterSearchSlice";
+import { useDispatch } from "react-redux";
 
 const SearchField = (props) => {
   const {
@@ -13,15 +15,19 @@ const SearchField = (props) => {
     label, // Label for the search field
     className, // Class name for the search field
     resetSearch, // Reset search
+    type = "",
+    isAdmin = false,
+    selectFilterSearchData = {},
   } = props;
 
   // Refs and state variables for managing input value, focus, and autocomplete suggestions
   const ref = useRef();
-  const [value, setValue] = useState(""); // State variable for managing input value
+  const [value, setValue] = useState(debouncedQuery || ""); // State variable for managing input value
   const [isAutoList, setIsAutoList] = useState(true); // State variable for managing autocomplete list
   const [eventKey, setEventKey] = useState(""); // State variable for managing key events
   const [isFocused, setIsFocused] = useState(false); // State variable for managing focus
   const [autoSuggest, setAutoSuggest] = useState([]); // State variable for managing autocomplete suggestions
+  const dispatch = useDispatch();
 
   // Update autocomplete suggestions when autoCompleteOptions change
   useEffect(() => {
@@ -30,8 +36,9 @@ const SearchField = (props) => {
 
   // Reset search input when resetSearch prop changes
   useEffect(() => {
-    setValue("");
+    setValue(debouncedQuery || "");
     setDebouncedQuery("");
+    setSearchKey("");
   }, [resetSearch]);
 
   // Handle search input changes and trigger autocomplete suggestions
@@ -71,7 +78,24 @@ const SearchField = (props) => {
     }
     let debounceTimer = setTimeout(() => {
       if (value?.length > 0) {
-        setDebouncedQuery(value?.trim());
+        if (type) {
+          // Dispatch an action to update the filter search payload in Redux
+          dispatch(
+            selectedFilterSearch({
+              // Set the type based on whether the user is an admin
+              type: isAdmin
+                ? "issueResolFiltSearchAdmin"
+                : "issueResolFiltSearchNP",
+              // Update the payload with the current filter search data and the new search query
+              payload: {
+                ...selectFilterSearchData, // Spread existing filter search data
+                ["search"]: value?.trim(), // Update the search field with the debounced query
+              },
+            })
+          );
+        } else {
+          setDebouncedQuery(value?.trim());
+        }
       }
     }, 2000); // Adjust the debounce time (in milliseconds) as needed
 
@@ -119,7 +143,24 @@ const SearchField = (props) => {
 
   const handleSearchRemove = () => {
     setAutoSuggest([]);
-    setDebouncedQuery("");
+    if (type) {
+      // Dispatch an action to update the filter search payload in Redux
+      dispatch(
+        selectedFilterSearch({
+          // Set the type based on whether the user is an admin
+          type: isAdmin
+            ? "issueResolFiltSearchAdmin"
+            : "issueResolFiltSearchNP",
+          // Update the payload with the current filter search data and the new search query
+          payload: {
+            ...selectFilterSearchData, // Spread existing filter search data
+            ["search"]: "", // Update the search field with the debounced query
+          },
+        })
+      );
+    } else {
+      setDebouncedQuery("");
+    }
     setSearchKey("");
     setValue("");
     setIsAutoList(false);

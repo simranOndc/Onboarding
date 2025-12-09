@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
 import EditPopup from "./EditPopup";

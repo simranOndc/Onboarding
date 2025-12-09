@@ -1,5 +1,4 @@
 import moment from "moment/moment";
-import React from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import MessageIcon from "../icons/MessageIcon";
@@ -18,13 +17,13 @@ const EmailNotification = ({ unReadListing, setIsEmailNotification }) => {
       } else {
         navigate(`/admin/message`);
       }
+    } else if (list?.organisation_message_id) {
+      navigate(`/message?details=${list?.organisation_message_id}`); // Redirect to user message page
     } else {
-      if (list?.organisation_message_id) {
-        navigate(`/message?details=${list?.organisation_message_id}`); // Redirect to user message page
-      } else {
-        navigate(`/message`);
-      }
+      // navigate(`/message`);
+      console.error("No message url found");
     }
+
     setIsEmailNotification(false);
   };
   return (

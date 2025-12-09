@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
 import TextArea from "../../../common/FormsFields/TextArea/TextArea";
@@ -24,7 +24,7 @@ const CreateTicketPortal = ({ setIsSuccess, setShowMsg }) => {
     { value: "Compliance", label: "Compliance" },
     { value: "Operational ", label: "Operational " },
     { value: "Excellence", label: "Excellence" },
-    { value: "Information Hub", label: "Information Hub" },
+    { value: "Search on Network", label: "Search on Network" },
     { value: "Resources", label: "Resources" },
     { value: "Messages", label: "Messages" },
     { value: "Notifications", label: "Notifications" },
@@ -132,6 +132,7 @@ const CreateTicketPortal = ({ setIsSuccess, setShowMsg }) => {
       <DropdownInput
         name="subCategory"
         placeholder="Sub-Category"
+        title="Sub-Category"
         value={createTicketData?.subCategory}
         options={subCategoriesOption}
         className=""
@@ -152,6 +153,7 @@ const CreateTicketPortal = ({ setIsSuccess, setShowMsg }) => {
         <DropdownInput
           name="issueType"
           placeholder="Issue Type"
+          title="Issue Type"
           value={createTicketData?.issueType}
           options={issueTypeOtions}
           className=""
@@ -179,6 +181,7 @@ const CreateTicketPortal = ({ setIsSuccess, setShowMsg }) => {
         <DropdownInput
           name="issueSubType"
           placeholder="Issue Sub-Type"
+          title="Issue Sub-Type"
           value={createTicketData?.issueSubType}
           options={issueSubTypeOptions}
           className=""

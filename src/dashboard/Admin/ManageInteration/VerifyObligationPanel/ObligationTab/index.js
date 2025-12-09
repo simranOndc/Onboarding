@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useLocation, useSearchParams } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import DropdownInput from "../../../../../common/FormsFields/DropdownInput";
 import { ToastSucessMsg } from "../../../../../common/ToastMessages";
 import { apiCallPost, fileCallPost } from "../../../../../utils/api";
@@ -43,6 +43,7 @@ const ObligationTab = () => {
   const [tHead, setTHead] = useState([]);
   // tab code start
   const [tabsData, setTabsData] = useState([]);
+  const [activeTabID, setActiveTabID] = useState("");
   const [holdValue, setHoldValue] = useState({
     isHold: false,
     action: "",
@@ -57,8 +58,6 @@ const ObligationTab = () => {
   const organisation_interest_id = searchParams.get("organisation_interest_id");
   const organisation_id = searchParams.get("organisation_id");
 
-  const location = useLocation();
-  const selectedRow = location?.state;
   const changeTab = (id) => {
     setShowMore({
       isMore: false,
@@ -73,6 +72,7 @@ const ObligationTab = () => {
         return { ...tab, selected: false };
       }
     });
+    setActiveTabID(id);
     getData(id, selectedStatus?.value, selectedStage?.value);
 
     setTabsData(updatedData);
@@ -104,7 +104,6 @@ const ObligationTab = () => {
     let tableList = tableData?.list;
     if (tableList) {
       setTableBody(tableList);
-      setTHead(tableHeaders);
     }
     tableHeaders?.map((item) => {
       let obj = {
@@ -115,6 +114,7 @@ const ObligationTab = () => {
 
       column.push(obj);
     });
+    setTHead(column);
   }, [tableData, showMore]);
 
   const getMeta = async () => {
@@ -131,6 +131,7 @@ const ObligationTab = () => {
               return { ...tab, selected: false };
             }
           });
+          updatedData.push({ label: "Deferred", value: "deferred" });
           setTabsData(updatedData);
           return updatedData;
         }
@@ -144,29 +145,30 @@ const ObligationTab = () => {
 
   const getData = async (id, status, stage) => {
     if (id != "") {
-      const res = await apiCallPost(
-        URLS.ADMIN_COMPLY_PLAN_SET,
-        {
-          organisation_interest_id: organisation_interest_id,
-          vertical_type: id,
-          organisation_id: organisation_id,
-          stage: stage
-            ? stage == "all"
-              ? ""
-              : stage
-            : selectedStatus.value == "all"
+      let payload = {
+        organisation_interest_id: organisation_interest_id,
+        vertical_type: id,
+        organisation_id: organisation_id,
+        stage: stage
+          ? stage == "all"
             ? ""
-            : selectedStatus.value,
-          status: status
-            ? status == "all"
-              ? ""
-              : status
-            : selectedStatus.value == "all"
+            : stage
+          : selectedStatus.value == "all"
+          ? ""
+          : selectedStatus.value,
+        status: status
+          ? status == "all"
             ? ""
-            : selectedStatus.value,
-        },
-        true
-      );
+            : status
+          : selectedStatus.value == "all"
+          ? ""
+          : selectedStatus.value,
+      };
+      if (id === "deferred") {
+        payload.vertical_type = null;
+        payload.is_deferred = 1;
+      }
+      const res = await apiCallPost(URLS.ADMIN_COMPLY_PLAN_SET, payload, true);
       if (res?.data?.data) {
         let res2 = JSON.parse(JSON.stringify(res?.data?.data));
         let list = res?.data?.data?.list;
@@ -223,6 +225,9 @@ const ObligationTab = () => {
           ];
       if (uploadFile) {
         formData.append("remark_attachment", uploadFile);
+      }
+      if (activeTabID === "deferred") {
+        formData.append("is_deferred", true);
       }
       const res = await fileCallPost(URLS.POST_COMPLY_ACTION, formData, true);
       const message = res?.data?.data?.message;
@@ -288,7 +293,14 @@ const ObligationTab = () => {
           <ObligationHeader />
 
           <InfoStrip
-            selectedRow={selectedRow}
+            selectedRow={{
+              "organisations.organisation_name": tableData?.organisation_name,
+              "roles.role_name": npListingStatus?.role_title,
+              "categories.name": npListingStatus?.category_title,
+              "transaction_types.name": npListingStatus?.transaction_type_title,
+              "api_versions.version": npListingStatus?.api_version_title,
+              expectedDate: npListingStatus?.expected_live_date,
+            }}
             npListingStatus={npListingStatus?.onboarding_stage_text}
           />
           <ComplyListBox className="rounded-[20px] p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite w-full">
@@ -319,11 +331,12 @@ const ObligationTab = () => {
               <div className="md:flex lg:flex-wrap items-center gap-[6px] w-[100%] md:w-auto">
                 <div className="relative custom-select w-[100%] md:w-auto mb-[4px] md:mb-[0]">
                   <DropdownInput
+                    title="View by:"
                     name="filterDropdown"
                     placeholder="View by:"
                     value={selectedStage}
                     options={onboardingStageOptions}
-                    className=""
+                    className="filterDropdown"
                     defaultValue={{ value: "all", label: "All" }}
                     onChange={(_selectedOption) => {
                       const currentTab = tabsData.filter((tab) => tab.selected);
@@ -338,11 +351,12 @@ const ObligationTab = () => {
                 </div>
                 <div className="relative custom-select w-[100%] md:w-auto">
                   <DropdownInput
+                    title="Status:"
                     name="filterDropdown"
                     placeholder="Status:"
                     value={selectedStatus}
                     options={obligationOptions}
-                    className=""
+                    className="filterDropdown"
                     onChange={(_selectedOption1) => {
                       const currentTab = tabsData.filter((tab) => tab.selected);
 
@@ -373,6 +387,7 @@ const ObligationTab = () => {
                   setuploadedFile={setuploadedFile}
                   isuplodedfileDeleted={isuplodedfileDeleted}
                   deleteFile={deleteFile}
+                  is_deferred={activeTabID === "deferred" ? true : false}
                 />
               </div>
             </div>

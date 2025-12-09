@@ -1,4 +1,3 @@
-import React from "react";
 import ToggleSidebar from "../../../common/showHide";
 import Heading from "./Heading";
 import Tabs from "./Tabs";

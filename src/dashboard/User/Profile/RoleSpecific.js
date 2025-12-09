@@ -1,5 +1,5 @@
 import { Accordion } from "flowbite-react";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import BouncyLoader from "../../../common/BouncyLoader";
@@ -125,10 +125,8 @@ const RoleSpecific = ({
         if (!field?.response[0]?.length) {
           errorPresent = true;
         }
-      } else {
-        if (checkValidation("name", field.response[0])) {
-          errorPresent = true;
-        }
+      } else if (checkValidation("name", field.response[0])) {
+        errorPresent = true;
       }
     });
 
@@ -226,6 +224,7 @@ const RoleSpecific = ({
                           return (
                             <div className="relative" key={key}>
                               <DropdownInput
+                                title={field?.title}
                                 value={{
                                   label: field.response[0],
                                   value: field.response[0],
@@ -247,6 +246,7 @@ const RoleSpecific = ({
                           return (
                             <div className="relative" key={key}>
                               <DropdownInput
+                                title={field?.title}
                                 value={optionRenderer(field.response)}
                                 onChange={(e) =>
                                   changeHandlerMulti(e, key, parentIndex)

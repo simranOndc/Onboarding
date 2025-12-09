@@ -1,8 +1,9 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import LikeDislike from "../LikeDislike";
 import CloseIcon from "../icons/CloseIcon";
 import SubmitBtn from "../submitBtn";
 import { apiCallPost } from "../../utils/api";
+import BouncyLoader from "../BouncyLoader";
 
 const MultipleResourceLink = ({
   setShowInfo,
@@ -12,6 +13,7 @@ const MultipleResourceLink = ({
   payload,
   URL,
 }) => {
+  const [isLoading, setIsLoading] = useState(false);
   const [resourceData, setResourceData] = useState([]);
   useEffect(() => {
     // Fetch initial like/dislike counts from API
@@ -24,7 +26,9 @@ const MultipleResourceLink = ({
 
   const fetchLikeDislikeCount = async () => {
     // Replace with real API call
+    setIsLoading(true);
     const response = await apiCallPost(URL, payload, true, false);
+    setIsLoading(false);
     if (response.status === 200) {
       setResourceData(response?.data?.data || []);
     }
@@ -50,10 +54,17 @@ const MultipleResourceLink = ({
           <div
             className={`${descriptionClass} px-24p pt-4p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto`}
           >
-            {resourceData?.length > 0 ? (
+            {isLoading ? (
+              <BouncyLoader />
+            ) : resourceData?.length > 0 ? (
               resourceData?.map((data, index) => {
                 return (
-                  <div className={` ${showRatings? "relative pr-[70px] pt-4p pb-4p": ""} flex py-2p`} key={index}>
+                  <div
+                    className={` ${
+                      showRatings ? "relative pr-[70px] pt-4p pb-4p" : ""
+                    } flex py-2p`}
+                    key={index}
+                  >
                     <span className=" shrink-0 w-[20px] mr-8p">
                       {index + 1}.{" "}
                     </span>
@@ -67,11 +78,11 @@ const MultipleResourceLink = ({
                     </a>
                     {showRatings && (
                       <div className=" absolute right-0 top-2p">
-                      <LikeDislike
-                        resource_id={data?.resource_id}
-                        is_useful={data?.status}
-                        getListing={fetchLikeDislikeCount}
-                      />
+                        <LikeDislike
+                          resource_id={data?.resource_id}
+                          is_useful={data?.status}
+                          getListing={fetchLikeDislikeCount}
+                        />
                       </div>
                     )}
                   </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { checkValidation } from "../../../utils/common";
@@ -51,6 +51,7 @@ const TimeInput = ({
   };
   return (
     <DatePickerStyle
+      title={name}
       className={`relative timePicker ${
         error && validationError ? "ondc-error" : ""
       } ${className} ${error && validationError && "ondc-error"}${
@@ -79,7 +80,7 @@ const TimeInput = ({
             setError(checkValidation(validationType, selectedDate));
           }}
         />
-        <label>
+        <label className="max-w-[246px] md:max-w-full">
           {name} {required ? <sup className="ondc-required"> *</sup> : ""}
         </label>
         <span className="absolute top-[9px] right-[16px] pointer-events-none">

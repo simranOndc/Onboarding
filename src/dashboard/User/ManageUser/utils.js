@@ -1,5 +1,4 @@
 import moment from "moment";
-import React from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
@@ -71,6 +70,7 @@ export const showInput = (
     return (
       <div className="relative">
         <DropdownInput
+          title={data.name}
           value={data.value}
           onChange={(e) => handleChange(e, index, i, data)}
           options={data.options}
@@ -207,13 +207,13 @@ export const tabData = [
     selected: false,
     pending: 0,
   },
-  {
-    id: 2,
-    name: "Map/ Un-Map User",
-    completed: false,
-    selected: false,
-    pending: 0,
-  },
+  // {
+  //   id: 2,
+  //   name: "Map/ Un-Map User",
+  //   completed: false,
+  //   selected: false,
+  //   pending: 0,
+  // },
 ];
 
 export const makePayloadFields = (fieldsData) => {

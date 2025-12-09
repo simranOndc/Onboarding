@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { checkValidation } from "../../../utils/common";
 import { TextAreaBox } from "./styled";
 
@@ -20,6 +20,8 @@ const TextArea = ({
   generatedCaptcha = "",
   onKeyDown = () => {},
   maxLength = 2500,
+  SHOW_PLACEHOLDER = true,
+  bottomMessage = "",
 }) => {
   // State variables for managing form data and error handling
   const [validationError, setValidationError] = useState(false);
@@ -44,7 +46,17 @@ const TextArea = ({
         disable ? "disabled" : ""
       }`}
     >
-      <div className="relative">
+      <div
+        htmlFor="name"
+        className={`font-[400] top-label  ${
+          !SHOW_PLACEHOLDER ? "flex items-center md:hidden" : "hidden"
+        }`}
+      >
+        <span className="lable-text-">{label}</span>
+        {required ? <sup className="ondc-required"> *</sup> : ""}
+      </div>
+
+      <div className="relative" title={label}>
         <textarea
           name={name || ""}
           id={id || ""}
@@ -61,8 +73,13 @@ const TextArea = ({
           {...(field ? { ...register(field) } : "")}
         ></textarea>
         {label && (
-          <label htmlFor="name" className="font-[400]">
-            {label}
+          <label
+            htmlFor="name"
+            className={`font-[400]   flex ${
+              SHOW_PLACEHOLDER ? "" : "hidden  md:flex"
+            }`}
+          >
+            <span className="lable-text"> {label}</span>
             {required ? <sup className="ondc-required"> *</sup> : ""}
           </label>
         )}
@@ -70,6 +87,11 @@ const TextArea = ({
       {error && validationError && (
         <div className="text-errorColor ondc-error-msg">
           {errorMessage || `Please enter valid info`}
+        </div>
+      )}
+      {bottomMessage && (
+        <div className="text-[#838383] text-right mt-[8px] text-[14px] leading-[20px]">
+          {bottomMessage}
         </div>
       )}
     </TextAreaBox>

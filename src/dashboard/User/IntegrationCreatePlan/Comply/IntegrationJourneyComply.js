@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import StepBar from "../../../../common/StepBar";
@@ -229,6 +229,7 @@ const IntegrationJourneyComply = () => {
             <div className="md:flex lg:flex-wrap items-center gap-[6px] w-[100%] md:w-auto">
               <div className="relative custom-select w-[100%] md:w-auto mb-[4px] md:mb-[0]">
                 <DropdownInput
+                  title="View by:"
                   name="filterDropdown"
                   placeholder="View by:"
                   value={selectedStage}
@@ -253,6 +254,7 @@ const IntegrationJourneyComply = () => {
               {selectedTab?.label !== "Summary" && (
                 <div className="relative custom-select">
                   <DropdownInput
+                    title="Status:"
                     name="filterDropdown"
                     placeholder="Status:"
                     value={selectedStatus}

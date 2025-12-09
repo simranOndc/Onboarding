@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
@@ -25,9 +25,9 @@ import { getStagingColor, isEmpty } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 import { UserListKebabPopup, UserListTable } from "./styled";
 
-const UserList = ({ userTableData, getData }) => {
+const UserList = ({ userTableData, getData, setUserTableData = () => {} }) => {
   const dispatch = useDispatch();
-  const userData = useSelector((state) => state.userDetails.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
   const [tableHead, setTableHead] = useState([]);
   const [tableBody, setTableBody] = useState([]);
   const [isIntrestFilter, setIsIntrestFilter] = useState(false);
@@ -90,6 +90,21 @@ const UserList = ({ userTableData, getData }) => {
     setCoorX(cursorX);
     document.body.classList.toggle("overflow-hidden");
   };
+  // As of Now we are not using this function but in future we can use this function to toggle the issue manager
+
+  // const toggleIssueManager = async (selectedUser) => {
+  //   const payload = {
+  //     organisation_user_id: selectedUser.organisation_user_id,
+  //     is_issue_manager: !selectedUser.is_issue_manager ? Number(1) : Number(0),
+  //   };
+  //   const res = await apiCallPost(URLS.TOGGLE_ISSUE_MANAGER, payload, true);
+  //   if (res?.status === 200 && res?.data?.data) {
+  //     getData();
+  //     setIsSuccess(true);
+  //     setShowMsg(res?.data?.data?.message);
+  //     setIsMoreItem(false);
+  //   }
+  // };
 
   // Function to render the table based on data passed to it
   const tableRendrer = async (dataSet) => {
@@ -129,24 +144,24 @@ const UserList = ({ userTableData, getData }) => {
 
           {isMoreItem && !isAddUser ? (
             <>
-              <span
-                className="fixed w-full h-full bg-[transparent] top-0 left-0 z-[999]"
+              <button
+                className="fixed w-full   h-full bg-[transparent] top-0 left-0 z-[999]"
                 onClick={() => {
                   setIsMoreItem(false);
                   document.body.classList.remove("overflow-hidden");
                 }}
-              ></span>
+              ></button>
               <UserListKebabPopup
                 innerWidth={window.innerWidth}
                 coorX={coorX}
                 coorY={coorY}
                 className="moreItemsTooltip rounded-[20px] p-0 lg:p-12p border border-solid border-colorLightGrey shadow-grey absolute bg-colorWhite top-[70%] whitespace-nowrap z-[9999] w-[195px] right-40p"
               >
-                <div
+                <button
                   onClick={() =>
                     selectedUser?.can_resend_email ? resendMail() : {}
                   }
-                  className="px-12p py-12p flex items-center font-normal cursor-pointer border border-colorGreyLight border-t-0 border-x-0"
+                  className="w-full px-12p py-12p flex items-center font-normal cursor-pointer border border-colorGreyLight border-t-0 border-x-0"
                   style={{
                     opacity: selectedUser?.can_resend_email ? 1 : "0.5",
                     cursor: selectedUser?.can_resend_email
@@ -160,7 +175,7 @@ const UserList = ({ userTableData, getData }) => {
                     </span>
                     Resend Email
                   </div>
-                </div>
+                </button>
 
                 <div
                   className="px-12p py-12p flex items-center font-normal cursor-pointer border border-colorGreyLight border-t-0 border-x-0"
@@ -171,7 +186,8 @@ const UserList = ({ userTableData, getData }) => {
                       : "not-allowed",
                   }}
                 >
-                  <div
+                  <button
+                    className="w-full flex"
                     onClick={() =>
                       selectedUser?.can_edit_interest
                         ? handleEditInterest(selectedUser)
@@ -182,11 +198,10 @@ const UserList = ({ userTableData, getData }) => {
                       {<EditInterestIcon />}
                     </span>
                     Edit configuration
-                  </div>
+                  </button>
                 </div>
-
-                <div
-                  className="px-12p py-12p flex items-center font-normal cursor-pointer"
+                <button
+                  className="w-full px-12p py-12p flex items-center font-normal cursor-pointer  border border-colorGreyLight border-t-0 border-x-0"
                   onClick={() =>
                     selectedUser?.can_edit ? handleEditUserDetails() : {}
                   }
@@ -199,9 +214,8 @@ const UserList = ({ userTableData, getData }) => {
                     {<EditIconGrey />}
                   </span>
                   Edit User Details
-                </div>
-
-                <div
+                </button>
+                <button
                   onClick={() =>
                     selectedUser?.show_enable_disable &&
                     (userData?.is_representative ||
@@ -209,7 +223,7 @@ const UserList = ({ userTableData, getData }) => {
                       ? enableDisableUser()
                       : {}
                   }
-                  className="px-12p py-12p flex items-center font-normal cursor-pointer"
+                  className="w-full px-12p py-12p flex items-center font-normal cursor-pointer  border border-colorGreyLight border-t-0 border-x-0"
                   style={{
                     opacity:
                       selectedUser?.show_enable_disable &&
@@ -227,7 +241,7 @@ const UserList = ({ userTableData, getData }) => {
                 >
                   <span className="mr-8p min-w-0">{<EnableUserIcon />}</span>
                   {selectedUser?.can_enable ? "Enable User" : "Disable User"}
-                </div>
+                </button>
               </UserListKebabPopup>
             </>
           ) : null}
@@ -304,13 +318,19 @@ const UserList = ({ userTableData, getData }) => {
       return index + 1;
     } else if (item.key == "updated_at") {
       return moment(data[item.key]).format("DD/MM/YYYY");
-    } else if (item.key == "is_representative") {
+    } else if (
+      [
+        "is_ondc_issue_manager",
+        "is_np_issue_manager",
+        "is_dc_issue_manager",
+      ].includes(item.key)
+    ) {
       return (
         <CheckboxInput
           className="flex cursor-default text-sm form-check-input mb-0 w-24p h-24p"
-          name="is_representative"
+          name={item.key}
           label={""}
-          checked={data[item.key]}
+          checked={data[item.key] ? true : false}
         />
       );
     } else {
@@ -336,11 +356,26 @@ const UserList = ({ userTableData, getData }) => {
   // Function to submit edited user details
   const editSubmitHandler = async (data) => {
     const payload = {
-      organisation_user_id: data.organisation_user_id,
+      organisation_user_id: selectedUser.organisation_user_id,
       first_name: data.first_name,
       last_name: data.last_name,
       mobile: data.mobile,
-      is_representative_user: data.is_representative_user ? 1 : 0,
+      user_type: data.user_type.value,
+      is_ondc_issue_manager: data?.issue_resolution_hub?.find(
+        (item) => item?.value == "ondc_issues"
+      )
+        ? 1
+        : 0,
+      is_np_issue_manager: data?.issue_resolution_hub?.find(
+        (item) => item?.value == "participant_issues"
+      )
+        ? 1
+        : 0,
+      is_dc_issue_manager: data?.issue_resolution_hub?.find(
+        (item) => item?.value == "direct_customer_issues"
+      )
+        ? 1
+        : 0,
     };
     const response = await apiCallPost(URLS.UPDATE_ORGANISATION_USER, payload);
 
@@ -439,6 +474,7 @@ const UserList = ({ userTableData, getData }) => {
       if (!isEmpty(_modifiedByField) || !isEmpty(_statusField)) {
         setIsIntrestFilter(false);
       }
+      setUserTableData(res?.data?.data);
       tableRendrer(res?.data?.data);
       document.body.classList.remove("overflow-hidden");
     }
@@ -502,6 +538,7 @@ const UserList = ({ userTableData, getData }) => {
             </div>
             <div className="px-24p pt-10p overflow-y-auto flex-auto">
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={optionRenderer(statusField)}
@@ -512,6 +549,7 @@ const UserList = ({ userTableData, getData }) => {
                 chips={true}
               />
               <DropdownInput
+                title="Modified By"
                 name="modified_by"
                 placeholder="Modified By"
                 value={optionRenderer(modifiedByField)}
@@ -737,10 +775,9 @@ const UserList = ({ userTableData, getData }) => {
           </div>
           <div
             onClick={handleIntrestFilter}
-            className="rounded-lg border border-colorDarkGrey/20 ml-12p min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
+            className="rounded-lg border border-colorDarkGrey/20 ml-12p flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
           >
             <FilterIcon />
-            Filter{" "}
             {filterLength > 0 && (
               <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                 {filterLength}

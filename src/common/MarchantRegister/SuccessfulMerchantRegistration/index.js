@@ -1,8 +1,7 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import InfoIcon from "../../icons/InfoIcon";
 import SlickSlider from "../../login/slider";
-import MailTo from "../../mailTo";
 import { tailwindClass } from "./tailwindClasses";
 
 const SuccessfulMerchantRegistration = () => {
@@ -56,11 +55,16 @@ const SuccessfulMerchantRegistration = () => {
             </div>
           </div>
           <div className={`${tailwindClass.signup_footer}`}>
-            If you have any query contact us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org"
-              label="portal-support@ondc.org"
-            />
+            If you have any query, please{" "}
+            <a
+              target="_blank"
+              className="font-bold text-[#00aeef]"
+              rel="noreferrer"
+              href=" http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+            >
+              click here
+            </a>
+            &nbsp;to request support.
           </div>
         </div>
       </div>

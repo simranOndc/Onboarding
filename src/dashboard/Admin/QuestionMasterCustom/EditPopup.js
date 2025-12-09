@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import { apiCallPost } from "../../../utils/api";
@@ -67,6 +67,7 @@ const EditPopup = ({
             errorMessage="Please enter valid input"
           />
           <DropdownInput
+           title ="Resonse Options"
             options={responseOption}
             placeholder={"Resonse Options"}
             onChange={(selectedOption) =>
@@ -80,6 +81,7 @@ const EditPopup = ({
             value={questions.response_type}
           />
           <DropdownInput
+            title="Option Master"
             options={optionMaster}
             placeholder={"Option Master"}
             onChange={(selectedOption) =>

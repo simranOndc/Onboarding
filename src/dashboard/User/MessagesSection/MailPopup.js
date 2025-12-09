@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
 import TextArea from "../../../common/FormsFields/TextArea/TextArea";
@@ -219,6 +219,7 @@ const MailPopup = (props) => {
           {/* for scroll add this class: overflow-y-auto flex-auto */}
           <div className="px-24p pt-12p pb-4p relative overflow-y-auto flex-auto">
             <DropdownInput
+              title="To"
               name="to"
               placeholder="To"
               value={createDetails?.to}
@@ -260,6 +261,7 @@ const MailPopup = (props) => {
             />
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Role"
                 name="role_id"
                 placeholder="Role"
                 value={createDetails.role}
@@ -276,6 +278,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select role"
               />
               <DropdownInput
+                title="Domain"
                 name="category"
                 placeholder="Domain"
                 isDisabled={messageDetails && tab === "inbox" && true}
@@ -292,6 +295,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select domain"
               />
               <DropdownInput
+                title="Transaction Type"
                 name="transaction_type"
                 placeholder="Transaction Type"
                 isDisabled={messageDetails && tab === "inbox" && true}
@@ -308,6 +312,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select transaction type"
               />
               <DropdownInput
+                title="API"
                 name="api"
                 placeholder="API"
                 isDisabled={messageDetails && tab === "inbox" && true}
@@ -324,6 +329,7 @@ const MailPopup = (props) => {
               />
 
               <DropdownInput
+                title="Vertical"
                 name="vertical"
                 placeholder="Vertical"
                 isDisabled={messageDetails && tab === "inbox" && true}

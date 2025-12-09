@@ -1,5 +1,3 @@
-import React from "react";
-
 const ManageProfile = () => {
   return (
     <div className="flex pt-24p pb-1 justify-between">
@@ -10,4 +8,4 @@ const ManageProfile = () => {
   );
 };
 
-export default ManageProfile;
+export default ManageProfile; 

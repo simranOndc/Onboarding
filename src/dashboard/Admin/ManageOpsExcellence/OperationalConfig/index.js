@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Breadcrum from "../../../../common/breadCrum";
 import FilterPopup from "../../../../common/FilterPopup";
@@ -238,10 +238,9 @@ const OperationalConfig = () => {
             </div>
             <div
               onClick={() => setFilterPopup(!filterPopup)}
-              className="rounded-[4px] border border-colorDarkGrey/20 min-w-[44px] sm:min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
+              className="rounded-[4px] border border-colorDarkGrey/20 min-w-[44px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
             >
               <FilterIcon />
-              <span className="hidden sm:inline-flex">Filter</span>
               {filterCount > 0 && (
                 <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                   {filterCount}

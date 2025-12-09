@@ -1,7 +1,7 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
-import { Link, useSearchParams } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import EditIcon from "../../../common/icons/EditIcon";
 import { onBoardingStatus } from "../../../redux/misc";
 import { apiCallPost } from "../../../utils/api";
@@ -20,8 +20,8 @@ import { URLS } from "../../../utils/endpoints";
 const TopInfoAndDropdown = ({
   showLiveDateEditIcon = true,
   refreshData,
-  passData = () => {},
-  setIsChangeDate = () => {},
+  passData = () => { },
+  setIsChangeDate = () => { },
 }) => {
   const dispatch = useDispatch();
   const [data, setData] = useState({});
@@ -154,9 +154,9 @@ const TopInfoAndDropdown = ({
                 ))}
               </>
             )}
-            <Link to="/service-provider" className="ml-10p cursor-pointer">
+            {/* <Link to="/service-provider" className="ml-10p cursor-pointer">
               <EditIcon width="20px" height="20px" />
-            </Link>
+            </Link> */}
           </div>
         </div>
       </div>

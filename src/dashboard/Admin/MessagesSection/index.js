@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import FilterPopup from "../../../common/FilterPopup";
@@ -476,10 +476,9 @@ tab text-left relative text-colorDarkGrey py-10p hover:text-colorLightBlack focu
                   </div>
                   <div
                     onClick={() => openFilterPopup()}
-                    className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                    className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                   >
                     <FilterIcon width="18" height="18" />
-                    <span className="hidden md:inline-flex">Filter</span>
                     {filterCount > 0 && (
                       <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                         {filterCount}

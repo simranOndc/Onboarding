@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn";
 

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, matchPath, useLocation, useNavigate } from "react-router-dom";
 import swal from "sweetalert";
@@ -9,7 +9,6 @@ import { apiCallPost, fileCallPost } from "../../../../utils/api";
 import { hideNavigation } from "../../../../utils/common";
 import { URLS } from "../../../../utils/endpoints";
 import { removeCookie } from "../../../CookieUtil";
-import EmailNotification from "../../../Notification/EmailNotification";
 import MessageNotification from "../../../NotificationMessage/NotificationMessage";
 import { ToastMessages } from "../../../ToastMessages";
 import ChangePasswordIcon from "../../../icons/ChangePasswordIcon";
@@ -17,35 +16,48 @@ import ChangeProfileIcon from "../../../icons/ChangeProfileIcon";
 import DropDownIcon from "../../../icons/DropDownIcon";
 import HumbergerIcon from "../../../icons/HumbergerIcon";
 import LogoutIcon from "../../../icons/LogoutIcon";
-import MessageIcon from "../../../icons/MessageIcon";
 import MobileIcon from "../../../icons/MobileIcon";
 import NotificationIcon from "../../../icons/NotificationIcon";
 import ProfileIcon from "../../../icons/ProfileIcon";
 import ProfileOutline from "../../../icons/ProfileOutline";
-import QuestionIcon from "../../../icons/QuestionIcon";
+// import QuestionIcon from "../../../icons/QuestionIcon";
 import ResourceIcon from "../../../icons/ResourceIcon";
 import ImageCrop from "../../../imageCrop";
 import HeaderNav from "./HeaderNav";
 import { HeaderBox } from "./styled";
+import { selectedFilterSearch } from "../../../../redux/filterSearchPayload/filterSearchSlice";
+import EnableUserIcon from "../../../icons/EnableUserIcon";
+import {
+  selectedOrgName,
+  selectOrg,
+} from "../../../../redux/selectOrganisation/selectOrganisationSlice";
+import SelectOrgPopUp from "../../../SelectOrganisation/SelectOrgPopUp";
+import { setIsFormDirtyAction } from "../../../../redux/misc";
+import { unsavedChangesRoutes } from "./constant";
 
 const Navigation = () => {
   // State variables for managing header data and show info popup
   const ref = useRef(); // Reference for dropdown menu
+  const isFormDirty = useSelector((state) => state.misc.isFormDirty);
+  const dispatch = useDispatch();
   const [showMenu, setShowMenu] = useState(false);
   const [isUserDropdown, setIsUserDropdown] = useState(false);
   const [userInfo, setUserInfo] = useState("");
-  const [isEmailNotification, setIsEmailNotification] = useState(false);
+  // const [isEmailNotification, setIsEmailNotification] = useState(false);
   const [isMessageNotification, setIsMessageNotification] = useState(false);
   const [notificationModal, setNotificationModal] = useState(false);
   const [unReadListing, setUnReadListing] = useState([]);
-  const [unReadCount, setUnReadCount] = useState(0);
+  // const [unReadCount, setUnReadCount] = useState(0);
   const [notificationList, setNotificationList] = useState([]);
   const [notificationCount, setNotificationCount] = useState(0);
   const [profilePicPopup, setProfilePicPopup] = useState(false);
   const refreshVal = useSelector((state) => state?.refresh?.refreshHeader);
   const isLogin = useSelector((state) => state?.isLogin?.isLogin);
-  const userData = useSelector((state) => state.userDetails.user);
-  const dispatch = useDispatch();
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
+  const isSelectOrgOpen = useSelector(
+    (state) => state?.selectOrganisationSlice?.isSelectOrg
+  );
+
   const navigate = useNavigate();
   const accessMeData = useContext(PermissionContext)?.meData;
 
@@ -76,7 +88,7 @@ const Navigation = () => {
 
   // Function to check if clicked outside dropdown menu
   useEffect(() => {
-    setIsEmailNotification(false);
+    // setIsEmailNotification(false);
     setIsMessageNotification(false);
     setNotificationModal(false);
   }, [navigate]);
@@ -127,7 +139,7 @@ const Navigation = () => {
     const response = await apiCallPost(URLS.UNREAD_MSG_LIST, {}, true, false);
     if (response?.data?.status === "success") {
       setUnReadListing(response?.data?.data);
-      setUnReadCount(response?.data?.data?.unread_count);
+      // setUnReadCount(response?.data?.data?.unread_count);
       setUnReadListing(response?.data?.data?.list);
     }
   };
@@ -138,7 +150,7 @@ const Navigation = () => {
   };
   if (usePathPattern()) {
     // If the current path is in the hideNavigation array, return false
-    return false;
+    return <></>;
   }
 
   // Function to handle humberger icon click
@@ -154,10 +166,31 @@ const Navigation = () => {
 
   // Function to logout user
   const logoutFunc = async () => {
+    if (
+      isFormDirty &&
+      unsavedChangesRoutes.some((route) =>
+        matchPath(route, window.location.pathname)
+      )
+    ) {
+      const confirm = await ToastMessages(
+        "You have unsaved changes. Are you sure you want to leave without saving?",
+        false,
+        "Confirmation",
+        "Stay on Page",
+        "Leave Without Saving"
+      );
+      if (!confirm || confirm === "closeModal") {
+        return; // User chose to stay
+      }
+      dispatch(setIsFormDirtyAction(false)); // Reset dirty flag if leaving
+    }
     const logoutData = await apiCallPost(URLS.USER_LOGOUT, {}, true);
     if (logoutData.status === 200) {
+      dispatch(selectOrg(false));
+      dispatch(selectedOrgName(""));
       removeCookie("token");
       dispatch(logout());
+      dispatch(selectedFilterSearch({}));
       setIsUserDropdown(!isUserDropdown);
       dispatch(user({}));
       navigate("/login");
@@ -166,10 +199,10 @@ const Navigation = () => {
   };
 
   // Function to handle notification
-  const handleNotification = () => {
-    setIsEmailNotification(!isEmailNotification);
-    getUnreadMsg();
-  };
+  // const handleNotification = () => {
+  //   setIsEmailNotification(!isEmailNotification);
+  //   getUnreadMsg();
+  // };
 
   // Function to handle view notification
   const handleViewNotification = () => {
@@ -264,11 +297,15 @@ const Navigation = () => {
           <div className="w-full h-full fixed top-0 left-0 bg-black/60 z-[1]"></div>
         )}
         <div className="header-container ondc-header__top flex justify-between items-center gap-[8px] pt-[10px] pb-[10px] flex-wrap">
-          <div className="ondc-header__logo w-[106px]">
+          <div className="ondc-header-logo-v2 w-[106px]">
             {isLogin && !userData.is_admin ? (
-              <Link to="/">
+              accessMeData?.showOnlyIssueResolutionHub ? (
                 <img src="/img/ondc-logo-blue.svg" alt="logo" />
-              </Link>
+              ) : (
+                <Link to="/home">
+                  <img src="/img/ondc-logo-blue.svg" alt="logo" />
+                </Link>
+              )
             ) : isLogin && !userData.is_admin ? (
               <Link to="/admin">
                 <img src="/img/ondc-logo-blue.svg" alt="logo" />
@@ -300,7 +337,7 @@ const Navigation = () => {
                 </Link>
               )}
 
-              <div className="flex relative">
+              {/* <div className="flex relative">
                 <span
                   className="cursor-pointer relative"
                   onClick={() => handleNotification()}
@@ -320,7 +357,7 @@ const Navigation = () => {
                     setIsEmailNotification={setIsEmailNotification}
                   />
                 )}
-              </div>
+              </div> */}
               {/* Genral notification icons */}
               <div className="relative">
                 <span
@@ -348,13 +385,13 @@ const Navigation = () => {
                     />
                   ))}
               </div>
-              {userData.is_admin ? (
+              {/* {userData.is_admin ? (
                 ""
               ) : (
                 <Link to="/help" className="cursor-pointer flex">
                   <QuestionIcon color="#838383" />
                 </Link>
-              )}
+              )} */}
             </div>
             <div className="ondc-header__user relative md:ml-35p">
               <div
@@ -397,6 +434,19 @@ const Navigation = () => {
                   ) : (
                     ""
                   )}
+                  {!accessMeData?.user?.is_admin &&
+                    accessMeData?.user?.requires_organization_selection && (
+                      <div
+                        className="px-12p py-10p flex items-center font-normal cursor-pointer rounded-[12px] hover:bg-colorDarkBlue/[0.06]"
+                        onClick={() => {
+                          setIsUserDropdown(false);
+                          dispatch(selectOrg(true));
+                        }}
+                      >
+                        <EnableUserIcon />{" "}
+                        <span className="ml-8p">Switch Organisation</span>{" "}
+                      </div>
+                    )}
                   <div
                     className="px-12p py-10p flex items-center font-normal cursor-pointer rounded-[12px] hover:bg-colorDarkBlue/[0.06]"
                     onClick={() => {
@@ -444,6 +494,7 @@ const Navigation = () => {
       <div
         className={`${userData.is_admin ? "admin-h" : ""} ondc-header-height`}
       ></div>
+      {isSelectOrgOpen && <SelectOrgPopUp />}
     </>
   );
 };

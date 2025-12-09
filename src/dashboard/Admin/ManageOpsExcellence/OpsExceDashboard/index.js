@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import FilterPopup from "../../../../common/FilterPopup";
 import SearchField from "../../../../common/FormsFields/SearchField";
 import Breadcrum from "../../../../common/breadCrum";
@@ -151,7 +151,6 @@ const OpsExceDashboard = () => {
               className={tailwindClass.filter_box}
             >
               <FilterIcon width="18" height="18" />
-              <span className="hidden md:inline-flex">Filter</span>
               {filterCount > 0 && (
                 <span className={tailwindClass.filter_count}>
                   {filterCount}

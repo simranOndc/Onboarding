@@ -1,4 +1,3 @@
-import React from "react";
 import RadioInactive, { RadioActive } from "../../icons/RadioBox";
 import { RadioBox } from "./RadioBoxStyle";
 
@@ -13,6 +12,7 @@ const RadioboxInput = (props) => {
     disabled = false,
     className, // optional extra classname
     isHTML = false,
+    labelClassName,
   } = props;
   return (
     <RadioBox className={className}>
@@ -26,7 +26,7 @@ const RadioboxInput = (props) => {
         disabled={disabled}
       />
       {label && (
-        <label htmlFor={id}>
+        <label className={labelClassName} htmlFor={id}>
           <RadioInactive />
           <RadioActive />
           {isHTML ? (

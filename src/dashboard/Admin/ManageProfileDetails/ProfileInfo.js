@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DefaultImage from "../../../common/icons/DefaultImage";
 import ViewRoles from "../../../common/popups/ViewRoles";
 import { getStagingColor } from "../../../utils/common";

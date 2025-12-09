@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import DependantReq from "../../../../../common/DependantReq";
 import CheckboxInput from "../../../../../common/FormsFields/CheckboxInput/CheckboxInput";
@@ -33,7 +33,7 @@ const IntegrationComplyPolicyPlan = ({ tableData }) => {
     data: "",
   });
   const [showInformationPopUp, setShowInformationPopUp] = useState(false);
-  const [informationPopUpData, setInformationPopUpData] = useState(null);  
+  const [informationPopUpData, setInformationPopUpData] = useState(null);
 
   useEffect(() => {
     // Initialize columns array for table
@@ -44,7 +44,6 @@ const IntegrationComplyPolicyPlan = ({ tableData }) => {
     // Update state with table list data and headers
     if (tableList) {
       setTableBody(tableList);
-      setTHead(tableHeaders);
     }
 
     // Map through headers to create column objects for data table
@@ -57,6 +56,7 @@ const IntegrationComplyPolicyPlan = ({ tableData }) => {
       column.push(obj);
     });
 
+    setTHead(column);
     //Re-setting expanded data on vertical change
     setExpenededRow({
       item: null,
@@ -107,26 +107,23 @@ const IntegrationComplyPolicyPlan = ({ tableData }) => {
             item.obligations[parentIndex].responses[index].response_options =
               getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.obligations[parentIndex].responses[index].response_options =
-                {
-                  file: value,
-                  uploaded_path: value,
-                  name: value?.name,
-                  size: value?.size,
-                  filetype: "",
-                };
-            } else {
-              item.obligations[parentIndex].responses[index].response_options =
-                {};
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.obligations[parentIndex].responses[index].response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
-            item.obligations[parentIndex].responses[index].response_options = [
-              value,
-            ];
+            item.obligations[parentIndex].responses[index].response_options =
+              {};
           }
+        } else {
+          item.obligations[parentIndex].responses[index].response_options = [
+            value,
+          ];
         }
       }
     });
@@ -255,6 +252,7 @@ const IntegrationComplyPolicyPlan = ({ tableData }) => {
       return (
         <div className="flex">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {

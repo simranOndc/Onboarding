@@ -1,5 +1,3 @@
-import React from "react";
-
 const CalenderIcon = () => {
   return (
     <svg

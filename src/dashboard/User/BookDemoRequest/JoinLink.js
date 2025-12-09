@@ -1,5 +1,5 @@
 import ical from "ical-generator";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import DownloadIcons from "../../../common/icons/DownloadIcons";

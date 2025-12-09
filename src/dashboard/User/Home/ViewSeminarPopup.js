@@ -1,4 +1,3 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import CloseIcon from "../../../common/icons/CloseIcon";
 
@@ -27,17 +26,17 @@ const ViewSeminarPopup = ({ seminarPopupData, closeviewSeminarPopup }) => {
           <div className="px-24p pt-24p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight rounded-lg">
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Session Topic
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {seminarPopupData?.topic}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Description
-                </label>
+                </span>
                 <span
                   className="text-colorLightBlack text-sm font-normal leading-[27px]"
                   dangerouslySetInnerHTML={{
@@ -46,41 +45,41 @@ const ViewSeminarPopup = ({ seminarPopupData, closeviewSeminarPopup }) => {
                 ></span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Type
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {seminarPopupData?.vertical_type_name}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Mode
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {seminarPopupData?.mode_text}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Date
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {seminarPopupData?.date}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Slot
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   {seminarPopupData?.slot}
                 </span>
               </div>
               <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                <label className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
+                <span className="text-colorDarkGrey text-sm font-normal basis-[130px] lg:basis-[310px] min-w-[130px] lg:min-w-[310px] leading-[27px]">
                   Meeting Link
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm font-normal leading-[27px]">
                   <Link
                     className=" text-colorDarkBlue"

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { ComplyListBox } from "../../complyStyled";
 
@@ -37,6 +37,7 @@ const ObligationTabLive = () => {
 
   // tab code start
   const [tabsData, setTabsData] = useState([]);
+  const [activeTabID, setActiveTabID] = useState("");
   const [holdValue, setHoldValue] = useState({
     isHold: false,
     action: "",
@@ -67,6 +68,7 @@ const ObligationTabLive = () => {
         return { ...tab, selected: false };
       }
     });
+    setActiveTabID(id);
     getData(id, selectedStatus?.value, selectedStage?.value);
 
     setTabsData(updatedData);
@@ -105,6 +107,7 @@ const ObligationTabLive = () => {
               return { ...tab, selected: false };
             }
           });
+          updatedData.push({ label: "Deferred", value: "deferred" });
           setTabsData(updatedData);
           return updatedData;
         }
@@ -118,29 +121,30 @@ const ObligationTabLive = () => {
 
   const getData = async (id, status, stage) => {
     if (id != "") {
-      const res = await apiCallPost(
-        URLS.ADMIN_COMPLY_PLAN_SET,
-        {
-          organisation_interest_id: organisation_interest_id,
-          vertical_type: id,
-          organisation_id: organisation_id,
-          stage: stage
-            ? stage == "all"
-              ? ""
-              : stage
-            : selectedStatus.value == "all"
+      const payload = {
+        organisation_interest_id: organisation_interest_id,
+        vertical_type: id,
+        organisation_id: organisation_id,
+        stage: stage
+          ? stage == "all"
             ? ""
-            : selectedStatus.value,
-          status: status
-            ? status == "all"
-              ? ""
-              : status
-            : selectedStatus.value == "all"
+            : stage
+          : selectedStatus.value == "all"
+          ? ""
+          : selectedStatus.value,
+        status: status
+          ? status == "all"
             ? ""
-            : selectedStatus.value,
-        },
-        true
-      );
+            : status
+          : selectedStatus.value == "all"
+          ? ""
+          : selectedStatus.value,
+      };
+      if (id === "deferred") {
+        payload.vertical_type = null;
+        payload.is_deferred = 1;
+      }
+      const res = await apiCallPost(URLS.ADMIN_COMPLY_PLAN_SET, payload, true);
       if (res?.data?.data) {
         setTableData(res?.data?.data);
       } else {
@@ -163,15 +167,15 @@ const ObligationTabLive = () => {
       setIsSuccess(false);
       setShowMsg("Please fill the remark");
     } else {
-      const res = await apiCallPost(
-        URLS.POST_COMPLY_ACTION,
-        {
-          org_interest_config_obligation_id: org_interest_config_obligation_id,
-          action: action,
-          remarks: remark ? remark.toString() : "",
-        },
-        true
-      );
+      const payload = {
+        org_interest_config_obligation_id: org_interest_config_obligation_id,
+        action: action,
+        remarks: remark ? remark.toString() : "",
+      };
+      if (activeTabID === "deferred") {
+        payload.is_deferred = true;
+      }
+      const res = await apiCallPost(URLS.POST_COMPLY_ACTION, payload, true);
       const message = res?.data?.data?.message;
       const currentTab = tabsData.filter((tab) => tab.selected);
       if (res?.data?.status == "success") {
@@ -219,6 +223,7 @@ const ObligationTabLive = () => {
               <div className="flex flex-wrap items-center gap-[6px]">
                 <div className="relative custom-select">
                   <DropdownInput
+                    title="View by:"
                     name="filterDropdown"
                     placeholder="View by:"
                     value={selectedStage}
@@ -238,6 +243,7 @@ const ObligationTabLive = () => {
                 </div>
                 <div className="relative custom-select">
                   <DropdownInput
+                    title="Status:"
                     name="filterDropdown"
                     placeholder="Status:"
                     value={selectedStatus}
@@ -269,6 +275,7 @@ const ObligationTabLive = () => {
                   holdValue={holdValue}
                   showMore={showMore}
                   setShowMore={setShowMore}
+                  is_deferred={activeTabID === "deferred" ? true : false}
                 />
               </div>
             </div>

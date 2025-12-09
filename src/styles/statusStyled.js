@@ -9,4 +9,4 @@ export const globalClasses = {
     "font-bold text-xs pt-[5px] pr-10p pb-4p pl-[19px] relative text-colorRed bg-colorRed/10 after:w-6p after:h-6p rounded-3xl after:bg-colorRed after:absolute after:left-[7px] after:top-[9px] after:rounded-xl max-w-fit",
   statusGrey:
     "font-bold text-xs pt-[5px] pr-10p pb-4p pl-[19px] relative text-colorLightBlack bg-colorLightBlack/10 after:w-6p after:h-6p rounded-3xl after:bg-colorLightBlack after:absolute after:left-[7px] after:top-[9px] after:rounded-xl max-w-fit",
-};
+ };

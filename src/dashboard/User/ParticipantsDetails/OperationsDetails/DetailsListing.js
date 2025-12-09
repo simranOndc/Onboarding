@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { URLS } from "../../../../utils/endpoints";
 import { apiCallPost } from "../../../../utils/api";
 import { getStagingColor } from "../../../../utils/common";
@@ -127,9 +127,9 @@ const DetailsListing = ({ entityId }) => {
     <>
       <div className="border border-colorGreyLight rounded-lg mb-24p max-w-[650px]">
         <div className="flex border-b border-colorGreyLight p-12p">
-          <label className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
+          <span className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
             Network Observability
-          </label>
+          </span>
           <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 text-right md:text-left">
             {GetStreakColor(
               OP_Details_info?.network_observability_color,
@@ -139,25 +139,25 @@ const DetailsListing = ({ entityId }) => {
           </span>
         </div>
         <div className="flex border-b border-colorGreyLight p-12p">
-          <label className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
+          <span className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
             Operational Activity
-          </label>
+          </span>
           <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 text-right md:text-left">
             {OP_Details_info?.operational_activity}
           </span>
         </div>
         <div className="flex border-b border-colorGreyLight p-12p">
-          <label className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
+          <span className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
             Open Tickets
-          </label>
+          </span>
           <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 text-right md:text-left">
             {OP_Details_info?.tickets}
           </span>
         </div>
         <div className="flex border-b border-colorGreyLight p-12p last:border-b-0">
-          <label className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
+          <span className="text-colorDarkGrey text-sm font-normal basis-1/2 leading-[27px] pr-10p">
             Open Messages
-          </label>
+          </span>
           <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 text-right md:text-left">
             {OP_Details_info?.messages}
           </span>

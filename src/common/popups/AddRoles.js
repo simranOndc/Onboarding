@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import { useContext, useState } from "react";
 import { PermissionContext } from "../../context/roleAccessPermissions/accessContext";
 import { isEmpty } from "../../utils/common";
 import CheckboxInput from "../FormsFields/CheckboxInput/CheckboxInput";

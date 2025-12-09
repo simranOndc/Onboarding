@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
-import SubmitBtn from "../../../common/submitBtn";
+import { useEffect, useState } from "react";
 import SearchField from "../../../common/FormsFields/SearchField";
-import { isEmpty } from "../../../utils/common";
+import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
+import { isEmpty } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 
 const SearchBar = ({

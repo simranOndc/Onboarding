@@ -1,14 +1,19 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import { apiCallPost } from "../../utils/api";
-import { isValidMob, passwordPattern } from "../../utils/common";
+import {
+  INDIAN_CODE_LABEL,
+  INDIAN_MOBILE_CODE,
+  isValidMob,
+  passwordPattern,
+} from "../../utils/common";
 import { URLS } from "../../utils/endpoints";
 import CanvasCaptcha from "../Captcha";
 import TextInput from "../FormsFields/TextInput/TextInput";
 import ArrowRightAlt from "../icons/ArrowRightAlt";
-import DropDownIcon from "../icons/DropDownIcon";
 import TickIcon from "../icons/TickIcon";
+import InternationalMobile from "../InternationalMobile";
 import OtpInputs from "../otpInput/OtpInput";
 import SubmitBtn from "../submitBtn";
 import SuccessfullChange from "./SuccessfullChange";
@@ -21,7 +26,7 @@ const ChangeMobileNumber = () => {
   const initialDetails = {
     currentPassword: "",
     oldMobileNumber: "",
-    newMobileNumber: "",
+    mobile: "",
   };
   const [mobileOtpValue, setMobileOtpValue] = useState([
     "",
@@ -50,6 +55,11 @@ const ChangeMobileNumber = () => {
     mobileOTPerror: false,
     otp: "",
   });
+  const [oldCountryCode, setOldCountryCode] = useState("");
+  const [countryCode, setCountryCode] = useState({
+    label: `${INDIAN_CODE_LABEL} ${INDIAN_MOBILE_CODE}`,
+    value: INDIAN_MOBILE_CODE,
+  });
 
   // Function to validate mobile number
   useEffect(() => {
@@ -63,7 +73,7 @@ const ChangeMobileNumber = () => {
   const verifyMobileOTP = async () => {
     let temp = mobileOtpValue.join("");
     const payload = {
-      mobile: changeMobDetails?.newMobileNumber,
+      mobile: changeMobDetails?.mobile,
       otp: temp,
     };
     const data = await apiCallPost(
@@ -72,7 +82,7 @@ const ChangeMobileNumber = () => {
       false,
       false
     );
-// Compare this snippet from src/common/ChangeMobileNumber/index.jsx:
+    // Compare this snippet from src/common/ChangeMobileNumber/index.jsx:
     if (data?.status === 200 && data?.data?.status === "success") {
       setVefData({
         ...vefData,
@@ -95,11 +105,11 @@ const ChangeMobileNumber = () => {
       });
     }
   };
-// Compare this snippet from src/common/ChangeMobileNumber/index.jsx:
+  // Compare this snippet from src/common/ChangeMobileNumber/index.jsx:
   const showMobileOTP = async () => {
     setMobClickNone(true);
     const payload = {
-      mobile: changeMobDetails.newMobileNumber,
+      mobile: changeMobDetails.mobile,
     };
     const response = await apiCallPost(
       URLS.POST_SEND_MOBILE_OTP,
@@ -107,7 +117,7 @@ const ChangeMobileNumber = () => {
       false,
       false
     );
-// Compare this snippet from src/common/ChangeMobileNumber/index.jsx:
+    // Compare this snippet from src/common/ChangeMobileNumber/index.jsx:
     if (response?.status === 200 && response?.data?.status === "success") {
       setMobClickNone(false);
       setVefData({
@@ -132,11 +142,12 @@ const ChangeMobileNumber = () => {
   const handleLogin = (e) => {
     const name = e.target.name;
     const value = e.target.value;
+
     setChangeMobDetails((prv) => {
       return { ...prv, [name]: value.trim() };
     });
     let tempData = { ...vefData };
-    if (name === "newMobileNumber") {
+    if (name === "mobile") {
       tempData.mobileOTPshow = false;
       tempData.mobileVerified = false;
       tempData.mobileOTPerror = false;
@@ -146,25 +157,30 @@ const ChangeMobileNumber = () => {
   };
   // Function to handle verification button
   const handleVerificationButton = (name, value, tempData) => {
-    if (name === "newMobileNumber" && !tempData.mobileVerified) {
+    if (name === "mobile" && !tempData.mobileVerified) {
       setVefData({ ...tempData, mobileBtn: isValidMob(value) });
     }
   };
   // Function to check errors in form
   const checkErrors = () => {
-    let localErr;
+    let localErr = false;
     if (
       !isVerifyCurrentPassword ||
       isCaptchError ||
-      !changeMobDetails.newMobileNumber ||
-      changeMobDetails.oldMobileNumber === changeMobDetails.newMobileNumber
+      !changeMobDetails.mobile ||
+      changeMobDetails.oldMobileNumber === changeMobDetails.mobile
     ) {
       localErr = true;
-    } else {
-      localErr = false;
     }
     if (
-      isValidMob(changeMobDetails?.newMobileNumber) &&
+      countryCode?.value === INDIAN_MOBILE_CODE &&
+      !isValidMob(changeMobDetails?.mobile)
+    ) {
+      localErr = true;
+    }
+    if (
+      countryCode?.value === INDIAN_MOBILE_CODE &&
+      isValidMob(changeMobDetails?.mobile) &&
       !vefData.mobileVerified
     ) {
       localErr = true;
@@ -181,7 +197,7 @@ const ChangeMobileNumber = () => {
     }
     return localErr;
   };
-// Submit function with checking errors
+  // Submit function with checking errors
   const onSubmit = async () => {
     if (!isVerifyCurrentPassword) {
       verifyCurrentPassword();
@@ -193,7 +209,9 @@ const ChangeMobileNumber = () => {
         let payload = {
           password: changeMobDetails.currentPassword,
           old_mobile: changeMobDetails.oldMobileNumber,
-          new_mobile: changeMobDetails.newMobileNumber,
+          old_mobile_country_code: String(oldCountryCode?.value),
+          new_mobile: changeMobDetails.mobile,
+          new_mobile_country_code: String(countryCode?.value),
         };
         const data = await apiCallPost(
           URLS.POST_CHANGE_MOBILE_NUMBER,
@@ -202,7 +220,7 @@ const ChangeMobileNumber = () => {
         );
         if (data.status === 200 && data.data.data) {
           setError(false);
-          setChangeMobDetails({ ...changeMobDetails, newMobileNumber: "" });
+          setChangeMobDetails({ ...changeMobDetails, mobile: "" });
           setIsChangeMobNum({
             status: true,
             message: data?.data?.data?.message,
@@ -213,7 +231,7 @@ const ChangeMobileNumber = () => {
       }
     }
   };
-// verify CurrentPassword function
+  // verify CurrentPassword function
   const verifyCurrentPassword = async () => {
     let payload = {
       password: changeMobDetails.currentPassword,
@@ -226,14 +244,20 @@ const ChangeMobileNumber = () => {
     );
     if (response?.status === 200 && response?.data?.status === "success") {
       const mobileNo = response?.data?.data?.mobile;
+      const _countryCode = response?.data?.data?.mobile_country_code;
+      const _shortName = response?.data?.data?.countryShortName;
       setIsVerifyCurrentPassword(true);
       setChangeMobDetails({ ...changeMobDetails, oldMobileNumber: mobileNo });
+      setOldCountryCode({
+        label: _shortName + " " + _countryCode,
+        value: _countryCode,
+      });
     }
   };
-// Redirect to home function
+  // Redirect to home function
   const redirectToHome = () => {
     setIsChangeMobNum({ ...isChangeMobNum, status: false });
-    navigate("/");
+    navigate("/home");
   };
 
   return (
@@ -268,64 +292,29 @@ const ChangeMobileNumber = () => {
           ) : (
             <>
               <div className="form_row relative mobileField">
-                <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
-                  <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
-                    <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-                      IND
-                    </span>
-                    +91
-                    <DropDownIcon />
-                  </li>
-                </ul>
-                <TextInput
-                  type={"text"}
-                  label="Old Mobile Number "
-                  name="oldMobileNumber"
-                  validationType=""
-                  value={changeMobDetails?.oldMobileNumber}
-                  className="disable padding-right-9 mobileNoInput"
-                  required={false}
+                <InternationalMobile
+                  loginData={{ mobile: changeMobDetails?.oldMobileNumber }}
+                  countryCode={oldCountryCode}
+                  disabled={true}
                 />
               </div>
               <div className="form_row relative mobileField">
-                <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
-                  <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
-                    <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-                      IND
-                    </span>
-                    +91
-                    <DropDownIcon />
-                  </li>
-                </ul>
-                <TextInput
-                  type={"text"}
-                  label="New Mobile Number "
-                  name="newMobileNumber"
-                  validationType="mobile"
-                  value={changeMobDetails?.newMobileNumber}
-                  onChange={(e) => {
-                    if (
-                      e.target.value.length <= 10 &&
-                      (/^\d+$/.test(e.target.value) || !e.target.value)
-                    ) {
-                      handleLogin(e);
-                    }
-                  }}
-                  errorMessage="Please enter valid new mobile number"
-                  className="padding-right-9 mobileNoInput"
-                  required={true}
+                <InternationalMobile
+                  loginData={changeMobDetails}
+                  handleLogin={handleLogin}
+                  countryCode={countryCode}
+                  setCountryCode={setCountryCode}
                 />
-                {changeMobDetails?.newMobileNumber &&
-                  isValidMob(changeMobDetails?.newMobileNumber) &&
+                {changeMobDetails?.mobile &&
+                  isValidMob(changeMobDetails?.mobile) &&
                   changeMobDetails?.oldMobileNumber ===
-                    changeMobDetails?.newMobileNumber && (
+                    changeMobDetails?.mobile && (
                     <span className="text-sm ml-[128px] text-errorColor mt-[-18px] mb-24p block">
                       New Mobile Number cannot be the same as the old one
                     </span>
                   )}
-                {vefData.mobileBtn &&
-                changeMobDetails?.oldMobileNumber !==
-                  changeMobDetails?.newMobileNumber ? (
+                {countryCode.value == INDIAN_MOBILE_CODE &&
+                vefData.mobileBtn ? (
                   <div
                     className={`${tailwindClass.signup_otp} ${
                       mobClickNone && "pointer-events-none"
@@ -389,10 +378,12 @@ const ChangeMobileNumber = () => {
               (!isVerifyCurrentPassword
                 ? !passwordPattern.test(changeMobDetails?.currentPassword)
                 : isCaptchError ||
-                  !changeMobDetails?.newMobileNumber ||
-                  !isValidMob(changeMobDetails?.newMobileNumber) ||
+                  !changeMobDetails?.mobile ||
                   changeMobDetails?.oldMobileNumber ===
-                    changeMobDetails?.newMobileNumber) && "disable"
+                    changeMobDetails?.mobile ||
+                  (countryCode?.value == INDIAN_MOBILE_CODE
+                    ? !isValidMob(changeMobDetails?.mobile)
+                    : false)) && "disable"
             }`}
             name="Submit"
             onClickFunc={() => onSubmit()}

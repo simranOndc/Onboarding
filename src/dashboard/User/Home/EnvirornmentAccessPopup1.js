@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import RadioboxInput from "../../../common/FormsFields/RadioboxInput/RadioboxInput";
@@ -305,6 +305,7 @@ const EnvirornmentAccessPopup = ({ handleAccessRequest }) => {
               <DropdownInput
                 name="role"
                 placeholder="Role"
+                title="Role"
                 value={inputsData?.role}
                 options={metaData?.roleOptions}
                 className=""
@@ -318,6 +319,7 @@ const EnvirornmentAccessPopup = ({ handleAccessRequest }) => {
               <DropdownInput
                 name="category"
                 placeholder="Domain"
+                title="Domain"
                 value={inputsData?.category}
                 options={metaData?.categoryOptions}
                 className=""
@@ -330,6 +332,7 @@ const EnvirornmentAccessPopup = ({ handleAccessRequest }) => {
               <DropdownInput
                 name="transactionType"
                 placeholder="Transaction Type"
+                title="Transaction Type"
                 value={inputsData?.transaction}
                 options={metaData?.transactionOptions}
                 className=""
@@ -342,6 +345,7 @@ const EnvirornmentAccessPopup = ({ handleAccessRequest }) => {
               <DropdownInput
                 name="api"
                 placeholder="API"
+                title="API"
                 value={inputsData?.api}
                 options={metaData?.versionOptions}
                 className=""

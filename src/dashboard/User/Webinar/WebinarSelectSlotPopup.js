@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn";
@@ -45,7 +45,7 @@ const WebinarSelectSlotPopup = ({
       setShowMsg(data?.data?.data?.message);
       handleClosePopup();
       setTimeout(() => {
-        navigate("/");
+        navigate("/home");
       }, 3000);
     }
   };

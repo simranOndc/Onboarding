@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import EyeShow from "../../../../common/icons/EyeShow";
 import MoreIcon from "../../../../common/icons/MoreIcon";
 import TableCrud from "../../../../common/tableCrud";

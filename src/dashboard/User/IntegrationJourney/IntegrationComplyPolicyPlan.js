@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
@@ -8,18 +8,18 @@ import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
 import RadioboxInput from "../../../common/FormsFields/RadioboxInput/RadioboxInput";
 import TextArea from "../../../common/FormsFields/TextArea/TextArea";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
+import GreyBox from "../../../common/GreyBox";
 import MultipleResourceLink from "../../../common/MultipleResourceLink";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import DownOutlineArrow from "../../../common/icons/DownOutlineArrow";
 import FilledDownArrow from "../../../common/icons/FilledDownArrow";
+import CommonPopup from "../../../common/popup";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost, fileCallPost } from "../../../utils/api";
-import { getStagingColor } from "../../../utils/common";
+import { encryptData, getStagingColor } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
-import GreyBox from "../../../common/GreyBox";
-import CommonPopup from "../../../common/popup";
-import EnvAccessModal from "../IntegrationCreatePlan/Comply/Modals/EnvAccessModal";
 import TokenDetails from "../EnvirornmentAccess/EnvAccessRequest/InterestLevelRequest/TokenDetails";
+import EnvAccessModal from "../IntegrationCreatePlan/Comply/Modals/EnvAccessModal";
 import NO_TABLE from "../IntegrationCreatePlan/Comply/NO_TABLE";
 
 const ENV_ACCESS_POPUP = "environmentAccess";
@@ -37,6 +37,7 @@ const IntegrationComplyPolicyPlan = ({
   isChangeDate = false,
   setChangeDates = () => {},
   changeDates = false,
+  isDeffered,
 }) => {
   const [tableBody, setTableBody] = useState([]);
   const [tHead, setTHead] = useState([]);
@@ -62,6 +63,31 @@ const IntegrationComplyPolicyPlan = ({
     let tableHeaders = tableData?.header;
     let tableList = tableData?.list;
     if (tableList) {
+      if (isDeffered) {
+        let _tableList = [];
+        tableList?.forEach((item) => {
+          _tableList.push({
+            org_interest_config_planitem_id:
+              item.org_interest_config_planitem_id,
+            organisation_interest_id: item.organisation_interest_id,
+            organisation_id: item.organisation_id,
+            title: item.title,
+            description: item.description,
+            remarks: item.remarks,
+            vertical_type: item.vertical_type,
+            stage: item.stage,
+            status: item.status,
+            list_sequence_number: item.list_sequence_number,
+            oicpom: item.oicpom,
+            resource: item.resource,
+            status_text: item.status_text,
+            stage_text: item.stage_text,
+            can_comply: item.can_comply,
+            obligations: item.obligations,
+          });
+        });
+        tableList = _tableList;
+      }
       setTableBody(tableList);
       setTHead(tableHeaders);
     }
@@ -76,14 +102,17 @@ const IntegrationComplyPolicyPlan = ({
   }, [tableData, changeDates, isChangeDate]);
 
   // Function to render dropdown options
-  const optionRenderer = (opt = []) => {
+  const optionRenderer = (opt) => {
+    if (typeof opt === "string") {
+      opt = opt.split(",");
+    }
     let optionArray = [];
     Array.isArray(opt) &&
       opt.forEach((data) => {
         if (data) {
           let obj = {
-            value: data,
-            label: data,
+            value: data.trim(),
+            label: data.trim(),
           };
           optionArray.push(obj);
         }
@@ -120,31 +149,29 @@ const IntegrationComplyPolicyPlan = ({
             item.obligations[parentIndex].responses[index].response_options =
               getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.obligations[parentIndex].responses[index].response_options =
-                {
-                  file: value,
-                  uploaded_path: value,
-                  name: value?.name,
-                  size: value?.size,
-                  filetype: "",
-                };
-            } else {
-              item.obligations[parentIndex].responses[index].response_options =
-                {};
-            }
-          } else if (fieldType === "textarea") {
-            if (value.length <= 500) {
-              item.obligations[parentIndex].responses[index].response_options =
-                [value];
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.obligations[parentIndex].responses[index].response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
+            item.obligations[parentIndex].responses[index].response_options =
+              {};
+          }
+        } else if (fieldType === "textarea") {
+          if (value.length <= 500) {
             item.obligations[parentIndex].responses[index].response_options = [
               value,
             ];
           }
+        } else {
+          item.obligations[parentIndex].responses[index].response_options = [
+            value,
+          ];
         }
       }
     });
@@ -290,6 +317,7 @@ const IntegrationComplyPolicyPlan = ({
       return (
         <div className="flex w-full">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {
@@ -383,7 +411,7 @@ const IntegrationComplyPolicyPlan = ({
             : null}
         </div>
       );
-    } else if (item.response_type >= 8 && item.response_type <= 10) {
+    } else if (item.response_type >= 8 && item.response_type <= 13) {
       return (
         item?.response_options && (
           <div className="flex w-full">
@@ -400,6 +428,30 @@ const IntegrationComplyPolicyPlan = ({
             />
           </div>
         )
+      );
+    } else if (item.response_type === 14 || item.response_type === 15) {
+      return (
+        <div className="flex w-full">
+          <DropdownInput
+            title={item?.possible_options?.label}
+            value={
+              item.response_options
+                ? {
+                    label: item.response_options[0],
+                    value: item.response_options[0],
+                  }
+                : null
+            }
+            onChange={(e) =>
+              changeHandler(e.value, parentIndex, index, currentRow)
+            }
+            options={optionRenderer(complyStatus?.complyResponse?.[0])}
+            className="selectOption w-full "
+            placeholder={"Select Subscriber ID"}
+            required={true}
+            // isDisabled={!complyStatus.can_comply}
+          />
+        </div>
       );
     }
   };
@@ -418,14 +470,12 @@ const IntegrationComplyPolicyPlan = ({
         ) {
           errorPresent = true;
         }
-      } else {
-        if (field.response_options) {
-          if (!field.response_options[0]) {
-            errorPresent = true;
-          }
-        } else {
+      } else if (field.response_options) {
+        if (!field.response_options[0]) {
           errorPresent = true;
         }
+      } else {
+        errorPresent = true;
       }
     });
     return errorPresent;
@@ -460,6 +510,10 @@ const IntegrationComplyPolicyPlan = ({
         selectedValue
       );
     });
+
+    if (isDeffered) {
+      formData.append("is_deferred", true);
+    }
 
     // Make an API call to submit the form
     const res = await fileCallPost(
@@ -496,11 +550,15 @@ const IntegrationComplyPolicyPlan = ({
       setItemData(item);
       await getTokenDetails(item);
     } else if (response_type === 16) {
-      setActivePopupData(item);
       if (item.isVerified) {
         setActivePopup(COMPLIANT_PREPROD_POPUP);
+        setActivePopupData(item);
       } else {
         setActivePopup(NON_COMPLIANT_PREPROD_POPUP);
+        setActivePopupData({
+          ...item,
+          activeTab: item?.preprod_no_data?.subscriber_id?.split(",")?.[0],
+        });
       }
     }
   };
@@ -543,7 +601,9 @@ const IntegrationComplyPolicyPlan = ({
   // Function to fetch Token Details data from the API
   const getTokenDetails = async (item) => {
     const payload = {
-      subscriber_id: item?.complyResponse?.[0],
+      subscriber_id:
+        item?.responses?.[0]?.response_options?.[0] ||
+        item?.complyResponse?.[0],
       role_name: item.roleName,
       env: item.envStageText,
     };
@@ -569,19 +629,33 @@ const IntegrationComplyPolicyPlan = ({
       item?.responses?.[0]?.response_type === 15
     ) {
       // for Control 7,8
-      if (!item?.showNoTokenButton || !item.isDependantComplied) {
-        className += " disable";
-      }
-    } else {
       if (
-        validateButton(item) ||
-        !item.can_comply ||
-        !item.isDependantComplied
+        !item?.showNoTokenButton ||
+        !item.isDependantComplied ||
+        !item?.responses?.[0]?.response_options?.[0]
       ) {
         className += " disable";
       }
+    } else if (
+      validateButton(item) ||
+      !item.can_comply ||
+      !item.isDependantComplied
+    ) {
+      className += " disable";
     }
+
     return className;
+  };
+
+  // Function to navigate to Pramaan SSO
+  const goToPramaan = (interest_id) => {
+    const encryptedInterestId = encryptData(interest_id);
+
+    // Open the Pramaan SSO link in a new tab
+    window.open(
+      `${process.env.REACT_APP_PRAMAAN_IFRAME_URL}?organisation_interest_id=${encryptedInterestId}`,
+      "_blank"
+    );
   };
 
   // Handler for expanding a row
@@ -604,14 +678,22 @@ const IntegrationComplyPolicyPlan = ({
                   );
                 })}
               </div>
-              <div className="text-colorLightBlack w-[200px] min-w-[200px] px-6p">
+              {/* <div
+                className={`text-colorLightBlack ${
+                  isDeffered
+                    ? "w-[140px] min-w-[140px]"
+                    : "w-[200px] min-w-[200px]"
+                } px-6p`}
+              >
                 {data.vertical_type}
-              </div>
-              <div className="text-colorLightBlack w-[150px] min-w-[150px] px-6p">
-                {item.start_date
-                  ? moment(item.start_date).format("DD/MM/YYYY")
-                  : null}
-              </div>
+              </div> */}
+              {!isDeffered && (
+                <div className="text-colorLightBlack w-[150px] min-w-[150px] px-6p">
+                  {item.start_date
+                    ? moment(item.start_date).format("DD/MM/YYYY")
+                    : null}
+                </div>
+              )}
               <div className="w-[150px] min-w-[150px] px-6p">
                 <div
                   className={`pr-1 inline-block ${getStagingColor(
@@ -620,7 +702,7 @@ const IntegrationComplyPolicyPlan = ({
                 >
                   {item.status_text}
                 </div>
-                {item.verified_at ? (
+                {item?.verified_at && item?.status == 3 ? (
                   <>
                     <div className="mt-[2px]">
                       {moment(item.verified_at).format("DD/MM/YYYY")}
@@ -631,7 +713,10 @@ const IntegrationComplyPolicyPlan = ({
               </div>
               <div className="min-w-[80px] px-6p"></div>
             </div>
-
+            <GreyBox
+              item={item}
+              setViewResourceLinkModel={setViewResourceLinkModel}
+            />
             <div className="pl-[70px] pr-2 flex justify-between gap-1 mt-20p min-w-[1062px]">
               <div className={`flex flex-wrap items-start gap-x-1 w-full`}>
                 {item?.responses?.map((field, index) => (
@@ -644,7 +729,17 @@ const IntegrationComplyPolicyPlan = ({
                 ))}
               </div>
 
-              <div className="flex justify-end gap-x-1">
+              <div className="flex mb-[12px] justify-end gap-x-1">
+                {item?.responses?.[0]?.response_type === 18 && (
+                  <SubmitBtn
+                    type="button"
+                    name="Go to Pramaan"
+                    className="min-w-10 button-outline"
+                    onClickFunc={() =>
+                      goToPramaan(data?.organisation_interest_id)
+                    }
+                  />
+                )}
                 {item?.responses?.[0]?.response_type !== 17 && (
                   <SubmitBtn
                     type="button"
@@ -652,7 +747,7 @@ const IntegrationComplyPolicyPlan = ({
                       item?.responses?.[0]?.response_type === 14 ||
                       item?.responses?.[0]?.response_type === 15
                         ? "Get N.O. Token"
-                        : "Comply"
+                        : "Complete Task"
                     }
                     className={`${getDisableCheck(item)}`}
                     onClickFunc={() => {
@@ -670,10 +765,6 @@ const IntegrationComplyPolicyPlan = ({
                 )}
               </div>
             </div>
-            <GreyBox
-              item={item}
-              setViewResourceLinkModel={setViewResourceLinkModel}
-            />
             {item?.remarks != null &&
             Array.isArray(item?.remarks) &&
             item.remarks?.[item.remarks.length - 1] != "" &&
@@ -724,16 +815,22 @@ const IntegrationComplyPolicyPlan = ({
                   <div className="text-sm font-bold text-colorGrey mb-4p">
                     Dependant Requirement
                   </div>
-                  {item?.obligation_linked?.map((linked) => {
+                  {/* <div className="font-bold mr-[4px] shrink-0">
+                    Integration :
+                  </div> */}
+                  {item?.obligation_linked?.map((linked, index) => {
                     return (
                       <div
                         className="py-1p flex text-sm font-normal text-colorDarkGrey"
                         key={linked?.dependent_obligation_id}
                       >
-                        <span className="font-bold mr-[4px] shrink-0">
+                        {/* <span className="font-bold mr-[4px] shrink-0">
                           {linked?.vertical_type_text} :
+                        </span> */}
+                        <span>
+                          {index + 1 + ". "}
+                          {linked?.title}
                         </span>
-                        <span>{linked?.title}</span>
                       </div>
                     );
                   })}
@@ -781,9 +878,11 @@ const IntegrationComplyPolicyPlan = ({
                     <ul className="flex complyTbListInside p-1">
                       <li>{key + 1}</li>
                       <li>{item.title}</li>
-                      <li>{item.vertical_type}</li>
+                      {/* <li>{item.vertical_type}</li> */}
                       <li>
-                        {isChangeDate && item?.status_text != "Verified" ? (
+                        {!isDeffered &&
+                        isChangeDate &&
+                        item?.status_text != "Verified" ? (
                           <div className="flex w-full">
                             <DateInput
                               name={"Enter Date"}
@@ -808,18 +907,20 @@ const IntegrationComplyPolicyPlan = ({
                               portalId="root-portal"
                             />
                           </div>
-                        ) : item.end_date ? (
+                        ) : item?.end_date ? (
                           moment(item.end_date).format("DD/MM/YYYY")
                         ) : null}
                       </li>
-                      <li>
-                        {expenededRow.item === key &&
-                        expenededRow.isExpended ? null : (
-                          <span className={getStagingColor(item.status_text)}>
-                            {item.status_text}
-                          </span>
-                        )}
-                      </li>
+                      {!isDeffered && (
+                        <li>
+                          {expenededRow.item === key &&
+                          expenededRow.isExpended ? null : (
+                            <span className={getStagingColor(item.status_text)}>
+                              {item.status_text}
+                            </span>
+                          )}
+                        </li>
+                      )}
                       <li
                         className="cursor-pointer"
                         onClick={() =>
@@ -939,22 +1040,53 @@ const IntegrationComplyPolicyPlan = ({
           submitBtn={"Close"}
           className={"text-center md:max-w-[714px]"}
         >
-          <div className="text-left">
-            <p className="font-bold">
-              Current status of this requirement is{" "}
-              <span className="text-colorRed">Non Compliant</span>. Complete
-              below steps to Comply this requirement.
-            </p>
-            <ul className="mt-1 mx-2 list-disc">
-              {activePopupData?.errorDetails &&
-                activePopupData?.errorDetails?.split(",")?.map((data) => {
+          <div>
+            <div className="flex w-full flex-wrap border-b border-solid border-colorGrey/[0.12] mb-20p">
+              {activePopupData?.preprod_no_data?.subscriber_id
+                ?.split(",")
+                .map((data) => {
                   return (
-                    <li key={data} className="py-[4px]">
+                    <div
+                      key={data}
+                      className={`${
+                        activePopupData?.activeTab === data
+                          ? "text-colorLightBlack font-bold border-solid border-b border-black"
+                          : ""
+                      } cursor-pointer pb-12p px-8p mx-5p`}
+                      onClick={() => {
+                        setActivePopupData({
+                          ...activePopupData,
+                          activeTab: data,
+                        });
+                      }}
+                    >
                       {data}
-                    </li>
+                    </div>
                   );
                 })}
-            </ul>
+            </div>
+            <div className="text-left">
+              <p className="font-bold">
+                Current status of this requirement is{" "}
+                <span className="text-colorRed">Non Compliant</span>. Complete
+                below steps to Comply this requirement.
+              </p>
+              <ul className="mt-1 mx-2 list-disc">
+                {activePopupData?.preprod_no_data?.[activePopupData?.activeTab]
+                  ?.errorDetails &&
+                  activePopupData?.preprod_no_data?.[
+                    activePopupData?.activeTab
+                  ]?.errorDetails
+                    ?.split(",")
+                    ?.map((data) => {
+                      return (
+                        <li key={data} className="py-[4px]">
+                          {data}
+                        </li>
+                      );
+                    })}
+              </ul>
+            </div>
           </div>
         </CommonPopup>
       )}

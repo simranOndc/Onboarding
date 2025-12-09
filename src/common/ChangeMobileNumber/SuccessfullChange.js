@@ -1,7 +1,7 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
+import { PermissionContext } from "../../context/roleAccessPermissions/accessContext";
 import CloseIcon from "../icons/CloseIcon";
 import SubmitBtn from "../submitBtn";
-import { PermissionContext } from "../../context/roleAccessPermissions/accessContext";
 
 const SuccessfullChange = ({ message = "", setStateFunc }) => {
   const getPermissions = useContext(PermissionContext)?.getPermissions;
@@ -13,7 +13,7 @@ const SuccessfullChange = ({ message = "", setStateFunc }) => {
   };
 
   return (
-    <div className="fixed top-0 left-0 w-full h-full overflow-x-hidden overflow-y-auto outline-0 z-[13] bg-[#000000] bg-opacity-60">
+    <div className="fixed top-0 left-0 w-full h-full overflow-x-hidden overflow-y-auto outline-0 z-[13] bg-[#000000] bg-opacity-60 z-[999]">
       <div className="max-w-[90%] lg:max-w-[514px] my-1 mx-auto flex items-center h-[calc(100%-32px)] min-h-[calc(100%-32px)] w-full">
         <div className="rounded-[20px] shadow-lightGrey bg-colorWhite relative max-h-full flex flex-col w-full outline-0">
           <div className="flex justify-between pt-24p pb-12p border-b border-solid border-colorGrey/[0.12] mx-24p mb-20p">

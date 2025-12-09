@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import TableCrud from "../../../../common/tableCrud";
 import { tailwind } from "./tailwind";
@@ -90,7 +90,7 @@ const CompliancesSummary = ({ activeTabData, backData, metaData }) => {
   const contentRenderer = (item, data, index) => {
     const isCurrentRowEqualsTotal = data?.vertical_type === "Total";
     const lastCol =
-      data[item.key] === "Tech" ||
+      data[item.key] === "Integration" ||
       data[item.key] === "Policy" ||
       data[item.key] === "Operational Readiness" ||
       data[item.key] === "Growth" ||

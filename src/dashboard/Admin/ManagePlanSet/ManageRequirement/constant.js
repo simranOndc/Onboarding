@@ -10,3 +10,9 @@ export const PRE_PROD_NO_DATA_STATUS =
   "Pre-Prod N.O. Data Check Submission Status";
 export const BETA_PROD_NO_DATA_STATUS =
   "Prod N.O. Data Check Submission Status";
+export const PRAMAAN = "pramaan";
+export const CORE_LOG_VERIFICATION = "core-log-verification";
+export const IGM_LOG_VERIFICATION = "igm-log-verification";
+export const RSF_LOG_VERIFICATION = "rsf-log-verification";
+export const CATALOGUE_SCORE = "catalogue-scoring";
+export const CATALOGUE_REJECT = "catalogue-rejection";

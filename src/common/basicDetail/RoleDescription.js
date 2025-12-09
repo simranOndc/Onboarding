@@ -1,4 +1,3 @@
-import React from "react";
 import SubmitBtn from "../submitBtn";
 import { tailwindClass } from "./tailwindClasses";
 

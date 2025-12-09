@@ -54,5 +54,23 @@ export const ButtonBox = styled.div`
     &.button-transparent {
       background: transparent;
     }
+    .right-angle {
+      position: absolute;
+      right: 10px;
+      top: 12px;
+      width: 8px;
+      height: 8px;
+      border-top: 2px solid #fff;
+      border-right: 2px solid #fff;
+      transform: rotate(45deg);
+    }
+    .btn-icon{
+      position: absolute;
+      right: 10px;
+      top: 3px;
+      left: 8px;
+      width: 16px;
+      height: 16px;
+    }
   }
 `;

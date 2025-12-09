@@ -1,5 +1,3 @@
-import React from "react";
-
 import { getStagingColor } from "../../../../../utils/common";
 
 const InfoStrip = (props) => {

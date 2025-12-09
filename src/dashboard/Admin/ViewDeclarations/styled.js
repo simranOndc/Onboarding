@@ -19,7 +19,8 @@ export const ViewDeclarationStyled = styled.div`
   .crud_tbale.view-dec-style
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(2) {
-    min-width: 180px;
+    min-width: 40px;
+    max-width: 40px;
   }
   .crud_tbale.view-dec-style
     div[class*="_TableHeadRow"]
@@ -27,8 +28,8 @@ export const ViewDeclarationStyled = styled.div`
   .crud_tbale.view-dec-style
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(3) {
-    min-width: 120px;
-    max-width: 160px;
+    min-width: 250px;
+    max-width: 260px;
   }
   .crud_tbale.view-dec-style
     div[class*="_TableHeadRow"]
@@ -37,7 +38,7 @@ export const ViewDeclarationStyled = styled.div`
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(4) {
     min-width: 120px;
-    max-width: 160px;
+    max-width: 150px;
   }
   .crud_tbale.view-dec-style
     div[class*="_TableHeadRow"]
@@ -45,8 +46,8 @@ export const ViewDeclarationStyled = styled.div`
   .crud_tbale.view-dec-style
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(5) {
-    min-width: 120px;
-    max-width: 150px;
+    min-width: 100px;
+    max-width: 120px;
   }
   .crud_tbale.view-dec-style
     div[class*="_TableHeadRow"]
@@ -54,8 +55,8 @@ export const ViewDeclarationStyled = styled.div`
   .crud_tbale.view-dec-style
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(6) {
-    min-width: 100px;
-    max-width: 120px;
+      min-width: 120px;
+      max-width: 140px;
   }
   .crud_tbale.view-dec-style
     div[class*="_TableHeadRow"]
@@ -63,7 +64,8 @@ export const ViewDeclarationStyled = styled.div`
   .crud_tbale.view-dec-style
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(7) {
-    min-width: 200px;
+      min-width: 90px;
+      max-width: 110px;
   }
   .crud_tbale.view-dec-style
     div[class*="_TableHeadRow"]
@@ -71,7 +73,17 @@ export const ViewDeclarationStyled = styled.div`
   .crud_tbale.view-dec-style
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(8) {
-    min-width: 120px;
-    max-width: 140px;
+    min-width: 230px;
+    max-width: 250px;
+  }
+
+  .crud_tbale.view-dec-style
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(9),
+  .crud_tbale.view-dec-style
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(9) {
+    min-width: 230px;
+    max-width: 250px;
   }
 `;

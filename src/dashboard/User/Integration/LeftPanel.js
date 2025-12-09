@@ -1,4 +1,3 @@
-import React from "react";
 import HelpIcon from "../../../common/icons/HelpIcon";
 
 const LeftPanel = () => {

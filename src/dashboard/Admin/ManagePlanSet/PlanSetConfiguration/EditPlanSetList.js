@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import BackIcon from "../../../../common/icons/BackIcon";
 import SubmitBtn from "../../../../common/submitBtn";
 import { apiCallPost } from "../../../../utils/api";
@@ -158,10 +158,10 @@ const EditPlanSetList = (props) => {
               <EditPlanSetTable verticalType={selectedTabID} />
             </div>
           ) : null}
-          {selectedTab === "Tech" ? (
+          {selectedTab === "Integration" ? (
             <div
               className={`panel-2 tab-content ${
-                selectedTab === "Tech" ? "active" : ""
+                selectedTab === "Integration" ? "active" : ""
               }`}
             >
               <EditPlanSetTable verticalType={selectedTabID} />

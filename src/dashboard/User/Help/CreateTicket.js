@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import { apiCallPost } from "../../../utils/api";
@@ -12,7 +12,7 @@ const CreateTicket = () => {
   const [showMsg, setShowMsg] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [tabsData, setTabsData] = useState(tabData);
-  const userData = useSelector((state) => state.userDetails.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
   const [config, setConfig] = useState([]);
   const [np, setNp] = useState([]);
 

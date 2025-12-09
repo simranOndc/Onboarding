@@ -54,13 +54,14 @@ const Typo = () => {
 
         <div className="relative">
           <DropdownInput
+            type="Buyer NP"
             defaultValue={selectedOption}
             onChange={setSelectedOption}
             options={options}
             className="selectOption"
             placeholder="Buyer NP"
           />
-          <label className="selectOptionLabel">Role of Organization *</label>
+          <span className="selectOptionLabel">Role of Organization *</span>
         </div>
 
         <CheckboxInput

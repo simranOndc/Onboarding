@@ -1,5 +1,5 @@
 import { Accordion } from "flowbite-react";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
@@ -67,6 +67,7 @@ const RoleSpecific = ({
                         return (
                           <div className="relative" key={key}>
                             <DropdownInput
+                              title={field?.title}
                               value={{
                                 label: field.response[0],
                                 value: field.response[0],
@@ -83,6 +84,7 @@ const RoleSpecific = ({
                         return (
                           <div className="relative" key={key}>
                             <DropdownInput
+                              title={field?.title}
                               value={optionRenderer(field.response)}
                               className="disable"
                               placeholder={field?.title}

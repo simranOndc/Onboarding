@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../../common/icons/CloseIcon";

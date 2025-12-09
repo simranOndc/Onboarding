@@ -1,5 +1,4 @@
 import moment from "moment/moment";
-import React from "react";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import NotificationIcon from "../icons/NotificationIcon";

@@ -1,5 +1,3 @@
-import React from "react";
-
 const AddImages = (props) => {
   return (
     <svg width={props?.width || 18} height={props?.width || 18} viewBox="0 0 36 36" fill="none">

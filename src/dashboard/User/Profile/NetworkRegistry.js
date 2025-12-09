@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CommonPopup from "../../../common/popup";
 import SubmitBtn from "../../../common/submitBtn";
 import TableCrud from "../../../common/tableCrud";
@@ -100,7 +100,7 @@ const NetworkRegistry = () => {
   return (
     <>
       <div className="font-bold block text-base text-colorLightBlack pb-1">
-        Configuration Details
+        Network Registry Details
       </div>
       {loading ? 
         <div className="mb-24p py-[100px]">

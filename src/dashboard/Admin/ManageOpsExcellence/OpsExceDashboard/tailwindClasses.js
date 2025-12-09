@@ -10,7 +10,7 @@ export const tailwindClass = {
     "flex flex-wrap items-start justify-between md:flex-row relative w-full md:w-auto gap-12p",
   search_box_inner: "w-full md:w-auto",
   filter_box:
-    "rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p",
+    "rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p",
   filter_count:
     "absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm",
 

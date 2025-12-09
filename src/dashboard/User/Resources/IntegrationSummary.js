@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ExternalLinkIcon from "../../../common/icons/ExternalLinkIcon";
 import LikeDislike from "../../../common/LikeDislike";
 import CommonPopup from "../../../common/popup";

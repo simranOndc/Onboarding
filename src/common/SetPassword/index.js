@@ -1,29 +1,41 @@
 /* eslint-disable no-unused-vars */
 
 import moment from "moment/moment";
-import React, { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { login, logout } from "../../redux/login/loginSlice";
 import { user } from "../../redux/userDetails/userSlice";
 import { apiCallPost } from "../../utils/api";
-import { isValidMob, passwordPattern } from "../../utils/common";
+import {
+  INDIAN_CODE_LABEL,
+  INDIAN_MOBILE_CODE,
+  isEmpty,
+  isValidMob,
+  passwordPattern,
+} from "../../utils/common";
 import { URLS } from "../../utils/endpoints";
 import CanvasCaptcha from "../Captcha";
 import { removeCookie, setCookie } from "../CookieUtil";
 import TextInput from "../FormsFields/TextInput/TextInput";
+import InternationalMobile from "../InternationalMobile";
 import { ToastMessages } from "../ToastMessages";
 import ArrowRightAlt from "../icons/ArrowRightAlt";
 import TickIcon from "../icons/TickIcon";
-import MailTo from "../mailTo";
 import OtpInputs from "../otpInput/OtpInput";
 import SubmitBtn from "../submitBtn";
 import { tailwindClass } from "./tailwindClasses";
 
 const VerifyUser = () => {
-  const isLogin = useSelector((state) => state?.isLogin?.isLogin); // Selectors for getting login status and user details
-  const userData = useSelector((state) => state.userDetails.user); // Selectors for getting login status and user details
+  let { id, organisation_id } = useParams(); // Hook for getting URL parameters
 
+  const [countryCode, setCountryCode] = useState({
+    label: `${INDIAN_CODE_LABEL} ${INDIAN_MOBILE_CODE}`,
+    value: INDIAN_MOBILE_CODE,
+  });
+
+  const isLogin = useSelector((state) => state?.isLogin?.isLogin); // Selectors for getting login status and user details
+  // const userData = useSelector((state) => state.userDetails.user); // Selectors for getting login status and user details
   const dispatch = useDispatch(); // Dispatch hook for dispatching actions
   const navigate = useNavigate(); // Navigate hook for navigation
   const logoutFunc = async () => {
@@ -35,15 +47,17 @@ const VerifyUser = () => {
     }
   };
 
+  const redirectSetPassword = async () => {
+    await logoutFunc();
+    navigate(`/set-password/${id}/${organisation_id}`);
+  };
+
   // Effect to check if user is already logged in
   useLayoutEffect(() => {
     if (isLogin) {
-      logoutFunc();
-      navigate(`/set-password/${id}`);
+      redirectSetPassword();
     }
   }, []);
-
-  let { id } = useParams(); // Hook for getting URL parameters
 
   useEffect(() => {
     // Function to check if the link is expired
@@ -69,6 +83,7 @@ const VerifyUser = () => {
     password: "",
     mobile: "",
     confirm_password: "",
+    mobile_country_code: { label: "", value: "" },
   };
 
   // State variables for managing form data and error handling
@@ -103,14 +118,14 @@ const VerifyUser = () => {
   }, [mobileOtpValue]);
 
   // Effect to check if user is already logged in
-  useEffect(() => {
-    if (isLogin && !userData.is_admin) {
-      navigate("/");
-    }
-    if (isLogin && userData.is_admin) {
-      navigate("/admin");
-    }
-  }, []);
+  // useEffect(() => {
+  //   if (isLogin && !userData.is_admin) {
+  //     navigate("/home");
+  //   }
+  //   if (isLogin && userData.is_admin) {
+  //     navigate("/admin");
+  //   }
+  // }, []);
 
   // Function to verify mobile OTP
   const verifyMobileOTP = async () => {
@@ -190,23 +205,37 @@ const VerifyUser = () => {
 
   // Function to check for errors in form fields
   const checkErrors = () => {
-    let localErr;
-    if (
-      !isValidMob(loginData?.mobile) ||
-      !loginData?.password ||
-      !passwordPattern.test(loginData?.password) ||
+    let hasError = false;
+
+    // Basic validation checks
+    const mobileEmpty = isEmpty(loginData?.mobile);
+    const passwordInvalid =
+      !loginData?.password || !passwordPattern.test(loginData?.password);
+    const confirmPasswordInvalid =
       !loginData?.confirm_password ||
-      loginData?.password !== loginData?.confirm_password
-    ) {
-      localErr = true;
-    } else {
-      localErr = false;
+      loginData?.password !== loginData?.confirm_password;
+
+    if (mobileEmpty || passwordInvalid || confirmPasswordInvalid) {
+      hasError = true;
     }
-    if (isValidMob(loginData?.mobile) && !vefData.mobileVerified) {
-      localErr = true;
+
+    // Additional check for Indian mobile format
+    const isIndianMobile = countryCode?.value === INDIAN_MOBILE_CODE;
+    if (isIndianMobile && !isValidMob(loginData?.mobile)) {
+      hasError = true;
+    }
+
+    // Check mobile verification status (specific to Indian numbers with valid format)
+    if (
+      isIndianMobile &&
+      isValidMob(loginData?.mobile) &&
+      !vefData?.mobileVerified
+    ) {
+      hasError = true;
       ToastMessages("Please verify mobile", true);
     }
-    return localErr;
+
+    return hasError;
   };
 
   // Function to handle form submission
@@ -219,6 +248,8 @@ const VerifyUser = () => {
         password: loginData?.password?.trim(),
         confirm_password: loginData?.confirm_password,
         reset_code: id,
+        organisation_id: organisation_id,
+        mobile_country_code: String(countryCode?.value),
       };
       const data = await apiCallPost(URLS.VERIFY_USER, payload, false);
       if (data?.data?.data?.token) {
@@ -246,16 +277,30 @@ const VerifyUser = () => {
   // Function to reset captcha
   const ValidateForm = () => {
     let isValid = true;
-    if (
-      !isValidMob(loginData?.mobile) ||
-      !loginData?.password ||
-      !passwordPattern.test(loginData?.password) ||
+
+    // Basic validation checks
+    const mobileEmpty = isEmpty(loginData?.mobile);
+    const passwordInvalid =
+      !loginData?.password || !passwordPattern.test(loginData?.password);
+    const confirmPasswordInvalid =
       !loginData?.confirm_password ||
-      loginData?.password !== loginData?.confirm_password ||
-      isCaptchError
+      loginData?.password !== loginData?.confirm_password;
+
+    // If Indian number, validate mobile format
+    const isIndianNumber = countryCode?.value === INDIAN_MOBILE_CODE;
+    const invalidIndianMobile =
+      isIndianNumber && !isValidMob(loginData?.mobile);
+
+    if (
+      mobileEmpty ||
+      passwordInvalid ||
+      confirmPasswordInvalid ||
+      isCaptchError ||
+      invalidIndianMobile
     ) {
       isValid = false;
     }
+
     return isValid;
   };
 
@@ -287,33 +332,13 @@ const VerifyUser = () => {
               </p>
             </div>
             <div className="form_row relative mobileField">
-              <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
-                <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
-                  <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-                    IND
-                  </span>
-                  <span>+91</span>
-                </li>
-              </ul>
-              <TextInput
-                type={"text"}
-                label="Mobile Number "
-                name="mobile"
-                validationType="mobile"
-                value={loginData?.mobile}
-                onChange={(e) => {
-                  if (
-                    e.target.value.length <= 10 &&
-                    (/^\d+$/.test(e.target.value) || !e.target.value)
-                  ) {
-                    handleLogin(e);
-                  }
-                }}
-                errorMessage="Please enter valid mobile"
-                className="padding-right-9 mobileNoInput"
-                required={true}
+              <InternationalMobile
+                loginData={loginData}
+                handleLogin={handleLogin}
+                countryCode={countryCode}
+                setCountryCode={setCountryCode}
               />
-              {vefData.mobileBtn ? (
+              {countryCode.value == INDIAN_MOBILE_CODE && vefData.mobileBtn ? (
                 <div
                   className={`${tailwindClass.signup_otp} ${
                     mobClickNone && "pointer-events-none"
@@ -438,16 +463,21 @@ const VerifyUser = () => {
             <p className="text-center mt-20p">
               <span>Already have an account -</span>
               <span className={`${tailwindClass.signup_signIn_link}`}>
-                <Link to="/"> Sign-In</Link>
+                <Link to="/home"> Sign-In</Link>
               </span>
             </p>
           </div>
           <div className={`${tailwindClass.signup_footer} md:block`}>
-            For problems related to login, please reach out to <br /> us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org "
-              label="portal-support@ondc.org "
-            />
+            For problems related to login, please{" "}
+            <a
+              target="_blank"
+              className="font-bold text-[#00aeef]"
+              rel="noreferrer"
+              href="http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+            >
+              click here
+            </a>{" "}
+            to request support.
           </div>
         </div>
       </div>

@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { PermissionContext } from "../../context/roleAccessPermissions/accessContext";
 import { apiCallPost } from "../../utils/api";
 import { checkValidation } from "../../utils/common";
@@ -114,6 +114,7 @@ const AddUser = (props) => {
       }
     }
   };
+
   return (
     <div className="fixed top-0 left-0 w-full h-full overflow-x-hidden overflow-y-auto outline-0 z-[99] flex">
       <div className="rounded-[20px] shadow-lightGrey bg-colorWhite top-0 whitespace-nowrap right-0 transform-none relative max-w-[90%] md:max-w-[663px] m-auto flex items-center max-h-[92%] min-w-[300px] md:min-w-[663px]">
@@ -132,25 +133,26 @@ const AddUser = (props) => {
                 <span className="text-colorGrey font-normal absolute left-0">
                   Role -
                 </span>{" "}
-                {rowList?.role_name}
+                {rowList?.role_name || rowList?.role_title}
               </li>
               <li className="text-sm font-bold color-[#484D68] basis-2/4 mb-1 relative pl-5">
                 <span className="text-colorGrey font-normal absolute left-0">
                   Domain -
                 </span>{" "}
-                {rowList?.category_name}
+                {rowList?.category_name || rowList?.category_title}
               </li>
               <li className="text-sm font-bold color-[#484D68] basis-2/4 relative pl-8">
                 <span className="text-colorGrey font-normal absolute left-0">
                   Transaction Type -
                 </span>{" "}
-                {rowList?.transaction_type_name}
+                {rowList?.transaction_type_name ||
+                  rowList?.transaction_type_title}
               </li>
               <li className="text-sm font-bold color-[#484D68] basis-2/4 relative pl-2">
                 <span className="text-colorGrey font-normal absolute left-0">
                   API -
                 </span>
-                {rowList?.api_version_name}
+                {rowList?.api_version_name || rowList?.api_version_title}
               </li>
             </ul>
           </div>
@@ -207,6 +209,7 @@ const AddUser = (props) => {
               required={true}
             />
             <DropdownInput
+              title="Select Vertical"
               name="selectVertical"
               placeholder="Select Vertical"
               value={addUserData.selectVertical}

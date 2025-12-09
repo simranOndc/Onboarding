@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn/index";
 import { Copied } from "./Copied";
@@ -59,41 +59,41 @@ const View = ({ setShowViewPopUp, selectedUser }) => {
             <div className="px-24p pt-14p pb-4p relative overflow-y-auto flex-auto">
               <div className="border border-colorGreyLight border-b-0 rounded-[4px] overflow-hidden">
                 <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Interest ID
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {selectedUser?.Refrence_id}
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Name
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {selectedUser?.Name}
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Email Address
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {selectedUser?.Email}
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Mobile Number
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {selectedUser?.Mobile}
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Domains
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {selectedUser?.Domain
                       ? selectedUser?.Domain?.map((list, index) => {
@@ -112,9 +112,9 @@ const View = ({ setShowViewPopUp, selectedUser }) => {
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-x-0 border-t-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Area Of Operations
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {Array.isArray(selectedUser?.AreaOfOperation)
                       ? selectedUser?.AreaOfOperation?.map((item, index) => {
@@ -133,17 +133,17 @@ const View = ({ setShowViewPopUp, selectedUser }) => {
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-x-0 border-t-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Type of Seller
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {selectedUser?.SellerType}
                   </span>
                 </div>
                 <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-                  <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+                  <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                     Created On
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                     {moment(selectedUser?.CreatedOn).format("DD/MM/YYYY")}
                   </span>

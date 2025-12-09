@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../../common/icons/CloseIcon";
@@ -84,6 +84,7 @@ const AssignRole = ({ setChildToParentValue, setIsSuccess }) => {
                 errorMessage="Please enter value for Email."
               />
               <DropdownInput
+               title="Status"
                 name="status"
                 placeholder="Status"
                 value={addAssignRoleData?.status}
@@ -101,6 +102,7 @@ const AssignRole = ({ setChildToParentValue, setIsSuccess }) => {
                 errorMessage="Please select value for Status."
               />
               <DropdownInput
+               title="role"
                 name="role"
                 placeholder="Role"
                 value={addAssignRoleData.role}

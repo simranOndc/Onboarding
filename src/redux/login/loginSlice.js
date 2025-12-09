@@ -13,6 +13,7 @@ export const loginSlice = createSlice({
     },
     logout: (state) => {
       state.isLogin = false;
+      sessionStorage.clear(); //clearing session storage.
     },
   },
 });

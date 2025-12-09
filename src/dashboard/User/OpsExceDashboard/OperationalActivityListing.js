@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import TableCrud from "../../../common/tableCrud";
 import SubmitBtn from "../../../common/submitBtn";
 import { NetPartList } from "./styled";

@@ -1,5 +1,6 @@
 import moment from "moment/moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
 import DeleteIconOutline from "../../../common/icons/DeleteIconOutline";
 import EditIcon from "../../../common/icons/EditIcon";
@@ -8,11 +9,30 @@ import PlusIcon from "../../../common/icons/PlusIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import { PermissionContext } from "../../../context/roleAccessPermissions/accessContext";
 import { apiCallPost, fileCallPost } from "../../../utils/api";
-import { checkValidation, isEmpty, numberPattern } from "../../../utils/common";
+import {
+  checkValidation,
+  INDIAN_COUNTRY_CODE,
+  isEmpty,
+  numberPattern,
+} from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
+import AreaOfOperation from "./AreaOfOperation";
 import PanVerifyPopup from "./PanVerifyPopup";
 import { tailwindClass } from "./tailwindClasses";
-import { getBasicFieldsJSON, makePayloadFieldsInJS, showInput } from "./utils";
+import {
+  getBasicFieldsJSON,
+  makePayloadFieldsInJS,
+  showInput,
+  TIN_NUMBER_OBJ,
+} from "./utils";
+
+const InitialOperationObj = {
+  all_states_cities: "",
+  operation_country: "",
+  operation_states: "",
+  operation_cities: "",
+  cityOptions: [],
+};
 
 const BasicInfoForm = ({
   setOrganisationID,
@@ -38,7 +58,14 @@ const BasicInfoForm = ({
   const [gstLength, setGstLength] = useState(1);
   const [panVerifyPopup, setPanVerifyPopup] = useState(false);
   const [verifyData, setVerifyData] = useState({});
+  const [consentCheck, setConsentCheck] = useState(false);
   const [basicResponse, setBasicResponse] = useState({});
+  const [operationData, setOperationData] = useState([
+    { ...InitialOperationObj },
+  ]);
+  const [initialOperationData, setInitialOperationData] = useState([
+    { ...InitialOperationObj },
+  ]);
 
   useEffect(() => {
     getField();
@@ -66,7 +93,7 @@ const BasicInfoForm = ({
 
   const getStates = async (country_id) => {
     const payload = {
-      countryId: country_id || 101,
+      countryId: country_id || INDIAN_COUNTRY_CODE,
     };
     const data = await apiCallPost(URLS.POST_STATE_LISTING, payload, true);
     if (data.data.status === "success") {
@@ -87,25 +114,14 @@ const BasicInfoForm = ({
     }
   };
 
-  const updateObjByGetData = (
-    field,
-    obj,
-    statesOptions,
-    section,
-    citiesOptions
-  ) => {
+  const updateObjByGetData = (field, obj, statesOptions, section) => {
     let apiValue = obj[field.key] || field.value;
     if (section?.addressObj) {
       apiValue = obj?.addresses?.[section.id]?.[field.key] || field.value;
     } else if (section?.gstObject) {
       apiValue = obj?.gst?.[section.id]?.[field.key];
     }
-    let options =
-      field.key === "state_id"
-        ? statesOptions
-        : field.key === "operation_cities"
-        ? citiesOptions
-        : field.options;
+    let options = field.key === "state_id" ? statesOptions : field.options;
     if (field.key === "year_of_incorporation" && obj[field.key]) {
       const year = obj[field.key];
       apiValue = moment(year?.toString()).toDate();
@@ -122,20 +138,18 @@ const BasicInfoForm = ({
           }
         });
         apiValue = newValue;
+      } else if (section?.addressObj) {
+        apiValue = obj?.addresses?.[section?.id]?.[field.key]
+          ? options?.find((d) => d.value == apiValue)
+          : apiValue;
+      } else if (section?.gstObject) {
+        apiValue = obj?.gst?.[section.id]?.[field.key]
+          ? options?.find((d) => d.value == apiValue)
+          : apiValue;
       } else {
-        if (section?.addressObj) {
-          apiValue = obj?.addresses?.[section?.id]?.[field.key]
-            ? options?.find((d) => d.value == apiValue)
-            : apiValue;
-        } else if (section?.gstObject) {
-          apiValue = obj?.gst?.[section.id]?.[field.key]
-            ? options?.find((d) => d.value == apiValue)
-            : apiValue;
-        } else {
-          apiValue = obj[field.key]
-            ? options?.find((d) => d.value == apiValue)
-            : apiValue;
-        }
+        apiValue = obj[field.key]
+          ? options?.find((d) => d.value == apiValue)
+          : apiValue;
       }
     }
     if (field.key === "certificate_of_incorporation_document") {
@@ -148,6 +162,16 @@ const BasicInfoForm = ({
         apiValue = [];
       }
     }
+    if (field.key === "kyc_attachment_1") {
+      if (!obj.kyc_attachment_url_1) {
+        apiValue = [];
+      }
+    }
+    // if (field.key === "kyc_attachment_2") {
+    //   if (!obj.kyc_attachment_url_2) {
+    //     apiValue = [];
+    //   }
+    // }
     if (field.type === "text") {
       if (field.key === "state_id") {
         const match = options?.find((d) => d.value == apiValue);
@@ -177,6 +201,30 @@ const BasicInfoForm = ({
     if (data?.data?.status === "success") {
       const _fieldJSON = JSON.parse(JSON.stringify(fieldJSON));
       const obj = data?.data?.data;
+      setConsentCheck(obj?.consent ? true : false);
+      if (obj?.tin_number) {
+        _fieldJSON[3].fields = [TIN_NUMBER_OBJ];
+      }
+      if (obj?.area_of_operations?.length) {
+        //setting area of operation Data
+        const area_of_operations = [];
+        for (let i = 0; i < obj?.area_of_operations.length; i++) {
+          const element = obj?.area_of_operations[i];
+          if (
+            element?.operation_cities?.value &&
+            element?.operation_states?.value
+          ) {
+            const cityOptions = await getCities(
+              (element?.operation_states || []).map((a) => a.value)
+            );
+            area_of_operations.push({ ...element, cityOptions });
+          } else {
+            area_of_operations.push(element);
+          }
+        }
+        setOperationData(area_of_operations);
+        setInitialOperationData(JSON.parse(JSON.stringify(area_of_operations)));
+      }
       if (obj?.addresses?.length > 1) {
         setAddressLength(obj?.addresses?.length);
         let lastAddressIndex = 1;
@@ -229,13 +277,9 @@ const BasicInfoForm = ({
       if (obj?.addresses?.length > 1) {
         stateOption2 = await getStates(obj?.addresses[1]?.country_id);
       }
-      let citiesOptions = [];
-      if (obj?.operation_states?.length) {
-        citiesOptions = await getCities(obj.operation_states);
-      }
       //4 is index of State || 5 is index of pincode
       for (let i = 0; i < obj?.addresses?.length; i++) {
-        if (obj?.addresses[i]?.country_id === 101) {
+        if (obj?.addresses[i]?.country_id === INDIAN_COUNTRY_CODE) {
           _fieldJSON[i + 1].fields[4].type = "dropdown";
           _fieldJSON[i + 1].fields[5].validation = "pincode";
           delete _fieldJSON[i + 1].fields[5].maxLength;
@@ -256,8 +300,7 @@ const BasicInfoForm = ({
               field,
               obj,
               section.id === 1 ? stateOption2 : statesOptions,
-              section,
-              citiesOptions
+              section
             );
             return updatedObj;
           }),
@@ -290,7 +333,7 @@ const BasicInfoForm = ({
     }
     if (
       ((data?.key === "pin_code" &&
-        _fields[parentIndex].fields[3]?.value?.value === 101) ||
+        _fields[parentIndex].fields[3]?.value?.value === INDIAN_COUNTRY_CODE) ||
         data?.key === "duns_number") &&
       !numberPattern.test(value)
     )
@@ -338,7 +381,7 @@ const BasicInfoForm = ({
     if (selectedObj.key === "country_id") {
       _fields[parentIndex].fields[4].value = "";
       _fields[parentIndex].fields[5].value = "";
-      if (value?.value === 101) {
+      if (value?.value === INDIAN_COUNTRY_CODE) {
         let statesOptions = await getStates(e.value);
         _fields[parentIndex].fields[4].options = statesOptions;
         _fields[parentIndex].fields[4].type = "dropdown";
@@ -349,12 +392,6 @@ const BasicInfoForm = ({
         _fields[parentIndex].fields[5].validation = "alpha";
         _fields[parentIndex].fields[5].maxLength = 30;
       }
-    }
-    if (selectedObj.key === "operation_states") {
-      let citiesOptions = await getCities(e.map((val) => val.value));
-      _fields[parentIndex].fields[selectedInputIndex + 1].options =
-        citiesOptions;
-      _fields[parentIndex].fields[selectedInputIndex + 1].value = "";
     }
     setDisableButton(false);
     setFieldsData(_fields);
@@ -373,10 +410,8 @@ const BasicInfoForm = ({
             ) {
               errorPresent = true;
             }
-          } else {
-            if (checkValidation(field.validation, field.value)) {
-              errorPresent = true;
-            }
+          } else if (checkValidation(field.validation, field.value)) {
+            errorPresent = true;
           }
         }
       });
@@ -385,10 +420,36 @@ const BasicInfoForm = ({
     return errorPresent;
   };
 
+  const makeAreaOfOperationPayload = () => {
+    let _operationData = [...operationData];
+    const _operation = [];
+    _operationData.forEach((data) => {
+      if (data?.operation_country) {
+        _operation.push({
+          all_states_cities: data?.all_states_cities || 0,
+          operation_country: data?.operation_country?.value,
+          operation_states: Array.isArray(data?.operation_states)
+            ? data?.operation_states.map((d) => d.value)
+            : data?.operation_states
+            ? [data?.operation_states]
+            : null,
+          operation_cities: Array.isArray(data?.operation_cities)
+            ? data?.operation_cities.map((d) => d.value)
+            : data?.operation_cities
+            ? [data?.operation_cities]
+            : null,
+        });
+      }
+    });
+    return _operation;
+  };
+
   const saveForm = async () => {
     const error = validateButton("save");
     if (!error) {
       const { payload, formDataPayload } = makePayloadFieldsInJS(fieldsData);
+      payload.area_of_operations = makeAreaOfOperationPayload();
+      payload.consent = consentCheck ? 1 : 0;
       const fileData = await fileCallPost(
         URLS.SAVE_PROFILE_BASIC_INFO_FILE,
         formDataPayload,
@@ -420,6 +481,8 @@ const BasicInfoForm = ({
     const error = validateButton();
     if (!error) {
       const { payload, formDataPayload } = makePayloadFieldsInJS(fieldsData);
+      payload.area_of_operations = makeAreaOfOperationPayload();
+      payload.consent = consentCheck ? 1 : 0;
       const fileData = await fileCallPost(
         URLS.SUBMIT_PROFILE_BASIC_INFO_FILE,
         formDataPayload,
@@ -570,18 +633,22 @@ const BasicInfoForm = ({
       )}
       <div className="min-h-[500px]">
         {(fieldsData || []).map((section, index) => {
-          const classHead = section.normalHeading
+          let classHead = section.normalHeading
             ? "flex justify-between mb-22p text-sm font-normal text-colorDarkGrey"
             : `flex justify-between ${tailwindClass.basicInfoForm_heading} ${
                 section.title.includes("Registered") ||
-                section.title.includes("GST")
+                section.title.includes("GST") ||
+                section.title === "Documents required for KYC of Participant"
                   ? "text-sm text-colorGrey"
                   : "text-colorLightBlack"
               }`;
+          if (section?.guidance_tooltip) {
+            classHead = classHead + " !mb-[14px]";
+          }
           const enableButtons = !submitStatus || editForm;
           return (
             <>
-              <div className={classHead}>
+              <div className={classHead} id={section?.id ? section?.id : ""}>
                 <span>
                   {section.title}
                   {section.tooltip && (
@@ -652,6 +719,23 @@ const BasicInfoForm = ({
                   ""
                 )}
               </div>
+              {section?.guidance_tooltip && (
+                <div className="mb-[14px]">
+                  <span className="mr-[5px]">
+                    <InfoIcon width={18} height={18} />
+                  </span>
+                  <span className="text-sm">
+                    Please refer to the attached{" "}
+                    <a
+                      href="/pdf/guidance_doc_ONDC_NP_uploading_KYC_doc.pdf"
+                      download
+                      className="cursor-pointer text-[#1C75BC]"
+                    >
+                      Guidance document
+                    </a>
+                  </span>
+                </div>
+              )}
               <div
                 className={`${
                   section.className || ""
@@ -670,9 +754,39 @@ const BasicInfoForm = ({
                   );
                 })}
               </div>
+              {index === 0 ? (
+                <AreaOfOperation
+                  enableButtons={enableButtons}
+                  submitStatus={submitStatus}
+                  editForm={editForm}
+                  countriesOptions={fieldsData?.[1]?.fields?.[3]?.options || []}
+                  operationData={operationData}
+                  setOperationData={setOperationData}
+                  InitialOperationObj={InitialOperationObj}
+                  getCities={getCities}
+                  setDisableButton={setDisableButton}
+                />
+              ) : (
+                ""
+              )}
             </>
           );
         })}
+      </div>
+      <div className="form_row my-[24px] relative">
+        <CheckboxInput
+          className={`flex text-sm ${submitStatus && !editForm && "disable"}`}
+          name="consent"
+          disabled={submitStatus ? (editForm ? false : true) : false}
+          label="I authorize ONDC, on behalf of my organization, to share my KYC information with other Network Participants and I certify that the information provided in this KYC section is correct."
+          checked={consentCheck}
+          onChange={() => {
+            setConsentCheck((prv) => !prv);
+            if (disableButton) {
+              setDisableButton(false);
+            }
+          }}
+        />
       </div>
       <div className="text-sm font-normal text-colorDarkGrey mb-1 mt-14p">
         {" "}
@@ -700,9 +814,14 @@ const BasicInfoForm = ({
             className={`button-outline`}
             onClickFunc={() => {
               setFieldsData([]);
+              setOperationData([]);
               setTimeout(() => {
                 setFieldsData(JSON.parse(JSON.stringify(initialData)));
+                setOperationData(
+                  JSON.parse(JSON.stringify(initialOperationData))
+                );
               }, 0);
+              setConsentCheck(basicResponse.consent ? true : false);
               setEditForm(false);
             }}
           />

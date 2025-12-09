@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DetailsListing from "./DetailsListing";
 import OffersListing from "./OffersListing";
 import { tabData } from "./utils";

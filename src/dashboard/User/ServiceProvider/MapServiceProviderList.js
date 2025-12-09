@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import SearchField from "../../../common/FormsFields/SearchField";
@@ -258,6 +258,7 @@ const MapServiceProviderList = () => {
                 <div className="flex w-full md:w-auto min-w-[240px]">
                   <div className="relative z-10 w-full lg:w-18">
                     <DropdownInput
+                      title="Type"
                       placeholder="Type"
                       options={spTypeOption?.spTypes}
                       onChange={(e) => setServiceDropdownValue(e)}
@@ -525,6 +526,7 @@ const MapServiceProviderList = () => {
         <div className="mx-1 flex items-center">
           <div className="relative z-10 w-18">
             <DropdownInput
+              title="Service Provider Type"
               placeholder="Service Provider Type"
               options={spTypeOption?.spTypes}
               onChange={(e) => setServiceDropdownValue(e)}

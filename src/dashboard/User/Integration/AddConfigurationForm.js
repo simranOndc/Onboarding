@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import BouncyLoader from "../../../common/BouncyLoader";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import CloseIcon from "../../../common/icons/CloseIcon";
@@ -43,7 +43,11 @@ const AddConfigurationForm = ({
   // useEffect hook to fetch dropdown data and reset form
   useEffect(() => {
     getDropDownData();
-  }, [createDetails]);
+  }, [
+    createDetails.category_id,
+    createDetails.role_id,
+    createDetails.transaction_type_id,
+  ]);
 
   useEffect(() => {
     // Add class to body to prevent scrolling
@@ -55,11 +59,11 @@ const AddConfigurationForm = ({
 
   const handleChange = (selectedOption, field) => {
     let temp = { ...createDetails, [field]: selectedOption };
-    if (field === "role_id") {
-      temp.category_id = "";
+    if (field === "category_id") {
+      temp.role_id = "";
       temp.transaction_type_id = "";
       temp.api_version_id = "";
-    } else if (field === "category_id") {
+    } else if (field === "role_id") {
       temp.transaction_type_id = "";
       temp.api_version_id = "";
     } else if (field === "transaction_type_id") {
@@ -73,19 +77,21 @@ const AddConfigurationForm = ({
     setIsLoader(true);
     // const details = isEditRoleShow ? editData : createDetails;
     const payload = {
-      role_id: createDetails.role_id.value || null,
-      category_id: createDetails.category_id.value || null,
-      transaction_type_id: createDetails.transaction_type_id.value || null,
-      api_version_id: createDetails.api_version_id.value || null,
+      category_id: createDetails.category_id?.value || null,
+      role_id: createDetails.role_id?.value || null,
+      transaction_type_id: createDetails.transaction_type_id?.value || null,
+      api_version_id: createDetails.api_version_id?.value || null,
     };
 
     // Loader state while fetching data
-    !createDetails.api_version_id.value &&
-    (createDetails.role_id.value ||
-      createDetails.category_id.value ||
-      createDetails.transaction_type_id.value)
-      ? setIsLoader(true)
-      : "";
+    if (
+      !createDetails.api_version_id?.value &&
+      (createDetails.role_id?.value ||
+        createDetails.category_id?.value ||
+        createDetails.transaction_type_id?.value)
+    ) {
+      setIsLoader(true);
+    }
 
     // API call to fetch dropdown data
     const data = await apiCallPost(
@@ -96,60 +102,66 @@ const AddConfigurationForm = ({
     );
     // Handling API response
     if (data.data.status === "success") {
-      const roleValue = await getRoleValue(data?.data?.data["roles"]);
-      setRoleData(roleValue);
       const categoryValue = await getCategoryValue(
         data?.data?.data["categories"]
       );
-      setCategoryData(
-        createDetails.role_id === "" ? [] : categoryValue
-        // categoryValue
-      );
+
+      const roleValue = await getRoleValue(data?.data?.data["roles"]);
+
       const transactionValue = await getTransactionValue(
         data?.data?.data["transaction_types"]
       );
-      setTransactionData(createDetails.role_id === "" ? [] : transactionValue);
 
       const apiVersionValue = await getApiVersionValue(
         data?.data?.data["api_versions"]
       );
 
-      // Auto fill logic if dropdown have single value in TT
+      // Combine all logic for updating createDetails in one place
       let temp = { ...createDetails };
+      let prefilled_category_id = data?.data?.data?.prefilled_category_id;
+      let prefilled_role_id = data?.data?.data?.prefilled_role_id;
       if (
-        createDetails?.category_id &&
-        transactionValue?.length === 1 &&
-        createDetails?.transaction_type_id === ""
+        (prefilled_category_id && !temp.category_id) ||
+        (prefilled_role_id && !temp.role_id)
       ) {
-        temp = {
-          ...createDetails,
-          ["transaction_type_id"]: transactionValue?.[0],
-        };
-        setCreateDetails(temp);
+        const prefillCategory = categoryValue.find(
+          (c) => c.value === prefilled_category_id
+        );
+        const prefillRole = roleValue.find(
+          (r) => r.value === prefilled_role_id
+        );
+        temp.category_id = prefillCategory;
+        temp.role_id = prefillRole || "";
       }
 
-      setApiVersionData(createDetails.role_id === "" ? [] : apiVersionValue);
+      // Auto fill logic if dropdown have single value in TT
+      if (
+        temp?.role_id &&
+        transactionValue?.length === 1 &&
+        temp?.transaction_type_id === ""
+      ) {
+        temp.transaction_type_id = transactionValue?.[0];
+      }
 
       // Auto fill logic if dropdown have single value in API version
-      setTimeout(() => {
-        if (
-          createDetails?.transaction_type_id?.value &&
-          apiVersionValue?.length === 1 &&
-          isEmpty(createDetails?.api_version_id)
-        ) {
-          temp = {
-            ...createDetails,
-            ["api_version_id"]: apiVersionValue?.[0],
-          };
-          setCreateDetails(temp);
-        } else {
-          temp = {
-            ...createDetails,
-            ["api_version_id"]: "",
-          };
-        }
-      }, 1);
+      if (
+        temp?.transaction_type_id?.value &&
+        apiVersionValue?.length === 1 &&
+        isEmpty(temp?.api_version_id)
+      ) {
+        temp.api_version_id = apiVersionValue?.[0];
+      } else if (!temp?.api_version_id) {
+        temp.api_version_id = "";
+      }
+      setCategoryData(categoryValue);
 
+      setRoleData(temp.category_id === "" ? [] : roleValue);
+
+      setTransactionData(temp.role_id === "" ? [] : transactionValue);
+
+      setApiVersionData(temp.role_id === "" ? [] : apiVersionValue);
+
+      setCreateDetails(temp);
       setIsLoader(false);
     } else {
       setIsLoader(false);
@@ -206,11 +218,10 @@ const AddConfigurationForm = ({
   const checkError = () => {
     let isValid;
     if (
-      !createDetails ||
-      !createDetails.api_version_id ||
-      !createDetails.category_id ||
-      !createDetails.role_id ||
-      !createDetails.transaction_type_id
+      !createDetails?.api_version_id?.value ||
+      !createDetails?.category_id?.value ||
+      !createDetails?.role_id?.value ||
+      !createDetails?.transaction_type_id?.value
     ) {
       isValid = true;
     } else {
@@ -246,14 +257,14 @@ const AddConfigurationForm = ({
   };
 
   if (!showAddConfig) {
-    return false;
+    return <></>;
   }
   return (
     <>
       <div className="fixed top-[0] left-[0] m-auto right-[0] bottom-[0] z-[9999] max-w-[100%] w-[978px] h-[500px] md:h-[330px] rounded-[20px] block p-1 border border-solid border-colorLightGrey shadow-grey bg-colorWhite">
         <div className="flex justify-between">
           <div className="font-bold text-[24px] text-colorLightBlack mb-[12px]">
-            Add configuration
+            Add Business Profile
           </div>
           <div className="cursor-pointer" onClick={() => closeModal()}>
             <CloseIcon />
@@ -268,23 +279,7 @@ const AddConfigurationForm = ({
         )}
         <div className="grid gap-x-24p grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3">
           <DropdownInput
-            name="role"
-            placeholder="Role"
-            value={createDetails.role_id}
-            required
-            options={roleData}
-            className={`employeeDropdown ${
-              (roleData || []).length < 1 ? "disable" : ""
-            }`}
-            onChange={(selectedOption) =>
-              handleChange(selectedOption, "role_id")
-            }
-            validationType="dropDown"
-            error={error}
-            errorMessage="Please select a value for Role."
-          />
-
-          <DropdownInput
+            title="Domain"
             name="category"
             placeholder="Domain"
             required
@@ -302,6 +297,25 @@ const AddConfigurationForm = ({
           />
 
           <DropdownInput
+            title="Role"
+            name="role"
+            placeholder="Role"
+            value={createDetails.role_id}
+            required
+            options={roleData}
+            className={`employeeDropdown ${
+              (roleData || []).length < 1 ? "disable" : ""
+            }`}
+            onChange={(selectedOption) =>
+              handleChange(selectedOption, "role_id")
+            }
+            validationType="dropDown"
+            error={error}
+            errorMessage="Please select a value for Role."
+          />
+
+          <DropdownInput
+            title="Transaction Type"
             name="transaction_type"
             placeholder="Transaction type"
             required
@@ -318,6 +332,7 @@ const AddConfigurationForm = ({
             errorMessage="Please select a value for Transaction Type."
           />
           <DropdownInput
+            title="API Version"
             name="api_version"
             placeholder="API Version"
             required
@@ -346,11 +361,10 @@ const AddConfigurationForm = ({
           <SubmitBtn
             type="button"
             className={
-              (!createDetails ||
-                !createDetails.api_version_id ||
-                !createDetails.transaction_type_id ||
-                !createDetails.category_id ||
-                !createDetails.role_id ||
+              (!createDetails?.api_version_id ||
+                !createDetails?.transaction_type_id ||
+                !createDetails?.category_id ||
+                !createDetails?.role_id ||
                 isAdd) &&
               "disable"
             }

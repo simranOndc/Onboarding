@@ -1,15 +1,16 @@
-import React, { useState } from "react";
-import RoleSpecific from "./RoleSpecific";
-import ConfigDetails from "./Configuration Details/index";
-import BasicInfoDetails from "./BasicInfoDetails";
-import { tabData } from "./utility";
-import NetworkRegistry from "./NetworkRegistry/Index";
+import moment from "moment";
+import { useState } from "react";
+import NBBLIntegration from "../../../common/NBBL";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
-import moment from "moment";
 import SuspendPopup from "../ManageInteration/ManageNpProfile/SuspendPopup";
 import AuthorisedSignatoryTabs from "./AuthorisedSignatoryTabs";
+import BasicInfoDetails from "./BasicInfoDetails";
+import ConfigDetails from "./Configuration Details/index";
+import NetworkRegistry from "./NetworkRegistry/Index";
+import RoleSpecific from "./RoleSpecific";
+import { tabData } from "./utility";
 
 const Tabs = ({
   profileDetails,
@@ -134,13 +135,24 @@ const Tabs = ({
         </div>
         <div
           className={`panel-2 tab-content ${
-            selectedTab === "Authorised Signatory" ? "active" : ""
+            selectedTab === "NP Agreement" ? "active" : ""
           }`}
         >
           <AuthorisedSignatoryTabs selectedData={selectedData} />
         </div>
         <div
           className={`panel-3 tab-content ${
+            selectedTab === "NBBL Integration Details" ? "active" : ""
+          }`}
+        >
+          {/* NNBL common component calling with admin prop as true with all APIs */}
+          <NBBLIntegration
+            admin={true}
+            orgId={selectedData?.organisation_details?.organisation_id}
+          />
+        </div>
+        <div
+          className={`panel-4 tab-content ${
             selectedTab === "Role Specific Information" ? "active" : ""
           }`}
         >
@@ -151,7 +163,7 @@ const Tabs = ({
         </div>
         <div
           className={`panel-4 tab-content ${
-            selectedTab === "Configuration Details" ? "active" : ""
+            selectedTab === "Business Profile Info" ? "active" : ""
           }`}
         >
           <ConfigDetails selectedData={selectedData} />

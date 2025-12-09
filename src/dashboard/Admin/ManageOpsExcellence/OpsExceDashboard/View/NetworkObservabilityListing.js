@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import GetStreakColor from "../../../../../common/StreakColor";
 import NOTable from "../../../../../common/ViewPopupNO";
 import CommonPopup from "../../../../../common/popup";

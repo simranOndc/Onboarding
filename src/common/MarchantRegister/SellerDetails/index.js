@@ -1,8 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import { apiCallPost } from "../../../utils/api";
-import { emailPattern, isEmpty, isValidMob } from "../../../utils/common";
+import {
+  emailPattern,
+  INDIAN_MOBILE_CODE,
+  isEmpty,
+  isValidMob,
+} from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 import CanvasCaptcha from "../../Captcha";
 import CheckboxInput from "../../FormsFields/CheckboxInput/CheckboxInput";
@@ -261,7 +266,7 @@ const SellerDetails = () => {
         first_name: sellerDetails?.first_name?.trim(),
         last_name: sellerDetails?.last_name?.trim(),
         email: sellerDetails?.mail?.trim() || "",
-        mobile_country_code: "+91",
+        mobile_country_code: String(INDIAN_MOBILE_CODE),
         mobile: sellerDetails?.mobile,
         organisation_name: sellerDetails?.organization_name,
         categories: sellerDetails?.domain_sell,
@@ -366,12 +371,12 @@ const SellerDetails = () => {
                 )}
             </div>
             <div className="relative mobileField">
-              <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
+              <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[92px]">
                 <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
                   <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-                    IND
+                    IN
                   </span>
-                  +91
+                  {INDIAN_MOBILE_CODE}
                   {/* <DropDownIcon /> */}
                 </li>
               </ul>
@@ -391,7 +396,7 @@ const SellerDetails = () => {
                 }}
                 errorMessage="Please enter valid mobile"
                 disable={isContinue}
-                className="padding-right-9 mobileNoInput"
+                className="padding-right-9 mobileNoInput !pl-[103px]"
                 required={true}
               />
               {vefData.mobileBtn ? (
@@ -495,6 +500,7 @@ const SellerDetails = () => {
               </div>
               <div className="relative">
                 <DropdownInput
+                  title="Where are you located (State)"
                   value={sellerDetails?.states}
                   onChange={(e) => handleChange("states", e)}
                   options={merchantMeta?.states || []}
@@ -510,6 +516,7 @@ const SellerDetails = () => {
               </div>
               <div className="relative">
                 <DropdownInput
+                  title="Where are you located (City)"
                   value={sellerDetails?.cities}
                   onChange={(e) => handleChange("cities", e)}
                   options={merchantMeta?.cities || []}
@@ -525,6 +532,7 @@ const SellerDetails = () => {
               </div>
               <div className="relative">
                 <DropdownInput
+                  title="Type of Seller"
                   value={sellerDetails?.type_seller}
                   onChange={(e) => handleChange("type_seller", e)}
                   options={merchantMeta?.sellerType || []}
@@ -564,11 +572,14 @@ const SellerDetails = () => {
             />
           </div>
           <div className={`${tailwindClass.signup_footer}`}>
-            If you have any query contact us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org"
-              label="portal-support@ondc.org"
-            />
+            If you have any query, please{" "}
+            <Link
+              to="/guest-support-request"
+              className="font-bold text-[#00aeef]"
+            >
+              click here
+            </Link>
+            &nbsp;to request support.
           </div>
         </div>
       </div>

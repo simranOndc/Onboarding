@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import swal from "sweetalert";
 import { ToastSucessMsg } from "../../../../common/ToastMessages";
 import BackIcon from "../../../../common/icons/BackIcon";

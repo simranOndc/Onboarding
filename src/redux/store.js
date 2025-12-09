@@ -5,13 +5,18 @@ import { encryptTransform } from "redux-persist-transform-encrypt";
 import persistStore from "redux-persist/es/persistStore";
 import storage from "redux-persist/lib/storage";
 import actionCenterSlice from "./actionCenter/actionCenterSlice";
+import checkNowPayloadSlice from "./actionCenter/checkNowPayloadSlice";
+import checkNowSlice from "./actionCenter/checkNowSlice";
+import countSlice from "./actionCenter/countSlice";
+import issuesSlice from "./issues/issuesSlice";
+import kycSlice from "./kyc/kycSlice";
 import loginSlice from "./login/loginSlice";
 import miscSlice from "./misc";
 import refreshHeaderSlice from "./refreshHeader/refreshHeaderSlice";
+import signUpDetailsSlice from "./signUpDetails/signUpDetailsSlice";
 import userSlice from "./userDetails/userSlice";
-import countSlice from "./actionCenter/countSlice";
-import checkNowSlice from "./actionCenter/checkNowSlice";
-import checkNowPayloadSlice from "./actionCenter/checkNowPayloadSlice";
+import filterSearchSlice from "./filterSearchPayload/filterSearchSlice";
+import selectOrganisationSlice from "./selectOrganisation/selectOrganisationSlice";
 
 const ENABLE_REDUX_DEV_TOOLS =
   process.env.REACT_APP_ENABLE_REDUX_DEV_TOOLS === "YES";
@@ -32,6 +37,11 @@ const reducers = combineReducers({
   countSlice: countSlice,
   checkNowSlice: checkNowSlice,
   checkNowPayloadSlice: checkNowPayloadSlice,
+  issuesSlice: issuesSlice,
+  kycSlice: kycSlice,
+  signUpDetailsSlice: signUpDetailsSlice,
+  filterSearchSlice: filterSearchSlice,
+  selectOrganisationSlice: selectOrganisationSlice,
 });
 
 const persistConfig = {
@@ -39,6 +49,7 @@ const persistConfig = {
   storage: storage,
   timeout: null,
   transforms: [encryptor],
+  blacklist: ["filterSearchSlice"], // Exclude filterSearchSlice from persistence
 };
 
 const persistedReducer = persistReducer(persistConfig, reducers);

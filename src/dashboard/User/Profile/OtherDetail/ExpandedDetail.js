@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
@@ -178,6 +178,7 @@ const ExpandedDetail = ({
       return (
         <div className="flex w-full">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {
@@ -310,28 +311,25 @@ const ExpandedDetail = ({
               index
             ].response.response_options = getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.inputs[parentIndex].responses[
-                index
-              ].response.response_options = {
-                file: value,
-                uploaded_path: value,
-                name: value?.name,
-                size: value?.size,
-                filetype: "",
-              };
-            } else {
-              item.inputs[parentIndex].responses[
-                index
-              ].response.response_options = {};
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.inputs[parentIndex].responses[
+              index
+            ].response.response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
             item.inputs[parentIndex].responses[
               index
-            ].response.response_options = [value];
+            ].response.response_options = {};
           }
+        } else {
+          item.inputs[parentIndex].responses[index].response.response_options =
+            [value];
         }
       }
     });

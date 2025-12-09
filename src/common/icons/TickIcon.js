@@ -1,5 +1,3 @@
-import React from 'react'
-
 const TickIcon = () => {
   return (
     <svg width="16" height="14" viewBox="0 0 16 14" fill="none">

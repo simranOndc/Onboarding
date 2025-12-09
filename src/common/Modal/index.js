@@ -1,5 +1,3 @@
-import React from "react";
-
 const Modal = ({ isShowModal, children, setShowModal, title }) => {
   return (
     <div

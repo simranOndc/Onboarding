@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link, useLocation } from "react-router-dom";
 import AnnouchmentIcon from "../../../common/icons/AnnouchmentIcon";
@@ -22,7 +22,7 @@ const LeftSide = () => {
   const [whatNewItem, setWhatNewItem] = useState();
 
   const location = useLocation(); // Hook to get the current route
-  const userData = useSelector((state) => state.userDetails.user); // Getting user data from Redux store
+  const userData = useSelector((state) => state?.userDetails?.user) || {}; // Getting user data from Redux store
 
   // useEffect hook to fetch data when the component mounts
   useEffect(() => {
@@ -90,7 +90,7 @@ const LeftSide = () => {
     setOpenPopUp(true);
   };
   return (
-    <>
+    <div className="left-side-container">
       {/* what new section */}
       <div className="rounded-[20px] px-12p lg:px-1 border border-solid border-colorLightGrey shadow-grey bg-colorWhite mb-24p ">
         <div
@@ -271,7 +271,7 @@ const LeftSide = () => {
           })}
         </CommonPopup>
       )}
-    </>
+    </div>
   );
 };
 

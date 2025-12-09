@@ -1,4 +1,5 @@
-import React, { useEffect } from "react";
+import moment from "moment";
+import { useEffect } from "react";
 import CloseIcon from "../../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../../common/submitBtn";
 import { getStagingColor } from "../../../../../utils/common";
@@ -49,57 +50,65 @@ const ViewEnvAccessRequest = ({
           <div className="px-24p pt-4p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight">
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Name of Entity
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.organisation_name}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Role
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.role_name}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Domain
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.category_name}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Transaction Type
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.transaction_type}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Api
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.api_version}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Environment
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.stage_text}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                  Request Type
+                </span>
+                <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  {selectEnvAccessData?.env_request_type_text}
+                </span>
+              </div>
+              <div className="border border-colorGreyLight border-x-0 border-t-0">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Registery Domain
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.domain_types?.map((item, index) => {
                     return (
@@ -112,73 +121,73 @@ const ViewEnvAccessRequest = ({
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Subscriber Id
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.subscriber_id}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Subscriber Url
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.subscriber_url}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   TSP
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.tsp_organisation_name}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Status
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.status_text}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Raised On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.created_at}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Remark
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.remarks}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Updated On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
-                  {selectEnvAccessData?.updated_at}
+                  {moment(selectEnvAccessData?.updated_at).format("DD/MM/YYYY")}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Updated By
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData?.updated_by}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Entity SPOC email Address
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectEnvAccessData.organisation_spoc_email}
                 </span>

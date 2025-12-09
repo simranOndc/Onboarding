@@ -18,7 +18,18 @@ export const DropdownOption = styled.div`
   &.ondcDropdown.mb-0 {
     margin-bottom: 0;
   }
+  .highlight-dropdown__control {
+    border: 2px solid #00aeff !important;
+    background-color: rgb(0 174 239 / 0.1);
+  }
 
+  .lable-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    display: block;
+    max-width: 446px;
+  }
   label {
     font-size: 14px;
     line-height: 20px;
@@ -32,10 +43,8 @@ export const DropdownOption = styled.div`
     background-color: #ffffff;
     pointer-events: none;
     z-index: 10;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    align-items: center;
     max-width: calc(100% - 50px);
-    white-space: nowrap;
   }
 
   .ondc-required {
@@ -109,6 +118,7 @@ export const DropdownOption = styled.div`
     }
     #react-select-2-listbox {
       z-index: 9;
+      overflow: auto;
     }
     .dropdown-h-52 {
       div[class*="control"] {

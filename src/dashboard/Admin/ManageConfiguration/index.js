@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import SearchField from "../../../common/FormsFields/SearchField";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import Breadcrum from "../../../common/breadCrum";
@@ -416,10 +416,9 @@ const ManageConfiguration = () => {
                 </div>
                 <div
                   onClick={() => setFilterPopup(!filterPopup)}
-                  className="rounded-[4px] border border-colorDarkGrey/20 min-w-[40px] md:min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
+                  className="rounded-[4px] border border-colorDarkGrey/20 min-w-[40px] flex justify-between items-center px-8p text-sm cursor-pointer h-36p"
                 >
                   <FilterIcon />
-                  <span className=" hidden md:inline-flex">Filter</span>
                   {filterCount > 0 && (
                     <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                       {filterCount}

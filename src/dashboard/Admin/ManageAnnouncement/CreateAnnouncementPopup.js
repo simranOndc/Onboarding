@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
@@ -188,6 +188,7 @@ const CreateRequirementPopup = ({
               onChange={(e) => changeHandler("description", e.target.value)}
             />
             <DropdownInput
+              title="User Type"
               name="user_types"
               placeholder="User Type"
               value={announcementData.user_types}
@@ -200,6 +201,7 @@ const CreateRequirementPopup = ({
               errorMessage="Please select User Type"
             />
             <DropdownInput
+              title="Resource Link"
               name="resource"
               placeholder="Resource Link"
               value={announcementData?.resource}
@@ -212,6 +214,7 @@ const CreateRequirementPopup = ({
             {announcementData?.user_types?.value === "0" ? (
               <>
                 <DropdownInput
+                  title="Role"
                   name="role"
                   placeholder="Role"
                   value={announcementData?.role_id}
@@ -233,6 +236,7 @@ const CreateRequirementPopup = ({
                 </div>
                 <div className="flex w-full sm:grid sm:grid-cols-2 sm:gap-x-12p">
                   <DropdownInput
+                    title="Transaction Type"
                     name="transaction_type_id"
                     placeholder="Transaction Type"
                     value={announcementData?.transaction_type_id}
@@ -243,6 +247,7 @@ const CreateRequirementPopup = ({
                     onMenuClose={true}
                   />
                   <DropdownInput
+                    title="API Version"
                     name="api_version_id"
                     placeholder="API Versions"
                     value={announcementData?.api_version_id}
@@ -319,6 +324,7 @@ const CreateRequirementPopup = ({
                   )}
               </div>
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={announcementData.status}

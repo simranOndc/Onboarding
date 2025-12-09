@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { checkValidation, excludeSybmbols } from "../../../utils/common";
 import EyeCross from "../../icons/EyeCross";
 import EyeShow from "../../icons/EyeShow";
@@ -9,6 +9,7 @@ const TextInput = ({
   title = "",
   type, //input type (text, number etc)
   label, //text display on screen
+  hideShowIcon = false, // show hide icon for password
   name, // input attribute name
   placeholder,
   value,
@@ -30,6 +31,9 @@ const TextInput = ({
   verified = false,
   verifySubmit = () => {},
   disableVerify = false,
+  SHOW_PLACEHOLDER = true,
+  autoComplete = true,
+  allowSpecialCharacters = false, // Allow special characters in input
 }) => {
   // State variables for managing form data and error handling
   const [inputType, setInputType] = useState(type || "text");
@@ -76,7 +80,13 @@ const TextInput = ({
   // Function to handle user input
   const onInputChange = (e) => {
     if (disable) return;
-    if (!isSymbolPresent(e.target.value) || type === "password") {
+    if (
+      allowSpecialCharacters ||
+      type === "password" ||
+      name === "public_key"
+    ) {
+      onChange(e);
+    } else if (!isSymbolPresent(e.target.value)) {
       onChange(e);
     }
   };
@@ -92,81 +102,108 @@ const TextInput = ({
     return symbolPresent;
   };
   return (
-    <InputBox
-      title={title}
-      className={`${className} ${error && validationError && "ondc-error"} ${
-        disable ? "disabled" : ""
-      }`}
-    >
-      <div className="relative" onBlur={leavePasswordArea}>
-        <input
-          name={name || ""}
-          type={inputType}
-          placeholder={placeholder || " "}
-          value={value}
-          onChange={onInputChange}
-          autoComplete="off"
-          maxLength={maxLength}
-          onBlur={() => {
-            onBlur();
-            setError(checkValidation(validationType, value, generatedCaptcha));
-          }}
-          onKeyDown={onKeyDown}
-          onFocus={onFocus}
-          {...(field ? { ...register(field) } : "")}
-          disabled={disable ? "disabled" : ""}
-        />
-        {label && (
-          <label htmlFor="name" className="font-[400]">
-            {label}
-            {required ? <sup className="ondc-required"> *</sup> : ""}
-          </label>
-        )}
-        {type === "password" && value ? (
-          <div
-            onMouseDown={togglePassword}
-            onMouseUp={togglePassword}
-            onTouchStart={togglePassword}
-            onTouchEnd={togglePassword}
-          >
-            {inputType === "password" ? (
-              <span className="cursor-pointer absolute right-10p top-16p">
-                <EyeCross />
-              </span>
-            ) : (
-              <span className="cursor-pointer absolute right-14p top-[11px]">
-                <EyeShow />
-              </span>
-            )}
-          </div>
-        ) : (
-          ""
-        )}
-        {showVerifyBtn ? (
-          <div
-            className={`absolute right-14p top-[12px] capitalize text-xs font-bold ${
-              disableVerify || error || validationError ? "disable" : ""
-            }`}
-            onClick={!verified && verifySubmit}
-          >
-            {verified ? (
-              <span className="cursor-default flex items-center gap-4p  text-[#317021]">
-                Verified <TickIcon />
-              </span>
-            ) : (
-              <span className="cursor-pointer text-colorDarkBlue">Verify</span>
-            )}
-          </div>
-        ) : (
-          ""
-        )}
+    <>
+      <div
+        className={`font-[400] top-label  ${
+          !SHOW_PLACEHOLDER ? "block md:hidden" : "hidden"
+        }`}
+      >
+        {label}
+        {required ? <sup className="ondc-required text-[#e12e2e]"> *</sup> : ""}
       </div>
-      {error && validationError && (
-        <div className="text-errorColor ondc-error-msg">
-          {errorMessage || `Please enter valid info`}
+      <InputBox
+        title={title}
+        className={`${className} ${error && validationError && "ondc-error"} ${
+          disable ? "disabled" : ""
+        }`}
+      >
+        <div title={label} className="relative" onBlur={leavePasswordArea}>
+          <input
+            name={name || ""}
+            type={inputType}
+            placeholder={placeholder || " "}
+            value={value}
+            onChange={onInputChange}
+            autoComplete={
+              inputType === "password" && autoComplete === false
+                ? "new-password"
+                : "off"
+            }
+            maxLength={maxLength}
+            onBlur={() => {
+              onBlur();
+              setError(
+                checkValidation(validationType, value, generatedCaptcha)
+              );
+            }}
+            onKeyDown={onKeyDown}
+            onFocus={onFocus}
+            {...(field ? { ...register(field) } : "")}
+            disabled={disable ? "disabled" : ""}
+          />
+          {label && (
+            <label
+              htmlFor="name"
+              className={`font-[400] flex ${
+                SHOW_PLACEHOLDER ? "" : "hidden md:flex"
+              }`}
+            >
+              <span className="lable-text"> {label}</span>
+              {required ? (
+                <sup className="ondc-required text-[#e12e2e]"> *</sup>
+              ) : (
+                ""
+              )}
+            </label>
+          )}
+          {hideShowIcon === false && type === "password" && value ? (
+            <div
+              onMouseDown={togglePassword}
+              onMouseUp={togglePassword}
+              onTouchStart={togglePassword}
+              onTouchEnd={togglePassword}
+            >
+              {inputType === "password" ? (
+                <span className="cursor-pointer absolute right-10p top-16p">
+                  <EyeCross />
+                </span>
+              ) : (
+                <span className="cursor-pointer absolute right-14p top-[11px]">
+                  <EyeShow />
+                </span>
+              )}
+            </div>
+          ) : (
+            ""
+          )}
+          {showVerifyBtn ? (
+            <div
+              className={`absolute right-14p top-[12px] capitalize text-xs font-bold ${
+                disableVerify || error || validationError ? "disable" : ""
+              }`}
+              onClick={!verified && verifySubmit}
+            >
+              {verified ? (
+                <span className="cursor-default flex items-center gap-4p  text-[#317021]">
+                  Verified <TickIcon />
+                </span>
+              ) : (
+                <span className="cursor-pointer text-colorDarkBlue">
+                  Verify
+                </span>
+              )}
+            </div>
+          ) : (
+            ""
+          )}
         </div>
-      )}
-    </InputBox>
+        {error && validationError && (
+          <div className="text-errorColor ondc-error-msg">
+            {errorMessage || `Please enter valid info`}
+          </div>
+        )}
+      </InputBox>
+    </>
   );
 };
 

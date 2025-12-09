@@ -5,8 +5,8 @@ import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
-import { URLS } from "../../../utils/endpoints";
 import { validSeqNum } from "../../../utils/common";
+import { URLS } from "../../../utils/endpoints";
 
 const CreateRole = ({
   setIsOpenCreateRole,
@@ -131,6 +131,7 @@ const CreateRole = ({
                 required={true}
               />
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={createRoleData.status}

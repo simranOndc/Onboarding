@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import BackArrowIcon from "../../../../common/icons/BackArrowIcon";
 import { ConfigCompBox } from "./styled";
@@ -206,6 +206,7 @@ const ConfigurationCompliance = () => {
             <div className="flex flex-wrap items-center gap-[6px]">
               <div className="relative custom-select">
                 <DropdownInput
+                  title="Status:"
                   name="filterDropdown"
                   placeholder="Status:"
                   value={selectedStatus}

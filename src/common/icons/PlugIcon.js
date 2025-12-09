@@ -1,5 +1,3 @@
-import React from "react";
-
 const PlugIcon = (props) => {
   return (
     <svg

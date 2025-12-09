@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext } from "react";
 import SearchField from "../../../common/FormsFields/SearchField";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import Breadcrum from "../../../common/breadCrum";
@@ -209,16 +209,12 @@ const DemoRequest = () => {
           }
 
           return (
-            <>
-              <div
-                className={`cursor-pointer ml-4p ${
-                  disableMoreIcon && "disable"
-                }`}
-                onClick={(e) => handleMoreItem(e, singleItem)}
-              >
-                <MoreIcon />
-              </div>
-            </>
+            <div
+              className={`cursor-pointer ml-4p ${disableMoreIcon && "disable"}`}
+              onClick={(e) => handleMoreItem(e, singleItem)}
+            >
+              <MoreIcon />
+            </div>
           );
         },
       });

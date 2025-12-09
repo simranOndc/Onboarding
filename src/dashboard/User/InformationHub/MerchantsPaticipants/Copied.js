@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import CloneIcon from "../../../../common/icons/CloneIcon";
 
 export const Copied = ({ copiedData }) => {

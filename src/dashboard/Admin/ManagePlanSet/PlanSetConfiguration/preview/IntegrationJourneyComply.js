@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../../common/FormsFields/DropdownInput";
 import { apiCallPost } from "../../../../../utils/api";
 import { URLS } from "../../../../../utils/endpoints";
@@ -169,6 +169,7 @@ const IntegrationJourneyComply = ({ selectedUser }) => {
           {selectedTab?.label !== "Summary" && (
             <div className="relative custom-select">
               <DropdownInput
+                title="View by:"
                 name="filterDropdown"
                 placeholder="View by:"
                 value={selectedStage}

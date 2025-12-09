@@ -1,4 +1,4 @@
-import { React, useEffect, useState } from "react";
+import { React, useEffect, useState, useMemo } from "react";
 import { useSelector } from "react-redux";
 import { useLocation } from "react-router-dom";
 import { getCookie } from "../../common/CookieUtil";
@@ -11,7 +11,7 @@ const AccessState = (props) => {
   const [meData, setMeData] = useState(""); // State for storing user details
   const [accessPermissions, setAccessPermissions] = useState({}); //  State for storing user permissions
   const isLogin = useSelector((state) => state?.isLogin?.isLogin); // Selector for checking user login status
-  const userDetail = useSelector((state) => state?.userDetails?.user); // Selector for getting user details
+  const userDetail = useSelector((state) => state?.userDetails?.user) || {}; // Selector for getting user details
 
   const access_token = getCookie("token"); // Get access token from cookie
   // Function to get user permissions from API
@@ -64,16 +64,19 @@ const AccessState = (props) => {
     setMeData("");
   };
 
+  const contextValue = useMemo(
+    () => ({
+      accessPermissions,
+      getPermissions,
+      meData,
+      getAdminPermission,
+      resetData,
+    }),
+    [accessPermissions, getPermissions, meData, getAdminPermission, resetData]
+  );
+
   return (
-    <PermissionContext.Provider
-      value={{
-        accessPermissions,
-        getPermissions,
-        meData,
-        getAdminPermission,
-        resetData,
-      }}
-    >
+    <PermissionContext.Provider value={contextValue}>
       {props.children}
     </PermissionContext.Provider>
   );

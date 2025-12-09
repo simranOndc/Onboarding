@@ -1,11 +1,11 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
-import { URLS } from "../../../utils/endpoints";
 import { validSeqNum } from "../../../utils/common";
+import { URLS } from "../../../utils/endpoints";
 
 const TransactionType = ({
   setIsOpenCreateRole,
@@ -126,6 +126,7 @@ const TransactionType = ({
                 }
               />
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={createRoleData.status}

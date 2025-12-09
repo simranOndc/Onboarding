@@ -1,5 +1,4 @@
 import moment from "moment";
-import React from "react";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
@@ -7,6 +6,7 @@ import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
 import NestedDropdownInput from "../../../common/FormsFields/NestedDropdownInput";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import { apiCallPost } from "../../../utils/api";
+import { INDIAN_COUNTRY_CODE } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 
 export const getBasicFieldsJSON = async () => {
@@ -15,12 +15,7 @@ export const getBasicFieldsJSON = async () => {
     {},
     true
   );
-  const operationState = await apiCallPost(
-    URLS.POST_STATE_LISTING,
-    { countryId: 101 },
-    true
-  );
-  const operationStateData = operationState.data.data || [];
+
   let data = Basic_dropdown_response.data.data;
   return [
     {
@@ -80,7 +75,7 @@ export const getBasicFieldsJSON = async () => {
           value: "",
           errorMessage: "Please select valid Turnover of Organization",
           options: data?.turnover_of_organisation || [],
-          required: true,
+          required: false,
         },
         {
           name: "Nature of Organization",
@@ -90,7 +85,7 @@ export const getBasicFieldsJSON = async () => {
           value: "",
           errorMessage: "Please select valid Nature of Organization",
           options: data?.nature_of_organisation || [],
-          required: true,
+          required: false,
         },
         {
           name: "Sector of Organization",
@@ -100,7 +95,7 @@ export const getBasicFieldsJSON = async () => {
           value: "",
           errorMessage: "Please select valid Sector of Organization",
           options: data?.sector_of_organisation || [],
-          required: true,
+          required: false,
         },
         {
           name: "Status of product/application",
@@ -110,37 +105,6 @@ export const getBasicFieldsJSON = async () => {
           value: "",
           errorMessage: "Please select valid status",
           options: data?.status_of_product || [],
-          required: true,
-        },
-        {
-          name: "All States/Cities",
-          type: "checkbox",
-          validation: "",
-          key: "all_states_cities",
-          value: "",
-          errorMessage: "Please select valid All States/Cities",
-          required: false,
-        },
-        {
-          name: "Area of Operations (States)",
-          type: "dropdown",
-          validation: "",
-          key: "operation_states",
-          value: "",
-          multiSelect: true,
-          errorMessage: "Please select valid state",
-          options: operationStateData || [],
-          required: false,
-        },
-        {
-          name: "Area of Operations (Cities)",
-          type: "dropdown",
-          validation: "",
-          key: "operation_cities",
-          value: "",
-          multiSelect: true,
-          errorMessage: "Please select valid city",
-          options: [],
           required: false,
         },
         {
@@ -201,7 +165,7 @@ export const getBasicFieldsJSON = async () => {
           validation: "",
           key: "country_id",
           value: {
-            value: 101,
+            value: INDIAN_COUNTRY_CODE,
             label: "India",
           },
           errorMessage: "Please select valid country",
@@ -263,7 +227,8 @@ export const getBasicFieldsJSON = async () => {
       ],
     },
     {
-      title: "Other Details",
+      title: "KYC Details",
+      id: "kyc-section",
       className: "",
       tooltip:
         "Kindly provide the valid PAN Id and name as per PAN Id before initiating PAN Verification.",
@@ -416,7 +381,59 @@ export const getBasicFieldsJSON = async () => {
         },
       ],
     },
+    {
+      title: "Documents required for KYC of Participant",
+      className: "upload-cin-section items-end",
+      normalHeading: false,
+      guidance_tooltip: true,
+      fields: [
+        {
+          name: "",
+          type: "file",
+          validation: "",
+          key: "kyc_attachment_1",
+          value: "",
+          errorMessage: "Please select",
+          required: false,
+          accept: "application/pdf",
+          formatCriteria: "PDF, Max size 20 MB",
+          maxSize: 20971520,
+          className: "sm:mb-0 mb-[24px]",
+          defaultIcon: true,
+          showHeading: true,
+          showOnlyLabel: true,
+        },
+        // {
+        //   name: "KYC Attachment 2",
+        //   type: "file",
+        //   validation: "",
+        //   key: "kyc_attachment_2",
+        //   value: "",
+        //   errorMessage: "Please select",
+        //   required: false,
+        //   accept: "application/pdf",
+        //   formatCriteria: "PDF, Max size 20 MB",
+        //   maxSize: 20971520,
+        //   className: "sm:mb-0 mb-[24px]",
+        //   defaultIcon: true,
+        //   showHeading: true,
+        //   showOnlyLabel: true,
+        // },
+      ],
+    },
   ];
+};
+
+export const TIN_NUMBER_OBJ = {
+  name: "TIN",
+  type: "text",
+  validation: "alphaWithSpace",
+  key: "tin_number",
+  value: "",
+  errorMessage: "Please enter valid TIN Number",
+  required: true,
+  maxLength: 50,
+  verified: false,
 };
 const isUpper = ["gst_number", "pan_number"];
 export const showInput = (
@@ -450,6 +467,7 @@ export const showInput = (
     ) : (
       <div className="relative">
         <DropdownInput
+          title={data.name}
           value={data.value}
           onChange={(e) => handleChange(e, index, i, data)}
           options={data.options}
@@ -477,6 +495,7 @@ export const showInput = (
         maxSize={data.maxSize || ""}
         className={data.className || ""}
         showHeading={data.showHeading}
+        showOnlyLabel={data.showOnlyLabel}
       />
     );
   } else if (data.type === "date") {

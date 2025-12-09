@@ -1,5 +1,3 @@
-import React from "react";
-
 import { Link, useLocation } from "react-router-dom";
 import Breadcrum from "../../../../../common/breadCrum";
 import BackIcon from "../../../../../common/icons/BackIcon";

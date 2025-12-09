@@ -1,4 +1,3 @@
-import React from "react";
 import DefaultImage from "../../../../common/icons/DefaultImage";
 import { getStagingColor } from "../../../../utils/common";
 

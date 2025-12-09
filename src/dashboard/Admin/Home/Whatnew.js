@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AttachmentIcon from "../../../common/icons/AttachmentIcon";
 import DownloadIcons from "../../../common/icons/DownloadIcons";

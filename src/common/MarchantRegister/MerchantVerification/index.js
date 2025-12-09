@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import { apiCallPost } from "../../../utils/api";
-import { isValidMob } from "../../../utils/common";
+import { INDIAN_MOBILE_CODE, isValidMob } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 import CanvasCaptcha from "../../Captcha";
 import TextInput from "../../FormsFields/TextInput/TextInput";
@@ -206,13 +206,12 @@ const MerchantVerification = () => {
               </p>
 
               <div className="form_row relative mobileField">
-                <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[117px]">
+                <ul className="border border-colorGrey flex justify-between align-middle absolute left-0 mr-0 md:mr-12p py-[9px] px-8p lg:px-12p border-colorGrey/20 rounded min-w-[80px] lg:min-w-[92px]">
                   <li className="flex justify-around items-center w-full pr-0 lg:pr-[12px]">
                     <span className="md:text-base text-colorDarkBlue font-bold text-xs">
-                      IND
+                      IN
                     </span>
-                    +91
-                    {/* <DropDownIcon /> */}
+                    {INDIAN_MOBILE_CODE}
                   </li>
                 </ul>
                 <TextInput
@@ -230,14 +229,13 @@ const MerchantVerification = () => {
                     }
                   }}
                   errorMessage="Please enter valid mobile"
-                  className="padding-right-9 mobileNoInput"
+                  className="padding-right-9 mobileNoInput !pl-[103px]"
                   required={true}
                 />
                 {vefData.mobileBtn ? (
                   <div
-                    className={`${tailwindClass.signup_otp} ${
-                      mobClickNone && "pointer-events-none"
-                    }`}
+                    className={`${tailwindClass.signup_otp} ${mobClickNone && "pointer-events-none"
+                      }`}
                     onClick={() => {
                       if (!vefData.mobileOTPshow && !vefData.mobileVerified) {
                         showMobileOTP();
@@ -291,9 +289,8 @@ const MerchantVerification = () => {
               )}
               <SubmitBtn
                 type="submit"
-                className={`${tailwindClass.signup_submit_btn} ${
-                  !ValidateForm() && "disable"
-                }`}
+                className={`${tailwindClass.signup_submit_btn} ${!ValidateForm() && "disable"
+                  }`}
                 name="Remove my details from this list"
                 submitOnEnter={ValidateForm()}
                 onClickFunc={continueSubmit}

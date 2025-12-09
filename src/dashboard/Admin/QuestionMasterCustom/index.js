@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Listing from "./Listing";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
@@ -106,6 +106,7 @@ const Questions = () => {
           errorMessage="Please enter title"
         />
         <DropdownInput
+        title ="Select Option Master"
           options={optionMaster}
           placeholder="Select Option Master"
           onChange={(selectedOption) =>
@@ -119,6 +120,7 @@ const Questions = () => {
           value={questions.option_master}
         />
         <DropdownInput
+         title ="Select Response Type"
           options={responseOption}
           placeholder="Select Response Type"
           onChange={(selectedOption) =>

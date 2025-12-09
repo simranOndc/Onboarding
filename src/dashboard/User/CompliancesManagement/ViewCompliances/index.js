@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import AngleArrowWcircleIcon from "../../../../common/icons/AngleArrowWcircleIcon";
 import BackArrowIcon from "../../../../common/icons/BackArrowIcon";
@@ -79,8 +79,9 @@ const ViewCompliances = () => {
         </div>
 
         <TopInfoAndDropdown pinkStrip={pinkStrip} />
-        {summaryData?.map((summary) => {
+        {summaryData?.map((summary, i) => {
           const active = summary.key === activeTabData.key;
+          if (summaryData?.[i]?.module === 0) return <></>;
           return (
             <ViewCompliancesBox
               key={summary?.key}

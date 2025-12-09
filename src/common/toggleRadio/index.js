@@ -1,4 +1,3 @@
-import React from "react";
 import "./style.css";
 
 const ToggleRadio = ({ setIsToggle, isToggle, title, className = "" }) => {

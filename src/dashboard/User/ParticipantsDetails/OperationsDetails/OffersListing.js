@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { URLS } from "../../../../utils/endpoints";
 import { apiCallPost } from "../../../../utils/api";
 import { getStagingColor } from "../../../../utils/common";

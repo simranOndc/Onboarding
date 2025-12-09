@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext } from "react";
 import MoreIcon from "../../../../common/icons/MoreIcon";
 import TableCrud from "../../../../common/tableCrud";
 import { PlanTableList, PlanTableListPopup } from "../style/styled";

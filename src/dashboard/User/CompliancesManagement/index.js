@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import DoughnutChart from "../../../common/doughnutChart";
 import { apiCallPost } from "../../../utils/api";
@@ -38,7 +38,7 @@ const CompliancesManagement = () => {
   useEffect(() => {
     if (
       complianceHeader?.network_status?.toLowerCase() === "live" ||
-      complianceHeader?.network_status === "Advance Stage"
+      complianceHeader?.network_status === "LIVE(UO)"
     ) {
       setPageErr(false);
     }

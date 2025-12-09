@@ -1,8 +1,8 @@
 import moment from "moment";
-import React from "react";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn";
+import { tailwindClasses } from "./tailwindClasses";
 
 const ViewList = (props) => {
   const {
@@ -16,15 +16,25 @@ const ViewList = (props) => {
     remark,
     setRemark,
   } = props;
+  const {
+    wrapper,
+    titleClass,
+    titleWrap,
+    viewWrap,
+    viewSubWrap,
+    rowWrap,
+    labelWrap,
+    valueWrap,
+  } = tailwindClasses;
   return (
-    <div className="fixed top-0 left-0 w-full h-full overflow-x-hidden overflow-y-auto outline-0 z-[13] bg-[#000000] bg-opacity-60">
+    <div className={wrapper}>
       <div
         className={`max-w-[90%] ${
           isViewOpen ? "lg:max-w-[730px]" : "lg:max-w-[514px]"
         } my-1 mx-auto flex items-center h-[calc(100%-32px)] min-h-[calc(100%-32px)]  w-full`}
       >
-        <div className="rounded-[20px] shadow-lightGrey bg-colorWhite relative max-h-full flex flex-col w-full outline-0">
-          <div className="flex justify-between pt-24p pb-12p border-b border-solid border-colorGrey/[12px] mx-24p mb-12p">
+        <div className={titleClass}>
+          <div className={titleWrap}>
             <div className="font-bold text-xl text-colorLightBlack">
               {title}
             </div>
@@ -34,127 +44,101 @@ const ViewList = (props) => {
           </div>
           {/* for scroll add this class: overflow-y-auto flex-auto */}
           {isViewOpen && (
-            <div className="px-24p pt-12p pb-4p relative overflow-x-hidden overflow-y-auto flex-auto">
-              <div className="overflow-y-hidden overflow-x-auto hide-scrollbar">
+            <div className={viewWrap}>
+              <div className={viewSubWrap}>
                 <div className="border border-colorGreyLight">
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Entity Name
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Entity Name</span>
+                    <span className={valueWrap}>
                       {selectedData?.organisation_name}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Role
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
-                      {selectedData?.role_name}
-                    </span>
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Role</span>
+                    <span className={valueWrap}>{selectedData?.role_name}</span>
                   </div>
 
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Domain
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Domain</span>
+                    <span className={valueWrap}>
                       {selectedData?.category_name}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Transaction Type
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Transaction Type</span>
+                    <span className={valueWrap}>
                       {selectedData?.transaction_type}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      API
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>API</span>
+                    <span className={valueWrap}>
                       {selectedData?.api_version}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Environment
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Environment</span>
+                    <span className={valueWrap}>
                       {selectedData?.environment}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Registry Domain
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Request Type</span>
+                    <span className={valueWrap}>
+                      {selectedData?.env_request_type_text}
+                    </span>
+                  </div>
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Registry Domain</span>
+                    <span className={valueWrap}>
                       {selectedData?.domain_names}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Subscriber ID
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Subscriber ID</span>
+                    <span className={valueWrap}>
                       {selectedData?.subscriber_id}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Subscriber URL
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Subscriber URL</span>
+                    <span className={valueWrap}>
                       {selectedData?.subscriber_url}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      TSP
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>TSP</span>
+                    <span className={valueWrap}>
                       {selectedData?.tsp_organisation_name}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Status
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Status</span>
+                    <span className={valueWrap}>
                       {selectedData?.status_text}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Raised On
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Raised On</span>
+                    <span className={valueWrap}>
                       {moment(selectedData?.created_at).format("DD/MM/YYYY")}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Remark
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Remark</span>
+                    <span className={valueWrap}>
                       {selectedData?.remarks || "--"}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Updated On
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Updated On</span>
+                    <span className={valueWrap}>
                       {moment(selectedData?.updated_at).format("DD/MM/YYYY")}
                     </span>
                   </div>
-                  <div className="border border-colorGreyLight border-x-0 border-t-0">
-                    <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
-                      Updated By
-                    </label>
-                    <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
+                  <div className={rowWrap}>
+                    <span className={labelWrap}>Updated By</span>
+                    <span className={valueWrap}>
                       {selectedData?.updated_by}
                     </span>
                   </div>

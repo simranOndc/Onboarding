@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../../common/FormsFields/DateInput/DateInput";
@@ -62,7 +62,6 @@ const CompliancesPlan = ({
     let tableList = tableData?.list;
     if (tableList) {
       setTableBody(tableList);
-      setTHead(tableHeaders);
     }
     tableHeaders?.map((item) => {
       let obj = {
@@ -72,6 +71,7 @@ const CompliancesPlan = ({
       };
       column.push(obj);
     });
+    setTHead(column);
   }, [tableData]);
 
   // Convert options to a format suitable for dropdown inputs
@@ -120,26 +120,23 @@ const CompliancesPlan = ({
             item.obligations[parentIndex].responses[index].response_options =
               getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.obligations[parentIndex].responses[index].response_options =
-                {
-                  file: value,
-                  uploaded_path: value,
-                  name: value?.name,
-                  size: value?.size,
-                  filetype: "",
-                };
-            } else {
-              item.obligations[parentIndex].responses[index].response_options =
-                {};
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.obligations[parentIndex].responses[index].response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
-            item.obligations[parentIndex].responses[index].response_options = [
-              value,
-            ];
+            item.obligations[parentIndex].responses[index].response_options =
+              {};
           }
+        } else {
+          item.obligations[parentIndex].responses[index].response_options = [
+            value,
+          ];
         }
       }
     });
@@ -263,6 +260,7 @@ const CompliancesPlan = ({
       return (
         <div className="flex">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {
@@ -340,14 +338,12 @@ const CompliancesPlan = ({
         ) {
           errorPresent = true;
         }
-      } else {
-        if (field.response_options) {
-          if (!field.response_options[0]) {
-            errorPresent = true;
-          }
-        } else {
+      } else if (field.response_options) {
+        if (!field.response_options[0]) {
           errorPresent = true;
         }
+      } else {
+        errorPresent = true;
       }
     });
     return errorPresent;

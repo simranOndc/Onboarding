@@ -1,9 +1,18 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import { CopiedContent } from "../../../../../common/copiedContent";
 import CloseIcon from "../../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../../common/submitBtn";
 
-const TokenDetails = ({ setShowViewPopUp, data, handleClose = () => {} }) => {
+import BouncyLoader from "../../../../../common/BouncyLoader";
+
+const TokenDetails = ({
+  title = "Token Details",
+  copyText = "Copy Token",
+  setShowViewPopUp,
+  data,
+  handleClose = () => {},
+  showLoader = false,
+}) => {
   const handleClosePopup = () => {
     document.body.classList.remove("overflow-hidden");
     setShowViewPopUp(false);
@@ -25,8 +34,8 @@ const TokenDetails = ({ setShowViewPopUp, data, handleClose = () => {} }) => {
             <div className="pt-24p pb-12p border-b border-solid border-colorGrey/[0.12] mx-24p mb-12p">
               <div className="flex justify-between ">
                 <div className="flex gap-1 font-bold text-xl text-colorLightBlack">
-                  Token Details
-                  <CopiedContent copiedData={data?.jwt} title={"Copy Token"} />
+                  {title}
+                  <CopiedContent copiedData={data?.jwt} title={copyText} />
                 </div>
                 <div
                   className="ml-1 md:ml-3 cursor-pointer shrink-0"
@@ -46,9 +55,14 @@ const TokenDetails = ({ setShowViewPopUp, data, handleClose = () => {} }) => {
               )}
             </div>
             {/* for scroll add this class: overflow-y-auto flex-auto */}
-            <div className="break-words px-24p pt-14p pb-4p relative overflow-y-auto flex-auto">
-              {data?.jwt}
-            </div>
+
+            {!data?.jwt && showLoader ? (
+              <BouncyLoader />
+            ) : (
+              <div className="break-words px-24p pt-14p pb-4p relative overflow-y-auto flex-auto">
+                {data?.jwt}
+              </div>
+            )}
 
             <div className="p-24p pt-20p flex justify-center">
               <div className="w-full md:w-1/2">

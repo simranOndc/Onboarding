@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BouncyLoader from "../../../common/BouncyLoader";
 import LinearChart from "../../../common/linearChart";
@@ -43,7 +43,7 @@ const ContentList = ({
     }
     if (
       item.key === "policy" ||
-      item.key === "tech" ||
+      item.key === "integration" ||
       item.key === "operational_readiness" ||
       item.key === "growth" ||
       (activeTab !== "type-0" && item.key === "generic")
@@ -78,7 +78,8 @@ const ContentList = ({
   // Handles action on item click
   const actionHandler = (item) => {
     if (activeTab === "type-3") {
-      navigate("/message?type=Compliance");
+      // navigate("/message?type=Compliance");
+      console.error("No message url found");
     } else {
       navigate("/manage-compliances/view-compliances", {
         state: { ...item, module_name: module, ui_activeTab: activeTab },
@@ -224,7 +225,6 @@ const ContentList = ({
         </div>
         {/* --------------- end right ------------------ */}
       </div>
-
       <div className={tailwindClass.whiteBoxWrap}>
         <div className={tailwindClass.table_title}>Configuration List</div>
         {loader ? (

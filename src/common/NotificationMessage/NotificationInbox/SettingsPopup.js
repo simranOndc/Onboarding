@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
 import CloseIcon from "../../icons/CloseIcon";

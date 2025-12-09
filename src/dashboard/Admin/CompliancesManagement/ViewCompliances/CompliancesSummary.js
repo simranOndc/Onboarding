@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import TableCrud from "../../../../common/tableCrud";
 import moment from "moment";
 
@@ -86,7 +86,7 @@ const CompliancesSummary = ({ activeTabData, redirectPlanset }) => {
   const contentRenderer = (item, data) => {
     const isCurrentRowEqualsTotal = data?.vertical_type === "Total";
     const lastCol =
-      data[item.key] === "Tech" ||
+      data[item.key] === "Integration" ||
       data[item.key] === "Policy" ||
       data[item.key] === "Operational Readiness" ||
       data[item.key] === "Growth" ||

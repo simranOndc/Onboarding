@@ -1,5 +1,4 @@
 import moment from "moment";
-import React from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn/index";
 import { getStagingColor } from "../../../utils/common";
@@ -31,34 +30,34 @@ const ViewAnnouncementPopup = ({
           {/* for scroll add this class: overflow-y-auto flex-auto */}
           <div className="px-24p pt-24p pb-4p relative overflow-y-auto flex-auto">
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Title
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.title}
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Description
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.description}
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 User Type
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.UserTypes}
               </span>
             </div>
 
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Role
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.roles?.map((item) => {
                   return (
@@ -71,9 +70,9 @@ const ViewAnnouncementPopup = ({
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Domain
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {(selectedUser?.UpdatedCategory || [])?.map((item, i) => {
                   return (
@@ -90,9 +89,9 @@ const ViewAnnouncementPopup = ({
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Transaction Type
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.transactionTypes?.map((item) => {
                   return (
@@ -105,9 +104,9 @@ const ViewAnnouncementPopup = ({
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 API
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.apiVersions?.map((item) => {
                   return (
@@ -121,17 +120,17 @@ const ViewAnnouncementPopup = ({
             </div>
 
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Valid Till
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {moment(selectedUser?.validTill).format("DD/MM/YYYY")}
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Status
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 <span
                   className={`${getStagingColor(selectedUser?.status_text)}`}
@@ -141,17 +140,17 @@ const ViewAnnouncementPopup = ({
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Published By
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {selectedUser?.created_by_name}
               </span>
             </div>
             <div className="flex border border-colorGreyLight border-t-0 border-x-0 p-12p">
-              <label className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
+              <span className="text-colorDarkGrey text-sm font-normal basis-1/2 lg:basis-[310px] lg:min-w-[310px] leading-[27px]">
                 Published On
-              </label>
+              </span>
               <span className="text-colorLightBlack text-sm font-normal leading-[27px] basis-1/2 lg:basis-auto text-right md:text-left">
                 {moment(selectedUser?.created_at).format("DD/MM/YYYY")}
               </span>

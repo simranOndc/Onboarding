@@ -1,25 +1,28 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import ActionCenterList from "../../../common/ActionCenterList";
-import ActionCentreIcon from "../../../common/icons/ActionCentre";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+// import ActionCenterList from "../../../common/ActionCenterList";
+// import ActionCentreIcon from "../../../common/icons/ActionCentre";
 import CancelIcon from "../../../common/icons/CancelIcon";
 import EyeShow from "../../../common/icons/EyeShow";
-import HumbergerIcon from "../../../common/icons/HumbergerIcon";
+// import HumbergerIcon from "../../../common/icons/HumbergerIcon";
 import JoinLinkIcon from "../../../common/icons/JoinLinkIcon";
-import LearnIcon from "../../../common/icons/LearnIcon";
+// import LearnIcon from "../../../common/icons/LearnIcon";
 import MoreIcon from "../../../common/icons/MoreIcon";
 import CommonPopup from "../../../common/popup";
-import TableCrud from "../../../common/tableCrud";
+// import TableCrud from "../../../common/tableCrud";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
 import ViewWebinarPopup from "../Webinar/viewWebinar";
+import Banner from "./Banner";
 import BookDemoSlotPopup from "./BookDemoSlot";
 import { HomePageBox, WebinarTableListPopup } from "./styled";
+import CompleteTask from "../../../common/icons/completeTask";
 
 const RightContent = () => {
-  const [tableHead, setTableHead] = useState([]);
-  const [tableBody, setTableBody] = useState([]);
+  // const [tableHead, setTableHead] = useState([]);
+  // const [tableBody, setTableBody] = useState([]);
+  // const [isNew, setIsNew] = useState(false);
   const [tableData, setTableData] = useState([]);
   const [selectedRow, setSelectedRow] = useState({});
   const [coorX, setCoorX] = useState();
@@ -29,9 +32,8 @@ const RightContent = () => {
   const [showInfo, setShowInfo] = useState(false);
   const [showLinkInfo, setShowLinkInfo] = useState(false);
   const [viewMore, setViewMore] = useState(false);
-  const [isNew, setIsNew] = useState(false);
 
-  const navigate = useNavigate();
+  // const navigate = useNavigate();
 
   // Fetch initial data when the component mounts.
   useEffect(() => {
@@ -48,7 +50,7 @@ const RightContent = () => {
   const getIsNew = async () => {
     const response = await apiCallPost(URLS.IS_NEW_WEBINAR, {});
     if (response?.data?.status === "success") {
-      setIsNew(response?.data?.data?.isNewTag);
+      // setIsNew(response?.data?.data?.isNewTag);
     }
   };
 
@@ -100,7 +102,7 @@ const RightContent = () => {
     let tableHeads = tableData?.header || [];
     let tableList = tableData?.list || [];
     if (tableList) {
-      setTableBody(tableList);
+      // setTableBody(tableList);
     }
     if (tableHeads[0]?.key !== "#") {
       tableHeads.unshift({ title: "#", key: "#" });
@@ -175,19 +177,37 @@ const RightContent = () => {
         </>
       ),
     });
-    setTableHead(column);
+    // setTableHead(column);
   };
 
   return (
     <HomePageBox>
-      <div className="rounded-[20px] p-12p lg:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite mb-24p">
+      <Link
+        to="/integration-create-plan"
+        rel="noopener noreferrer"
+        className="w-full font-bold flex items-center p-[24px] rounded-[20px] mb-12p bg-[#F5FAFD] border border-1 border-[#00AEEF] text-[18px] text-[#333] text-bold justify-between"
+      >
+        <span>
+          <CompleteTask
+            width={24}
+            height={24}
+            color="#838383"
+            className="mr-[12px]"
+          />
+          Complete your ONDC integration journey&nbsp;
+        </span>
+        <button className="shimmer-effect min-w-[84px] justify-center inline-flex h-32p text-sm bg-bgDarkBlue rounded py-6p px-12p text-white">
+          Continue
+        </button>
+      </Link>
+      {/* <div className="rounded-[20px] p-12p lg:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite mb-24p">
         <div className="flex items-center text-left w-full text-colorLightBlack mb-1 pb-12p text-md font-bold border-b-[1px] border-solid border-colorGreyLight">
           <ActionCentreIcon className="flex-shrink-0 mr-5p" /> Pending Items
         </div>
         <ActionCenterList />
-      </div>
+      </div> */}
 
-      <div className="rounded-[20px] p-12p lg:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite">
+      {/* <div className="rounded-[20px] p-12p lg:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite mb-[24px]">
         <div className="flex items-center text-left w-full text-colorLightBlack mb-1 pb-12p text-md font-bold border-b-[1px] border-solid border-colorGreyLight">
           <HumbergerIcon className="flex-shrink-0 mr-10p" /> Requests related to
           integration journey
@@ -198,7 +218,7 @@ const RightContent = () => {
             className="block text-colorDarkBlue font-bold text-sm leading-2"
             to="/envirornment-access-request"
           >
-            Environment Access Request
+            Request whitelisting in Staging registry
           </Link>
           <Link
             className="block text-colorDarkBlue font-bold text-sm leading-2"
@@ -207,8 +227,8 @@ const RightContent = () => {
             Book Demo Slot
           </Link>
         </div>
-      </div>
-      <div className="rounded-[20px] p-12p lg:p-24p mt-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite">
+      </div> */}
+      {/* <div className="rounded-[20px] p-12p lg:p-24p mt-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite">
         <div className="flex items-center text-left w-full text-colorLightBlack mb-1 pb-12p text-md font-bold border-b-[1px] border-solid border-colorGreyLight">
           <LearnIcon className="flex-shrink-0 mr-10p" /> Learning Centre
         </div>
@@ -279,7 +299,9 @@ const RightContent = () => {
             </div>
           )}
         </div>
-      </div>
+      </div> */}
+
+      <Banner />
       {showInfo && (
         <CommonPopup
           title="Cancel"

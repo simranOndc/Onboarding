@@ -7,8 +7,8 @@ export const tabData = [
   },
   {
     id: 2,
-    name: "Tech",
-    key: "Tech",
+    name: "Integration",
+    key: "Integration",
     selected: false,
   },
   {

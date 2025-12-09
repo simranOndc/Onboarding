@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   createSearchParams,
   useNavigate,
@@ -6,7 +6,6 @@ import {
 } from "react-router-dom";
 import AddUser from "../../../common/icons/AddUser";
 import HelpIcon from "../../../common/icons/HelpIcon";
-import RoleIcon from "../../../common/icons/RoleIcon";
 import VerifiedTickIcon from "../../../common/icons/VerifiedTickIcon";
 import { apiCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
@@ -56,13 +55,13 @@ const Tabs = () => {
     }
   }, [searchParam]);
 
-  const showIcon = (tabName, color) => {
-    if (tabName === "Service Provider List") {
-      return <AddUser color={color} />;
-    } else if (tabName === "Map/ Un-Map Service Provider") {
-      return <RoleIcon color={color} />;
-    }
-  };
+  // const showIcon = (tabName, color) => {
+  //   if (tabName === "Service Provider List") {
+  //     return <AddUser color={color} />;
+  //   } else if (tabName === "Map/ Un-Map Service Provider") {
+  //     return <RoleIcon color={color} />;
+  //   }
+  // };
 
   const selectedTab = tabsData?.find((tab) => tab.selected)?.name;
 
@@ -76,20 +75,19 @@ const Tabs = () => {
                 key={tab.uniID}
                 id={tab.uniID ? tab.uniID : ""}
                 onClick={() => changeTab(tab.id)}
-                className={`${tab.disable && "hidden"}   ${
-                  tab.selected &&
+                className={`${tab.disable && "hidden"}   ${tab.selected &&
                   "active text-colorDarkBlue bg-colorDarkBlue/[0.06]"
-                } ${
-                  tab.completed && "font-bold "
-                } tab rounded-lg text-left w-full sm:basis-[48%] md:basis-[48%] relative colorGrey pt-12p pb-[11px] pl-12p pr-0 hover:text-colorDarkBlue focus:outline-none text-sm md:text-base font-bold flex justify-between items-center`}
+                  } ${tab.completed && "font-bold "
+                  } tab rounded-lg text-left w-full sm:basis-[48%] md:basis-[48%] relative colorGrey pt-12p pb-[11px] pl-12p pr-0 hover:text-colorDarkBlue focus:outline-none text-sm md:text-base font-bold flex justify-between items-center`}
               >
                 <span className="flex items-center">
                   {" "}
                   <span className="mr-8p inline-block shrink-0">
-                    {showIcon(tab.name, tab.selected ? "#00AEEF" : "#838383")}
-                  </span>{" "}
+                    {/* {showIcon(tab.name, tab.selected ? "#00AEEF" : "#838383")} */}
+                    <AddUser color={tab.selected ? "#00AEEF" : "#838383"} />
+                  </span>
                   {tab.name}
-                </span>{" "}
+                </span>
                 <span>
                   {tab.completed ? (
                     <VerifiedTickIcon />
@@ -123,9 +121,8 @@ const Tabs = () => {
       <div id="panels" className={`right-sidebar`}>
         {selectedTab === "Service Provider List" && (
           <div
-            className={`panel-1 tab-content pb-24p ${
-              selectedTab === "Service Provider List" ? "active" : ""
-            }`}
+            className={`panel-1 tab-content pb-24p ${selectedTab === "Service Provider List" ? "active" : ""
+              }`}
           >
             <div className="rounded-[20px] p-14p md:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite ">
               <ServiceProviderList
@@ -137,9 +134,8 @@ const Tabs = () => {
         )}
         {selectedTab === "Map/ Un-Map Service Provider" && (
           <div
-            className={`panel-2 tab-content pb-24p ${
-              selectedTab === "Map/ Un-Map Service Provider" ? "active" : ""
-            }`}
+            className={`panel-2 tab-content pb-24p ${selectedTab === "Map/ Un-Map Service Provider" ? "active" : ""
+              }`}
           >
             <div className="rounded-[20px] p-14p md:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite ">
               <div className="font-bold text-base text-colorLightBlack">

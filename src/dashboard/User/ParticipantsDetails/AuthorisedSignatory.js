@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import EditIcon from "../../../common/icons/EditIcon";
 import InfoIcon from "../../../common/icons/InfoIcon";
@@ -93,10 +93,8 @@ const AuthririsedSignatory = ({
             if (!field?.value?.length && field.required) {
               errorPresent = true;
             }
-          } else {
-            if (checkValidation(field.validation, field.value)) {
-              errorPresent = true;
-            }
+          } else if (checkValidation(field.validation, field.value)) {
+            errorPresent = true;
           }
         }
       });

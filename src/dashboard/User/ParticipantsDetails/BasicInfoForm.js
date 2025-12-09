@@ -1,6 +1,7 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { apiCallPost } from "../../../utils/api";
+import { INDIAN_COUNTRY_CODE } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 import { tailwindClass } from "./tailwindClasses";
 import { getBasicFieldsJSON, showInput } from "./utils";
@@ -19,7 +20,7 @@ const BasicInfoForm = ({ entityId, orgNameUpdated }) => {
 
   const getStates = async (country_id) => {
     const payload = {
-      countryId: country_id || 101,
+      countryId: country_id || INDIAN_COUNTRY_CODE,
     };
     const data = await apiCallPost(URLS.POST_STATE_LISTING, payload, true);
     if (data.data.status === "success") {
@@ -64,7 +65,9 @@ const BasicInfoForm = ({ entityId, orgNameUpdated }) => {
       apiValue = moment(year?.toString()).toDate();
     }
     if (field.type === "dropdown") {
-      if (field.multiSelect && apiValue) {
+      if (field.nested && apiValue) {
+        // apiValue = apiValue;
+      } else if (field.multiSelect && apiValue) {
         let newValue = [];
         options.forEach((d) => {
           const present = apiValue.find((a) => +a === +d.value);
@@ -73,20 +76,18 @@ const BasicInfoForm = ({ entityId, orgNameUpdated }) => {
           }
         });
         apiValue = newValue;
+      } else if (section?.addressObj) {
+        apiValue = obj?.addresses?.[section?.id]?.[field.key]
+          ? options?.find((d) => d.value == apiValue)
+          : apiValue;
+      } else if (section?.gstObject) {
+        apiValue = obj?.gst?.[section.id]?.[field.key]
+          ? options?.find((d) => d.value == apiValue)
+          : apiValue;
       } else {
-        if (section?.addressObj) {
-          apiValue = obj?.addresses?.[section?.id]?.[field.key]
-            ? options?.find((d) => d.value == apiValue)
-            : apiValue;
-        } else if (section?.gstObject) {
-          apiValue = obj?.gst?.[section.id]?.[field.key]
-            ? options?.find((d) => d.value == apiValue)
-            : apiValue;
-        } else {
-          apiValue = obj[field.key]
-            ? options?.find((d) => d.value == apiValue)
-            : apiValue;
-        }
+        apiValue = obj[field.key]
+          ? options?.find((d) => d.value == apiValue)
+          : apiValue;
       }
     }
     if (field.type === "text") {

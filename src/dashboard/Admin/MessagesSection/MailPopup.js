@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
@@ -141,20 +141,19 @@ const MailPopup = (props) => {
       createDetails?.message.length >= MAX_MESSAGE_LIMIT
     ) {
       isValid = true;
+    } else if (
+      +createDetails.tag !== 1 &&
+      (!createDetails.api_version_id ||
+        !createDetails.category_id ||
+        !createDetails.role_id ||
+        !createDetails.transaction_type_id ||
+        !createDetails.completion_date)
+    ) {
+      isValid = true;
     } else {
-      if (
-        +createDetails.tag !== 1 &&
-        (!createDetails.api_version_id ||
-          !createDetails.category_id ||
-          !createDetails.role_id ||
-          !createDetails.transaction_type_id ||
-          !createDetails.completion_date)
-      ) {
-        isValid = true;
-      } else {
-        isValid = false;
-      }
+      isValid = false;
     }
+
     return isValid;
   };
 
@@ -272,6 +271,7 @@ const MailPopup = (props) => {
           {/* for scroll add this class: overflow-y-auto flex-auto */}
           <div className="px-24p pt-12p pb-4p relative overflow-y-auto flex-auto">
             <DropdownInput
+              title="To"
               name="organisation_id"
               placeholder="To"
               chips={true}
@@ -368,6 +368,7 @@ const MailPopup = (props) => {
             )}
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Vertical"
                 name="vertical"
                 placeholder="Vertical"
                 value={createDetails?.vertical_type}
@@ -384,6 +385,7 @@ const MailPopup = (props) => {
                 onBlur={checkTagError}
               />
               <DropdownInput
+                title="User Type"
                 name="userType"
                 placeholder="User Type"
                 isMulti={true}
@@ -400,6 +402,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select user type"
               />
               <DropdownInput
+                title="Role"
                 name="role_id"
                 placeholder="Role"
                 value={createDetails?.role_id}
@@ -423,6 +426,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select role"
               />
               <DropdownInput
+                title="Domain"
                 name="category"
                 placeholder="Domain"
                 value={createDetails?.category_id}
@@ -446,6 +450,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select domain"
               />
               <DropdownInput
+                title="Transaction Type"
                 name="transaction_type"
                 placeholder="Transaction Type"
                 value={createDetails?.transaction_type_id}
@@ -469,6 +474,7 @@ const MailPopup = (props) => {
                 errorMessage="Please select transaction type"
               />
               <DropdownInput
+                title="API"
                 name="api"
                 placeholder="API"
                 value={createDetails?.api_version_id}

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
@@ -24,7 +24,7 @@ const CreateTicketProduction = ({
   const [npConfigOptions, setNpConfigOptions] = useState({});
   const [issueTypeOptions, setIssueTypeOptions] = useState([]);
   const [error, setError] = useState(false);
-  const userData = useSelector((state) => state.userDetails.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
 
   useEffect(() => {
     setCreateTicketData({ ...createTicketData, ["issueType"]: "" });
@@ -167,6 +167,7 @@ const CreateTicketProduction = ({
         <DropdownInput
           name="sub-category"
           placeholder="Sub-Category"
+          title="Sub-Category"
           value={createTicketData?.subCategory}
           options={subCategoriesOption}
           className=""
@@ -186,6 +187,7 @@ const CreateTicketProduction = ({
           <DropdownInput
             name="configuration"
             placeholder="Configuration"
+            title="Configuration"
             value={createTicketData?.config}
             options={configOptions}
             className=""
@@ -208,6 +210,7 @@ const CreateTicketProduction = ({
         <DropdownInput
           name="Raised for NP"
           placeholder="Raised for NP"
+          title="Raised for NP"
           value={createTicketData?.np}
           options={npOptions}
           className=""
@@ -222,6 +225,7 @@ const CreateTicketProduction = ({
           <DropdownInput
             name="Raised for Configuration"
             placeholder="Raised for Configuration"
+            title="Raised for Configuration"
             value={createTicketData?.npConfig}
             options={npConfigOptions}
             className=""
@@ -243,6 +247,7 @@ const CreateTicketProduction = ({
         <DropdownInput
           name="issueType"
           placeholder="Issue Type"
+          title="Issue Type"
           value={createTicketData?.issueType}
           options={issueTypeOptions}
           className=""
@@ -270,6 +275,7 @@ const CreateTicketProduction = ({
         <DropdownInput
           name="issueSubType"
           placeholder="Issue Sub-Type"
+          title="Issue Sub-Type"
           value={createTicketData?.issueSubType}
           options={issueSubTypeOptions[createTicketData?.issueType?.id]}
           className=""
@@ -288,6 +294,7 @@ const CreateTicketProduction = ({
         <DropdownInput
           name="API_call"
           placeholder="API Call"
+          title="API Call"
           value={createTicketData?.apiCall}
           options={apiCallOptions}
           className=""

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Breadcrum from "../../../../../common/breadCrum";
 import NetworkObservabilityListing from "./NetworkObservabilityListing";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";

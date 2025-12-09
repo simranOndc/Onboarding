@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import NetworkObservabilityListing from "./NetworkObservabilityListing";
 import { Link } from "react-router-dom";

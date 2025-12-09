@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import BouncyLoader from "../../../common/BouncyLoader";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
 import CloseIcon from "../../../common/icons/CloseIcon";
@@ -191,7 +191,7 @@ const UnmapNPConfigList = ({ tableData }) => {
     let tableHeads = innerTable?.header;
     let tableList = innerTable?.list;
 
-    tableHeads?.map((item) => {
+    tableHeads?.forEach((item) => {
       let obj = {
         name: item.title,
         selector: (data) => contentRenderer(data, item),

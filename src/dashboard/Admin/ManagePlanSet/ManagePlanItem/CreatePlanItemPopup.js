@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput/index";
 import RadioboxInput from "../../../../common/FormsFields/RadioboxInput/RadioboxInput";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
@@ -138,7 +138,7 @@ const CreatePlanItemPopup = ({
         if (name === "Save & Update") {
           setShowMsg("Planitem has been updated successfully!"); //set message in tost
           setChildToParentValue(false); // toclose popup
-          setEditCreatePlanitemPopup(!editCreatePlanitemPopup);
+          setEditCreatePlanitemPopup(false);
         }
       }
     } else {
@@ -252,6 +252,7 @@ const CreatePlanItemPopup = ({
 
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
               <DropdownInput
+                title="Vertical Type"
                 name="vertical_type"
                 placeholder="Vertical Type"
                 value={addPlanitemData.vertical_type}
@@ -276,6 +277,7 @@ const CreatePlanItemPopup = ({
               />
 
               <DropdownInput
+                title="Stage"
                 name="stage_type"
                 placeholder="Stage"
                 value={addPlanitemData.stage}
@@ -314,6 +316,7 @@ const CreatePlanItemPopup = ({
                 }
               />
               <DropdownInput
+                title="Status"
                 name="status_type"
                 placeholder="Status"
                 value={addPlanitemData.status}

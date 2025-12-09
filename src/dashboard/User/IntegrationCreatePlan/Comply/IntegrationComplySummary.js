@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CircleWithTick from "../../../../common/icons/CircleWithTick";
 import TableCrud from "../../../../common/tableCrud";
 import { tailwindClass } from "../tailwindClasses";
@@ -27,10 +27,8 @@ const IntegrationComplySummary = ({
           if (stages[key + 1]) {
             stages[key + 1].isActive = true;
           }
-        } else {
-          if (stages[key + 1]) {
-            stages[key + 1].isActive = false;
-          }
+        } else if (stages[key + 1]) {
+          stages[key + 1].isActive = false;
         }
       });
       stages[0].isActive = true;
@@ -38,8 +36,7 @@ const IntegrationComplySummary = ({
       stages.forEach((dataInner, key) => {
         if (metaData?.is_stage_complete?.includes(false)) {
           if (
-            stages[stages.length - 1] &&
-            stages[stages.length - 1].isActive &&
+            stages?.[stages?.length - 1]?.isActive &&
             isCall &&
             actionHandler
           ) {
@@ -54,12 +51,10 @@ const IntegrationComplySummary = ({
               filterCall(stages[key - 1]);
             }
           }
-        } else {
-          if (isCall && actionHandler) {
-            isCall = false;
-            setActionHandler(false);
-            filterCall({ isActive: false, label: "View All", value: 0 });
-          }
+        } else if (isCall && actionHandler) {
+          isCall = false;
+          setActionHandler(false);
+          filterCall({ isActive: false, label: "View All", value: 0 });
         }
       });
       stages.push({ isActive: false, label: "View All", value: 0 });

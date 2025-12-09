@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
@@ -19,7 +19,7 @@ const CreateTicketCompliance = ({
   const [npConfigOptions, setNpConfigOptions] = useState({});
   const [error, setError] = useState(false);
   const [additionalFieldsFilled, setAdditionalFieldsFilled] = useState(false);
-  const userData = useSelector((state) => state.userDetails.user);
+  const userData = useSelector((state) => state?.userDetails?.user) || {};
 
   // Form Dropdown values
   const subCategoriesOption = [
@@ -490,6 +490,7 @@ const CreateTicketCompliance = ({
       </div>
       <div className="grid gap-x-12p grid-cols-1 md:grid-cols-3">
         <DropdownInput
+         title="Sub-Category"
           name="sub-category"
           placeholder="Sub-Category"
           value={createTicketData?.subCategory}
@@ -509,6 +510,7 @@ const CreateTicketCompliance = ({
         />
         <div className=" col-span-2">
           <DropdownInput
+           title ="Configuration"
             name="configuration"
             placeholder="Configuration"
             value={createTicketData?.config}
@@ -531,6 +533,7 @@ const CreateTicketCompliance = ({
 
       <div className="grid gap-x-12p grid-cols-1 md:grid-cols-3">
         <DropdownInput
+         title="Raised for NP"
           name="Raised for NP"
           placeholder="Raised for NP"
           value={createTicketData?.np}
@@ -545,6 +548,7 @@ const CreateTicketCompliance = ({
         />
         <div className=" col-span-2">
           <DropdownInput
+           title="Raised for Configuration"
             name="Raised for Configuration"
             placeholder="Raised for Configuration"
             value={createTicketData?.npConfig}
@@ -567,6 +571,7 @@ const CreateTicketCompliance = ({
 
       <div className="grid gap-x-12p grid-cols-1 md:grid-cols-3">
         <DropdownInput
+        title="Issue Type"
           name="issueType"
           placeholder="Issue Type"
           value={createTicketData?.issueType}
@@ -582,6 +587,7 @@ const CreateTicketCompliance = ({
 
         {/* issue sub type */}
         <DropdownInput
+        title="Issue Sub-Type"
           name="issueSubType"
           placeholder="Issue Sub-Type"
           value={createTicketData?.issueSubType}

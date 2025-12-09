@@ -1,0 +1,54 @@
+/* docx-preview.css emulation with Tailwind classes */
+
+/* Main document container styles */
+.docx {
+  @apply bg-gray-100 p-8 flex justify-center;
+}
+
+.docx-wrapper {
+  @apply bg-white shadow-lg;
+  min-width: 600px; /* or a custom value like 21cm for A4 */
+  min-height: 842px; /* or 29.7cm for A4 */
+  padding: 2.54cm; /* Standard Word document margins */
+}
+
+/* Typography and basic elements */
+.docx-wrapper p {
+  @apply my-4 text-base;
+}
+
+.docx-wrapper h1 {
+  @apply text-4xl font-bold mt-8 mb-4;
+}
+
+.docx-wrapper h2 {
+  @apply text-3xl font-bold mt-6 mb-3;
+}
+
+.docx-wrapper h3 {
+  @apply text-2xl font-bold mt-5 mb-2;
+}
+
+.docx-wrapper ul,
+.docx-wrapper ol {
+  @apply my-4 pl-8;
+}
+
+.docx-wrapper li {
+  @apply my-1;
+}
+
+/* Tables */
+.docx-wrapper table {
+  @apply table-auto w-full border-collapse my-4;
+}
+
+.docx-wrapper th,
+.docx-wrapper td {
+  @apply border border-gray-300 p-2;
+}
+
+/* Images */
+.docx-wrapper img {
+  @apply max-w-full h-auto my-4;
+}

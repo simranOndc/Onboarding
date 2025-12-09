@@ -8,6 +8,14 @@ export const TextAreaBox = styled.div`
   &.mb-0 {
     margin-bottom: 0;
   }
+    
+    .lable-text{
+      text-overflow: ellipsis;
+      overflow:hidden;
+      white-space:nowrap;
+      display: block;
+      max-width: 446px;
+    }
 
   textarea {
     height: 120px;
@@ -22,6 +30,7 @@ export const TextAreaBox = styled.div`
     resize: none;
     display: block;
 
+
     ~ label {
       font-size: 14px;
       line-height: 20px;
@@ -33,9 +42,9 @@ export const TextAreaBox = styled.div`
       color: rgba(96, 97, 97, 0.5);
       background-color: #ffffff;
       pointer-events: none;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      white-space: nowrap;
+      max-width: calc(100% - 50px);
+     white-space: nowrap;
+      align-items: center;
     }
     &:focus,
     &:focus-visible {

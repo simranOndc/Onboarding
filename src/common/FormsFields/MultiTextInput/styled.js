@@ -11,7 +11,7 @@ export const InputBox = styled.div`
 
   &.padding-right-9 {
     input {
-      padding-right: 144px;
+      padding-right: 130px;
     }
   }
   &.mb-0 {

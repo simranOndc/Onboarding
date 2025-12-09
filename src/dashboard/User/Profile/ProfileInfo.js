@@ -1,14 +1,11 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import swal from "sweetalert";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
 import AddImages from "../../../common/icons/AddImages";
 import DefaultImage from "../../../common/icons/DefaultImage";
 import EditIcon from "../../../common/icons/EditIcon";
 import EditImage from "../../../common/icons/EditImage";
-import RightArrowIcon from "../../../common/icons/RightArrowIcon";
 import ImageCrop from "../../../common/imageCrop";
-import AddRoles from "../../../common/popups/AddRoles";
-import ViewRoles from "../../../common/popups/ViewRoles";
 import { PermissionContext } from "../../../context/roleAccessPermissions/accessContext";
 import { apiCallPost, fileCallPost } from "../../../utils/api";
 import { getStagingColor } from "../../../utils/common";
@@ -17,26 +14,26 @@ import { URLS } from "../../../utils/endpoints";
 const ProfileInfo = ({
   orgNameUpdated,
   updateOrgName,
-  getRoleSpecific,
-  setIsUpdateRole,
-  isUpdateRole,
+  // getRoleSpecific,
+  // setIsUpdateRole,
+  // isUpdateRole,
 }) => {
   const permission =
     useContext(PermissionContext)?.accessPermissions?.["manage-profile"];
   const userAccess = +permission?.basicInfo === 1 ? true : false;
-  const [addRoles, setAddRoles] = useState(false);
-  const [viewRoles, setViewRoles] = useState(false);
+  // const [addRoles, setAddRoles] = useState(false);
+  // const [viewRoles, setViewRoles] = useState(false);
   const [nameEditMode, setNameEditMode] = useState(false);
   const [profileDetails, setProfileDetails] = useState({});
   const [companyName, setCompanyName] = useState("");
-  const [roles, setRoles] = useState([]);
+  // const [roles, setRoles] = useState([]);
   const [showMsg, setShowMsg] = useState("");
-  const [isSuccess, setIsSuccess] = useState(false);
+  // const [isSuccess, setIsSuccess] = useState(false);
   const [profilePopup, setProfilePopup] = useState(false);
 
   useEffect(() => {
     getDetails();
-    getRoles();
+    // getRoles();
   }, [orgNameUpdated]);
 
   const getDetails = async () => {
@@ -46,42 +43,42 @@ const ProfileInfo = ({
       setCompanyName(res?.data?.data?.organisation?.name);
     }
   };
-  const getRoles = async () => {
-    let res = await apiCallPost(URLS.GET_ROLES, {}, true);
-    if (res?.status === 200) {
-      setRoles(res?.data?.data);
-    }
-  };
+  // const getRoles = async () => {
+  //   let res = await apiCallPost(URLS.GET_ROLES, {}, true);
+  //   if (res?.status === 200) {
+  //     setRoles(res?.data?.data);
+  //   }
+  // };
 
-  const setChildToParentValue = (value) => {
-    setViewRoles(value);
-    setAddRoles(value);
-  };
+  // const setChildToParentValue = (value) => {
+  //   setViewRoles(value);
+  //   setAddRoles(value);
+  // };
 
-  const handleAddRoles = () => {
-    setAddRoles(!addRoles);
-    if (!addRoles) {
-      document.body.classList.add("overflow-hidden");
-    }
-  };
-  const handleViewRoles = () => {
-    setViewRoles(!viewRoles);
-    if (!viewRoles) {
-      document.body.classList.add("overflow-hidden");
-    }
-  };
+  // const handleAddRoles = () => {
+  //   setAddRoles(!addRoles);
+  //   if (!addRoles) {
+  //     document.body.classList.add("overflow-hidden");
+  //   }
+  // };
+  // const handleViewRoles = () => {
+  //   setViewRoles(!viewRoles);
+  //   if (!viewRoles) {
+  //     document.body.classList.add("overflow-hidden");
+  //   }
+  // };
 
-  const addRoleHandler = async (ids) => {
-    let res = await apiCallPost(URLS.ADD_ROLES, { role_ids: ids });
-    if (res?.status === 200) {
-      getDetails();
-      getRoles();
-      getRoleSpecific();
-      setIsUpdateRole(!isUpdateRole);
-      setIsSuccess(true);
-      setShowMsg(res.data.data.message);
-    }
-  };
+  // const addRoleHandler = async (ids) => {
+  //   let res = await apiCallPost(URLS.ADD_ROLES, { role_ids: ids });
+  //   if (res?.status === 200) {
+  //     getDetails();
+  //     getRoles();
+  //     getRoleSpecific();
+  //     setIsUpdateRole(!isUpdateRole);
+  //     setIsSuccess(true);
+  //     setShowMsg(res.data.data.message);
+  //   }
+  // };
 
   const companyNameUpdateHandler = async () => {
     if (companyName.trim()) {
@@ -91,25 +88,25 @@ const ProfileInfo = ({
       if (res?.status === 200) {
         setNameEditMode(false);
         getDetails();
-        getRoles();
+        // getRoles();
         updateOrgName();
       }
     }
   };
 
-  const clickHandler = (role_name) => {
-    let link = document.getElementById("RoleSpecific");
-    let getTab = document.getElementById(`sec-title-${role_name}`);
-    link.click();
-    getTab.click();
-    setTimeout(() => {
-      let getoffSet = getTab.offsetTop;
-      window.scrollTo({
-        top: getoffSet - 100,
-        behavior: "smooth",
-      });
-    }, 100);
-  };
+  // const clickHandler = (role_name) => {
+  //   let link = document.getElementById("RoleSpecific");
+  //   let getTab = document.getElementById(`sec-title-${role_name}`);
+  //   link.click();
+  //   getTab.click();
+  //   setTimeout(() => {
+  //     let getoffSet = getTab.offsetTop;
+  //     window.scrollTo({
+  //       top: getoffSet - 100,
+  //       behavior: "smooth",
+  //     });
+  //   }, 100);
+  // };
 
   const removeProfilePic = async () => {
     ToastMessages(
@@ -133,7 +130,7 @@ const ProfileInfo = ({
       formData.append("organisation_profile_picture", file);
       await fileCallPost(URLS.POST_ORGANISATION_PIC, formData, true);
       getDetails();
-    } catch (error) {
+    } catch {
       swal({
         text: "Not valid file or File size must be less than 50 or equal to 50kb",
         buttons: {
@@ -195,7 +192,7 @@ const ProfileInfo = ({
           <div className="flex flex-wrap items-middle">
             <div className="mb-8p basis-full font-bold text-base">
               {profileDetails?.organisation?.name ? (
-                <div className="flex items-center">
+                <div className="flex items-start">
                   <span className="font-bold text-lg md:text-xl text-colorLightBlack overflow-ellipsis overflow-hidden sm:max-w-[170px] lg:max-w-[250px] xl:max-w-[350px]">
                     {nameEditMode ? (
                       <input
@@ -217,7 +214,7 @@ const ProfileInfo = ({
                     </span>
                   ) : (
                     <span
-                      className={`ml-14p inline-block ${
+                      className={`mt-[4px] ml-14p inline-block ${
                         !userAccess ? "disable" : "cursor-pointer"
                       }`}
                       onClick={() => setNameEditMode(true)}
@@ -259,7 +256,7 @@ const ProfileInfo = ({
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap basis-6/12 mt-[18px] sm:m-0">
+        {/* <div className="flex flex-wrap basis-6/12 mt-[18px] sm:m-0">
           <div className="flex justify-between bg-colorDarkBlue/[6%] w-full py-[7px] gap-8p rounded px-12p items-center">
             {viewRoles && (
               <span className="w-full h-full fixed top-0 left-0 z-[13] bg-black/60"></span>
@@ -320,12 +317,12 @@ const ProfileInfo = ({
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
       {showMsg && (
         <ToastSucessMsg
           msgData={showMsg}
-          isSuccess={isSuccess}
+          // isSuccess={isSuccess}
           setState={setShowMsg}
           heading="Added successfully"
         />

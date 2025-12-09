@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
 import RadioboxInput from "../../../../common/FormsFields/RadioboxInput/RadioboxInput";
 import BackIcon from "../../../../common/icons/BackIcon";
@@ -142,6 +142,7 @@ const SelectConfiguration = ({ setIsCreatePlanSetList, successHandler }) => {
 
         <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
           <DropdownInput
+            title="Role Type"
             name="status_type"
             placeholder="Role Type"
             value={createPlanData.role_id}
@@ -158,6 +159,7 @@ const SelectConfiguration = ({ setIsCreatePlanSetList, successHandler }) => {
             validateSelf={true}
           />
           <DropdownInput
+            title="Category"
             name="status_type"
             placeholder="Category"
             value={createPlanData.category_id}
@@ -175,6 +177,7 @@ const SelectConfiguration = ({ setIsCreatePlanSetList, successHandler }) => {
             validateSelf={true}
           />
           <DropdownInput
+            title="Transaction Type"
             name="status_type"
             placeholder="Transaction Type"
             value={createPlanData.transaction_type_id}
@@ -193,6 +196,7 @@ const SelectConfiguration = ({ setIsCreatePlanSetList, successHandler }) => {
             validateSelf={true}
           />
           <DropdownInput
+            title="API Version"
             name="status_type"
             placeholder="API Version"
             value={createPlanData.api_version_id}

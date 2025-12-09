@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
 import Breadcrum from "../../../common/breadCrum";
 import AttachmentIcon from "../../../common/icons/AttachmentIcon";

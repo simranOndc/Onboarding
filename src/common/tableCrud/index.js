@@ -1,6 +1,7 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import DataTable from "react-data-table-component";
 import Modal from "../Modal";
+import moment from "moment";
 
 const ROWS_PER_PAGE = 20; // Default rows per page
 
@@ -24,6 +25,8 @@ const TableCrud = ({
   totalPages = "",
   paginationPerPage = "",
   paginationServer = false,
+  innerClass = "",
+  conditionalRowStyles = [],
 }) => {
   const searchKey = null; // State for storing search key
   const [selectedStatus, setSelectedStatus] = useState(""); // State for storing selected status
@@ -49,28 +52,33 @@ const TableCrud = ({
   };
 
   // Function to handle sorting
+  // Date sorting was not working with the default sort function because our date format is not ISO.
+  // To fix this, we are manually parsing the date strings (format: DD/MM/YYYY HH:mm) using moment.js
   const sortFunction = (rows, selector, direction) => {
     return rows.sort((a, b) => {
-      // use the selector to resolve your field names by passing the sort comparators
-      const aField =
-        typeof selector(a) == "string"
-          ? selector(a).toLowerCase()
-          : selector(a);
-      const bField =
-        typeof selector(b) == "string"
-          ? selector(b).toLowerCase()
-          : selector(b);
-      let comparison = 0;
+      let aField = selector(a);
+      let bField = selector(b);
 
-      if (aField > bField) {
-        comparison = 1;
-      } else if (aField < bField) {
-        comparison = -1;
+      // Try to parse as date using moment (adjust format as needed)
+      const aDate = moment(aField, "DD/MM/YYYY HH:mm", true);
+      const bDate = moment(bField, "DD/MM/YYYY HH:mm", true);
+
+      if (aDate.isValid() && bDate.isValid()) {
+        return direction === "desc"
+          ? bDate.valueOf() - aDate.valueOf()
+          : aDate.valueOf() - bDate.valueOf();
       }
 
-      return direction === "desc" ? comparison * -1 : comparison;
+      // Fallback: string/number comparison
+      if (typeof aField === "string") aField = aField.toLowerCase();
+      if (typeof bField === "string") bField = bField.toLowerCase();
+
+      if (aField > bField) return direction === "desc" ? -1 : 1;
+      if (aField < bField) return direction === "desc" ? 1 : -1;
+      return 0;
     });
   };
+
   return (
     <>
       <div className={`crud_tbale ${className}`}>
@@ -92,6 +100,8 @@ const TableCrud = ({
           onChangeRowsPerPage={onChangeRowsPerPage}
           onChangePage={onChangePage}
           sortFunction={sortFunction}
+          className={innerClass}
+          conditionalRowStyles={conditionalRowStyles}
         />
       </div>
       <Modal

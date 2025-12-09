@@ -1,5 +1,4 @@
 import moment from "moment";
-import React from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn/index";
 import { getStagingColor } from "../../../../utils/common";
@@ -28,33 +27,33 @@ const ViewGroupDetailPopup = ({ setChildToParentValue, selectedData }) => {
           <div className="px-24p pt-10p pb-4p relative overflow-y-auto flex-auto">
             <div className="border border-colorGreyLight border-b-0 rounded-[4px] overflow-hidden">
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Group Id
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectedData?.groupId}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Group Name
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectedData?.groupName}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Description
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectedData?.description}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Status
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   <span
                     className={`${getStagingColor(selectedData?.status_text)}`}
@@ -64,25 +63,25 @@ const ViewGroupDetailPopup = ({ setChildToParentValue, selectedData }) => {
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Created On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {moment(selectedData?.created_at).format("DD/MM/YYYY")}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Modified On
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {moment(selectedData?.updated_at).format("DD/MM/YYYY")}
                 </span>
               </div>
               <div className="border border-colorGreyLight border-x-0 border-t-0">
-                <label className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
+                <span className="text-colorDarkGrey text-sm w-2/6 py-1 px-12p inline-block align-middle">
                   Modified By
-                </label>
+                </span>
                 <span className="text-colorLightBlack text-sm w-4/6 py-1 px-12p inline-block align-middle break-all">
                   {selectedData?.updated_by_name}
                 </span>

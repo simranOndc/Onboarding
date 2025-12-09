@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SearchField from "../../../common/FormsFields/SearchField";
 import MultipleResourceLink from "../../../common/MultipleResourceLink";
 import { ToastSucessMsg } from "../../../common/ToastMessages";
@@ -356,10 +356,9 @@ const ManageApi = () => {
                 </div>
                 <div
                   onClick={handleIntrestFilter}
-                  className="rounded-lg border border-colorDarkGrey/20 ml-12p min-w-[87px] flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
+                  className="rounded-lg border border-colorDarkGrey/20 ml-12p flex justify-between items-center px-8p text-sm cursor-pointer h-44p absolute right-0 top-[-64px] md:static"
                 >
                   <FilterIcon />
-                  Filter
                   {totalFilterCount > 0 && (
                     <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                       {totalFilterCount}

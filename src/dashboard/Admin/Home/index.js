@@ -1,4 +1,3 @@
-import React from "react";
 import ActionCenterList from "../../../common/ActionCenterList";
 import ActionCentreIcon from "../../../common/icons/ActionCentre";
 import AnnouncementsBox from "./AnnouncementsBox";

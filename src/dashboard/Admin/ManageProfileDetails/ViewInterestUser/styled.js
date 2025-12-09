@@ -4,7 +4,7 @@ export const ApiTableList = styled.div`
   position: fixed;
   right: ${(_) => _.coorX + "px"};
   top: ${(_) =>
-    window.outerHeight > _.coorY + 300 ? _.coorY + "px" : _.coorY - 100 + "px"};
+    window.outerHeight > _.coorY + 300 ? _.coorY + "px" : _.coorY - 200 + "px"};
   width: 220px;
 `;
 

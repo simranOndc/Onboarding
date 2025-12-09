@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BouncyLoader from "../../../common/BouncyLoader";
 import LinearChart from "../../../common/linearChart";
@@ -217,7 +217,6 @@ const ContentList = ({
         </div>
         {/* --------------- end right ------------------ */}
       </div>
-
       <div className={tailwindClass.whiteBoxWrap}>
         <div className={tailwindClass.table_title}>Active Configurations</div>
         {loader ? (
@@ -230,12 +229,12 @@ const ContentList = ({
           >
             {tableBody?.length > 0 ? (
               /* class for generic table: genericList */
-              <TableCrud
+              (<TableCrud
                 className="complianceList"
                 tHead={tableHead}
                 tBody={tableBody}
                 pagination={true}
-              />
+              />)
             ) : (
               <div className="text-center py-[100px] text-colorDarkGrey text-sm">
                 <div className="text-colorLightBlack text-md font-bold">

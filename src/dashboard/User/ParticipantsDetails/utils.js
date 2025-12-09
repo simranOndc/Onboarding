@@ -1,5 +1,4 @@
 import moment from "moment";
-import React from "react";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
@@ -7,6 +6,7 @@ import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
 import NestedDropdownInput from "../../../common/FormsFields/NestedDropdownInput";
 import TextInput from "../../../common/FormsFields/TextInput/TextInput";
 import { apiCallPost } from "../../../utils/api";
+import { INDIAN_COUNTRY_CODE } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
 
 export const getBasicFieldsJSON = async () => {
@@ -17,7 +17,7 @@ export const getBasicFieldsJSON = async () => {
   );
   const operationState = await apiCallPost(
     URLS.POST_STATE_LISTING,
-    { countryId: 101 },
+    { countryId: INDIAN_COUNTRY_CODE },
     true
   );
   const operationStateData = operationState.data.data || [];
@@ -173,7 +173,7 @@ export const getBasicFieldsJSON = async () => {
           validation: "",
           key: "country_id",
           value: {
-            value: 101,
+            value: INDIAN_COUNTRY_CODE,
             label: "India",
           },
           errorMessage: "Please select valid country",
@@ -256,6 +256,7 @@ export const showInput = (
     ) : (
       <div className="relative">
         <DropdownInput
+          title={data.name}
           value={data.value}
           onChange={(e) => handleChange(e, index, i, data)}
           options={data.options}
@@ -407,7 +408,7 @@ export const tabData = [
   },
   {
     id: 4,
-    name: "Configuration Details",
+    name: "Business Profile Info",
     completed: false,
     selected: false,
     pending: 0,

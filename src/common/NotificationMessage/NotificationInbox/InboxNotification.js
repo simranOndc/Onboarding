@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../FormsFields/CheckboxInput/CheckboxInput";
 import DeleteIconOutline from "../../icons/DeleteIconOutline";
 import { EyeCrossSmall } from "../../icons/EyeCross";

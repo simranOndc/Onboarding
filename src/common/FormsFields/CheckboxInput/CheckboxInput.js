@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import CheckBoxOutline, { CheckBoxFilled } from "../../icons/CheckBox";
 import InfoIcon from "../../icons/InfoIcon";
 import CommonPopup from "../../popup";

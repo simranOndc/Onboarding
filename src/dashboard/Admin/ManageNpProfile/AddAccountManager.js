@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CloseIcon from "../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
@@ -131,9 +131,9 @@ const AddAccountManager = ({
                     setUserSearch(true);
                   }}
                 />
-                <label>
+                <span>
                   Select User <sup className="ondc-required">*</sup>
-                </label>
+                </span>
                 <span
                   className={`${
                     userSearch ? `rotate-180` : ``

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 import SubmitBtn from "../../../../common/submitBtn/index";
 import ExternalLinkIcon from "../../../../common/icons/ExternalLinkIcon";
@@ -48,26 +48,26 @@ const View = ({
             <div className="px-24p pt-14p pb-4p relative overflow-y-auto flex-auto">
               <div className="border border-colorGreyLight border-b-0 rounded-[4px] overflow-hidden">
                 <div className="border border-colorGreyLight border-x-0 border-t-0">
-                  <label className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
+                  <span className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     Name
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     {selectedUser?.name}
                   </span>
                 </div>
                 <div className="border border-colorGreyLight border-x-0 border-t-0">
-                  <label className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
+                  <span className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     Email ID
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     {selectedUser?.email}
                   </span>
                 </div>
 
                 <div className="border border-colorGreyLight border-x-0 border-t-0">
-                  <label className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
+                  <span className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     Eligibility Conditions
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     <span
                       className="cursor-pointer"
@@ -81,9 +81,9 @@ const View = ({
                 </div>
 
                 <div className="border border-colorGreyLight border-x-0 border-t-0">
-                  <label className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
+                  <span className="text-colorDarkGrey text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     Other Conditions
-                  </label>
+                  </span>
                   <span className="text-colorLightBlack text-sm w-3/6 py-1 px-12p inline-block align-middle">
                     <span
                       className="cursor-pointer"

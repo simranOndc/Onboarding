@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import GetStreakColor from "../../../../../common/StreakColor";
 import DefaultImage from "../../../../../common/icons/DefaultImage";
 import { apiCallPost } from "../../../../../utils/api";

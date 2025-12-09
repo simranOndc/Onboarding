@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import ReactDatePicker from "react-datepicker";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
@@ -44,7 +44,6 @@ const ComplyRequirements = ({ tableData, getData }) => {
     let tableList = tableData?.list;
     if (tableList) {
       setTableBody(tableList);
-      setTHead(tableHeaders);
     }
 
     // Create column definitions for table based on headers
@@ -56,6 +55,7 @@ const ComplyRequirements = ({ tableData, getData }) => {
       };
       column.push(obj);
     });
+    setTHead(column);
   }, [tableData]);
 
   // Function to render options for dropdowns or other selection inputs
@@ -101,31 +101,29 @@ const ComplyRequirements = ({ tableData, getData }) => {
             item.obligations[parentIndex].responses[index].response_options =
               getVal;
           }
-        } else {
-          if (fieldType === "uploadBox") {
-            if (value) {
-              item.obligations[parentIndex].responses[index].response_options =
-                {
-                  file: value,
-                  uploaded_path: value,
-                  name: value?.name,
-                  size: value?.size,
-                  filetype: "",
-                };
-            } else {
-              item.obligations[parentIndex].responses[index].response_options =
-                {};
-            }
-          } else if (fieldType === "textarea") {
-            if (value.length <= 500) {
-              item.obligations[parentIndex].responses[index].response_options =
-                [value];
-            }
+        } else if (fieldType === "uploadBox") {
+          if (value) {
+            item.obligations[parentIndex].responses[index].response_options = {
+              file: value,
+              uploaded_path: value,
+              name: value?.name,
+              size: value?.size,
+              filetype: "",
+            };
           } else {
+            item.obligations[parentIndex].responses[index].response_options =
+              {};
+          }
+        } else if (fieldType === "textarea") {
+          if (value.length <= 500) {
             item.obligations[parentIndex].responses[index].response_options = [
               value,
             ];
           }
+        } else {
+          item.obligations[parentIndex].responses[index].response_options = [
+            value,
+          ];
         }
       }
     });
@@ -271,6 +269,7 @@ const ComplyRequirements = ({ tableData, getData }) => {
       return (
         <div className="flex w-full">
           <DropdownInput
+            title={item?.possible_options?.label}
             value={
               item.response_options
                 ? {
@@ -381,15 +380,14 @@ const ComplyRequirements = ({ tableData, getData }) => {
         ) {
           errorPresent = true;
         }
-      } else {
-        // For other response types, ensure response options are valid
-        if (field.response_options) {
-          if (!field.response_options[0]) {
-            errorPresent = true;
-          }
-        } else {
+      }
+      // For other response types, ensure response options are valid
+      else if (field.response_options) {
+        if (!field.response_options[0]) {
           errorPresent = true;
         }
+      } else {
+        errorPresent = true;
       }
     });
     return errorPresent;

@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useState } from "react";
+import { useState } from "react";
 import { isEmpty } from "../../utils/common";
 import CloseIcon from "../icons/CloseIcon";
 import SubmitBtn from "../submitBtn";
@@ -31,8 +31,9 @@ const Remarks = ({ data, maxChar }) => {
   const displayText = isExpanded
     ? isRem?.remark
     : isRem?.remark.slice(0, maxChar);
-  if (data == null || !data.length) {
-    return false;
+
+  if (!data?.length) {
+    return <></>;
   }
 
   return (

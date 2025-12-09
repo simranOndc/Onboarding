@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useState } from "react";
+import { useState } from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
 import FileUpload from "../../../common/FormsFields/FileUpload/FileUpload";
@@ -202,6 +202,7 @@ const CreateOfferPopup = ({
           <div className="px-24p pt-14p pb-4p relative overflow-y-auto flex-auto">
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Role"
                 name="role"
                 placeholder="Role"
                 value={offerDetails?.role}
@@ -218,6 +219,7 @@ const CreateOfferPopup = ({
                 errorMessage="Please select Role"
               />
               <DropdownInput
+                title="Domain"
                 name="domain"
                 placeholder="Domain"
                 value={offerDetails?.domain}
@@ -235,6 +237,7 @@ const CreateOfferPopup = ({
               />
 
               <DropdownInput
+                title="Transaction Type"
                 name="transactionTypes"
                 placeholder="Transaction Type"
                 value={offerDetails?.transactionTypes}
@@ -250,6 +253,7 @@ const CreateOfferPopup = ({
                 errorMessage="Please select Transaction Type"
               />
               <DropdownInput
+                title="Status"
                 name="status"
                 placeholder="Status"
                 value={offerDetails?.status}
@@ -278,6 +282,7 @@ const CreateOfferPopup = ({
                 />
               </div>
               <DropdownInput
+                title="Applicable To"
                 name="applicableTo"
                 placeholder="Applicable To"
                 value={offerDetails?.applicableTo}
@@ -293,6 +298,7 @@ const CreateOfferPopup = ({
                 errorMessage="Please select Applicable To"
               />
               <DropdownInput
+                title="Offer Type"
                 name="offerType"
                 placeholder="Offer Type"
                 value={offerDetails?.offerType}

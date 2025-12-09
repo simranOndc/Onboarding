@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext } from "react";
 import EditIconGrey from "../../../../common/icons/EditIconGrey";
 import EnableUserIcon from "../../../../common/icons/EnableUserIcon";
 import MoreIcon from "../../../../common/icons/MoreIcon";

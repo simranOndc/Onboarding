@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import FilterPopup from "../../../common/FilterPopup";
 import { ToastMessages, ToastSucessMsg } from "../../../common/ToastMessages";
 import Breadcrum from "../../../common/breadCrum";
@@ -357,7 +357,7 @@ const ManageNpProfile = () => {
                   </>
                 );
               })}
-              {charLength?.length > 30 && (
+              {(charLength?.length > 30 || data[item.key]?.length > 1) && (
                 <div
                   className=" cursor-pointer mt-8p text-colorDarkBlue text-sm font-bold"
                   onClick={() => {
@@ -498,10 +498,9 @@ const ManageNpProfile = () => {
                     <div className="relative">
                       <div
                         onClick={() => openFilterPopup()}
-                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 md:min-w-[87px] flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
+                        className="rounded-[4px] font-bold  border border-colorDarkGrey/20 flex justify-between items-center px-10p text-sm cursor-pointer h-36p"
                       >
                         <FilterIcon width="18" height="18" />
-                        <span className="hidden md:inline-flex">Filter</span>
                         {filterCount > 0 && (
                           <span className="absolute w-20p h-20p text-center right-[-5px] top-[-10px] rounded-full bg-bgDarkYellow text-colorWhite text-sm">
                             {filterCount}

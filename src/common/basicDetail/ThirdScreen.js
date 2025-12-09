@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import swal from "sweetalert";
 import { apiCallPost } from "../../utils/api";
@@ -9,14 +9,14 @@ import { tailwindClass } from "./tailwindClasses";
 
 // ThirdScreen Component
 const ThirdScreen = (props) => {
-  const { setFormStep, info_3, storeId, setStoreId } = props;
+  const { setFormStep, info_4, storeId, setStoreId } = props;
   const [roleStore, setRoleStore] = useState([]); // State for storing roles fetched from API
   const navigate = useNavigate(); // Hook for navigation
 
-  // Effect to set storeId from info_3 on component mount
+  // Effect to set storeId from info_4 on component mount
   useEffect(() => {
-    setStoreId(info_3?.role_ids || []);
-  }, [info_3?.role_ids]);
+    setStoreId(info_4?.role_ids || []);
+  }, [info_4?.role_ids]);
 
   // Effect to fetch role information from API on component mount
   useEffect(() => {
@@ -41,7 +41,7 @@ const ThirdScreen = (props) => {
   // Function to handle form submission
   const onSubmit = async () => {
     let payload = {
-      step: 3,
+      step: 4,
       role_ids: storeId,
     };
     const data = await apiCallPost(URLS.POST_BASIC_INFO, payload, true);
@@ -63,10 +63,10 @@ const ThirdScreen = (props) => {
   };
   // Function to navigate back to previous page
   const backToPage = () => {
-    setFormStep(2);
+    setFormStep(3);
   };
   return (
-    <div className={`${tailwindClass.signup_rightInner} thirdScreenWrap`}>
+    <div className={`${tailwindClass.signup_rightInner} fourthScreenWrap`}>
       <div className="text-left mb-20p md:mb-40p">
         <img
           src="/img/ondc-logo-blue.svg"

@@ -1,4 +1,3 @@
-import React from "react";
 import SubmitBtn from "../../../../common/submitBtn";
 import CloseIcon from "../../../../common/icons/CloseIcon";
 

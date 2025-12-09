@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import SubmitBtn from "../../../../../common/submitBtn";
 import TableCrud from "../../../../../common/tableCrud";

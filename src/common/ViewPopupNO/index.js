@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { apiCallPost } from "../../utils/api";
 import { getStagingColor } from "../../utils/common";
@@ -22,7 +22,7 @@ const NOTable = ({ selectedUser }) => {
     selectedUser?.betaprod_subscriber_id?.[0]?.split(",")[0] // State for subscriber ID
   );
 
-  const userData = useSelector((state) => state.userDetails.user); // Redux state for user data
+  const userData = useSelector((state) => state?.userDetails?.user) || {}; // Redux state for user data
 
   // Destructuring Tailwind classes from tailwindClass object
   const {
@@ -180,6 +180,7 @@ const NOTable = ({ selectedUser }) => {
         {selectedUser?.onboarding_stage === 4 ? (
           <div className={grey_box_date}>
             <DropdownInput
+              title={"Date Range"}
               value={filterData?.dateRange}
               name="dateRange"
               onChange={(val) => handleDateChange(val, "dateRange")}

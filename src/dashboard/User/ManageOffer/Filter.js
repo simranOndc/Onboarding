@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import { useEffect } from "react";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import CloseIcon from "../../../common/icons/CloseIcon";
@@ -113,6 +113,7 @@ const Filter = ({
               chips={true}
             />
             <DropdownInput
+              title="Domain"
               name="domain"
               placeholder="Domain"
               value={optionRenderer(filterState["domain"])}
@@ -126,6 +127,7 @@ const Filter = ({
               chips={true}
             />
             <DropdownInput
+              title="Transaction Type"
               name="transactionTypes"
               placeholder="Transaction Type"
               value={optionRenderer(filterState["transactionTypes"])}
@@ -136,6 +138,7 @@ const Filter = ({
               chips={true}
             />
             <DropdownInput
+              title="Applicable To"
               name="applicableTo"
               placeholder="Applicable To"
               value={optionRenderer(filterState["applicableTo"])}
@@ -173,6 +176,7 @@ const Filter = ({
               required={false}
             />
             <DropdownInput
+              title="Offer Type"
               name="offerType"
               placeholder="Offer Type"
               value={optionRenderer(filterState["offerType"])}
@@ -183,6 +187,7 @@ const Filter = ({
               chips={true}
             />
             <DropdownInput
+              title="Status"
               name="status"
               placeholder="Status"
               value={optionRenderer(filterState["status"])}

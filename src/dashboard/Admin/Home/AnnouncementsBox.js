@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import AnnouchmentIcon from "../../../common/icons/AnnouchmentIcon";
 import { apiCallPost } from "../../../utils/api";

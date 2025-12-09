@@ -59,11 +59,28 @@ export const ManageEnvTable = styled.div`
   }
   .crud_tbale.manageResourceList
     div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(6),
+  .crud_tbale.manageResourceList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(6) {
+    min-width: 150px;
+  }
+  .crud_tbale.manageResourceList
+    div[class*="_TableHeadRow"]
     > div[class*="_TableCol"]:nth-child(8),
   .crud_tbale.manageResourceList
     div[class*="_TableBody"]
     div[class*="_TableCell"]:nth-child(8) {
     min-width: 150px;
+  }
+
+    .crud_tbale.manageResourceList
+    div[class*="_TableHeadRow"]
+    > div[class*="_TableCol"]:nth-child(10),
+  .crud_tbale.manageResourceList
+    div[class*="_TableBody"]
+    div[class*="_TableCell"]:nth-child(10) {
+    min-width: 140px;
   }
 
   .crud_tbale.manageResourceList

@@ -1,17 +1,13 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
+import DropdownInput from "../../../common/FormsFields/DropdownInput";
 import SearchField from "../../../common/FormsFields/SearchField";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
 import { isEmpty } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
-import DropdownInput from "../../../common/FormsFields/DropdownInput";
-import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 
-const SearchBar = ({
-  setSearchpaylod,
-  getFilterMetaData,
-  filterMeta,
-}) => {
+const SearchBar = ({ setSearchpaylod, getFilterMetaData, filterMeta }) => {
   const initialRestState = {
     state: [],
     city: [],
@@ -169,6 +165,7 @@ const SearchBar = ({
             />
           </div>
           <DropdownInput
+            title="Area of Operation (State)"
             name="Area of Operation (State)"
             placeholder="Area of Operation (State)"
             value={restState.state}
@@ -179,6 +176,7 @@ const SearchBar = ({
             }
           />
           <DropdownInput
+            title="Area of Operation (City)"
             name="Area of Operation (City)"
             placeholder="Area of Operation (City)"
             value={restState.city}

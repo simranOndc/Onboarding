@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { tailwindClass } from "../tailwindClasses";
 import TextInput from "../../../../common/FormsFields/TextInput/TextInput";
 import FileUpload from "../../../../common/FormsFields/FileUpload/FileUpload";
@@ -9,6 +9,7 @@ import AttachmentIcon from "../../../../common/icons/AttachmentIcon";
 import DownloadIcons from "../../../../common/icons/DownloadIcons";
 
 const AuthorisedSignatoryTabs = ({ selectedData }) => {
+  let esigned_response;
   const [tabsData, setTabsData] = useState([]);
   const [authData, setAuthData] = useState([]);
 
@@ -37,6 +38,7 @@ const AuthorisedSignatoryTabs = ({ selectedData }) => {
           selected: index === 0 ? true : false,
           savedTab: true,
           isEsigned: authSignData?.authorisedSignatorySigner?.is_esigned,
+          templateChanged: authSignData?.template_changed,
         });
       });
       setTabsData([...oldTabsData]);
@@ -63,7 +65,7 @@ const AuthorisedSignatoryTabs = ({ selectedData }) => {
   return (
     <>
       <div className="font-bold text-base text-colorLightBlack mb-12p xs:mb-8p">
-        Authorised Signatory
+        Network Participant Agreement
       </div>
 
       <div className="mb-24p ">
@@ -80,7 +82,7 @@ const AuthorisedSignatoryTabs = ({ selectedData }) => {
                       : "text-colorDarkGrey font-normal"
                   } tab text-center p-12p  focus:outline-none text-sm shrink-0 `}
                 >
-                  {tab?.isEsigned && (
+                  {tab?.isEsigned && !tab?.templateChanged && (
                     <span className="mr-5p">
                       {" "}
                       <VerifiedSign />{" "}
@@ -95,6 +97,9 @@ const AuthorisedSignatoryTabs = ({ selectedData }) => {
 
         {authData.length > 0 ? (
           authData?.map((item, index) => {
+            esigned_response =
+              item?.authorisedSignatorySigner?.esigned_response
+                ?.signing_parties[0];
             return (
               <div
                 key={"tab" + index}
@@ -198,10 +203,9 @@ const AuthorisedSignatoryTabs = ({ selectedData }) => {
 
                       <span className="text-colorDarkGrey text-xs sm:text-sm grow">
                         Signed by:{" "}
-                        {
-                          item?.authorisedSignatorySigner?.esigned_response
-                            ?.signing_parties[0]?.pki_signature_details?.name
-                        }
+                        {esigned_response?.pki_signature_details?.name
+                          ? esigned_response?.pki_signature_details?.name
+                          : esigned_response?.identifier}
                         , at{" "}
                         {new Date(
                           item?.authorisedSignatorySigner?.esigned_response?.signing_parties[0]?.updated_at

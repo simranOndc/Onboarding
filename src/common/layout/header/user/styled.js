@@ -256,7 +256,7 @@ export const HeaderBox = styled.header`
         margin-right: 0px;
       }
     }
-    .ondc-header__logo {
+    .ondc-header-logo-v2 {
       margin-left: 40px;
       transition: margin 0.2s;
       @media (min-width: 1024px) {

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import AuthorityIcon from "../../../common/icons/AuthorityIcon";
 import BasicInfoIcon from "../../../common/icons/BasicInfoIcon";
 import MenuIcon from "../../../common/icons/MenuIcon";
@@ -12,6 +12,12 @@ import BasicInfoForm from "./BasicInfoForm";
 import NetworkRegistry from "./NetworkRegistry";
 import OtherDetail from "./OtherDetail";
 import RoleSpecific from "./RoleSpecific";
+import { tabsName } from "./constant";
+
+import NBBLIntegration from "../../../common/NBBL";
+import NBBLIcon from "../../../common/icons/NBBL";
+import { useLocation, useNavigate } from "react-router-dom";
+// import IntegrationDetails from "./IntegrationDetails";
 
 const Tabs = ({
   orgNameUpdated,
@@ -19,9 +25,14 @@ const Tabs = ({
   getRoleSpecific,
   roleSpecificData,
   isUpdateRole,
+  setIsKycUpdate = () => {}
 }) => {
   const [tabsData, setTabsData] = useState([]);
   const [organisationID, setOrganisationID] = useState("");
+  const location = useLocation();
+  const searchParams = new URLSearchParams(location.search);
+  const orgIdFromSearch = searchParams.get("tab");
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (organisationID) {
@@ -46,6 +57,7 @@ const Tabs = ({
     };
     const data = await apiCallPost(URLS.POST_PROFILE_TAB_DATA, payload, true);
     if (data?.data?.status === "success") {
+      setIsKycUpdate(true);
       const arr = data.data.data;
       const updatedTabData = arr.map((tab, index) => {
         return {
@@ -56,6 +68,23 @@ const Tabs = ({
         };
       });
       setTabsData(updatedTabData);
+
+      if (orgIdFromSearch) {
+        let tabNameNN = getTabNameFromQuery(orgIdFromSearch);
+        let _obj = [];
+        arr?.forEach((item) => {
+          if (item.name === tabNameNN) {
+            _obj.push({
+              ...item,
+              selected: true,
+              isOpened: true,
+            });
+          } else {
+            _obj.push(item);
+          }
+        });
+        setTabsData(_obj);
+      }
     }
   };
 
@@ -68,20 +97,58 @@ const Tabs = ({
         return { ...tab, selected: false };
       }
     });
+    let redirect = `/profile?tab=${getTabParam(id)}`;
+    navigate(redirect);
     setTabsData(updatedData);
   };
 
   const showIcon = (tabName, color) => {
-    if (tabName === "Basic Information") {
+    if (tabName === tabsName.ID_1) {
       return <BasicInfoIcon color={color} />;
-    } else if (tabName === "Authorised Signatory") {
+    } else if (tabName === tabsName.ID_2) {
       return <AuthorityIcon color={color} />;
-    } else if (tabName === "Role Specific Information") {
+    } else if (tabName === tabsName.ID_3) {
       return <RoleIcon color={color} />;
-    } else if (tabName === "Configuration Details") {
+    } else if (tabName === tabsName.ID_4) {
       return <MenuIcon color={color} />;
-    } else if (tabName === "Network Registry") {
+    } else if (tabName === tabsName.ID_5) {
       return <NetworkRegistryIcon color={color} />;
+    } else if (tabName === tabsName.ID_6) {
+      return <NBBLIcon color={color} />;
+    }
+  };
+
+  const getTabNameFromQuery = (tabParam) => {
+    switch (tabParam) {
+      case "business-info":
+        return tabsName.ID_4;
+      case "np-agreement":
+        return tabsName?.ID_2;
+      case "role-info":
+        return tabsName?.ID_3;
+      case "network-registry":
+        return tabsName?.ID_5;
+      case "nbbl":
+        return tabsName?.ID_6;
+      default:
+        return tabsName?.ID_1;
+    }
+  };
+
+  const getTabParam = (tabId) => {
+    switch (tabId) {
+      case 5:
+        return "business-info";
+      case 2:
+        return "np-agreement";
+      case 3:
+        return "role-info";
+      case 6:
+        return "network-registry";
+      case 4:
+        return "nbbl";
+      default:
+        return "basic-information";
     }
   };
 
@@ -101,7 +168,7 @@ const Tabs = ({
                 key={tab.uniID}
                 id={tab.uniID ? tab.uniID : ""}
                 onClick={() => changeTab(tab.id)}
-                className={` ${
+                className={`${
                   tab.selected &&
                   "active text-colorDarkBlue bg-colorDarkBlue/[0.06]"
                 } ${
@@ -115,7 +182,11 @@ const Tabs = ({
                   </span>{" "}
                   {tab.name}
                 </span>{" "}
-                <span className="tab-circle">
+                <span
+                  className={`tab-circle ${
+                    [4, 5, 6].includes(tab.id) && "hidden"
+                  }`}
+                >
                   {tab.completed ? (
                     <VerifiedTickIcon />
                   ) : (
@@ -151,12 +222,11 @@ const Tabs = ({
         </div>
         <div
           className={`panel-2 tab-content ${
-            selectedTab === "Authorised Signatory" ? "active" : ""
+            selectedTab === tabsName.ID_2 ? "active" : ""
           }`}
         >
           {organisationID &&
-            (selectedTab === "Authorised Signatory" ||
-              tabsData?.[1]?.isOpened) && (
+            (selectedTab === tabsName.ID_2 || tabsData?.[1]?.isOpened) && (
               <AuthririsedSignatoryTabs
                 getTabData={getTabData}
                 updateOrgName={updateOrgName}
@@ -166,11 +236,10 @@ const Tabs = ({
         </div>
         <div
           className={`panel-3 tab-content ${
-            selectedTab === "Role Specific Information" ? "active" : ""
+            selectedTab === tabsName.ID_3 ? "active" : ""
           }`}
         >
-          {(selectedTab === "Role Specific Information" ||
-            tabsData?.[2]?.isOpened) && (
+          {(selectedTab === tabsName.ID_3 || tabsData?.[2]?.isOpened) && (
             <RoleSpecific
               getRoleSpecific={getRoleSpecific}
               roleSpecificData={roleSpecificData}
@@ -182,20 +251,30 @@ const Tabs = ({
         </div>
         <div
           className={`panel-4 tab-content ${
-            selectedTab === "Configuration Details" ? "active" : ""
+            selectedTab === tabsName.ID_4 ? "active" : ""
           }`}
         >
-          {(selectedTab === "Configuration Details" ||
-            tabsData?.[3]?.isOpened) && <OtherDetail />}
+          {(selectedTab === tabsName.ID_4 || tabsData?.[3]?.isOpened) && (
+            <OtherDetail />
+          )}
         </div>
 
         <div
           className={`panel-4 tab-content ${
-            selectedTab === "Network Registry" ? "active" : ""
+            selectedTab === tabsName.ID_5 ? "active" : ""
           }`}
         >
-          {(selectedTab === "Network Registry" || tabsData?.[4]?.isOpened) && (
+          {(selectedTab === tabsName.ID_5 || tabsData?.[4]?.isOpened) && (
             <NetworkRegistry />
+          )}
+        </div>
+        <div
+          className={`panel-5 tab-content ${
+            selectedTab === tabsName.ID_6 ? "active" : ""
+          }`}
+        >
+          {(selectedTab === tabsName.ID_6 || tabsData?.[4]?.isOpened) && (
+            <NBBLIntegration />
           )}
         </div>
       </div>

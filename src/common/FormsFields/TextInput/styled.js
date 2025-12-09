@@ -4,7 +4,24 @@ export const InputBox = styled.div`
   width: 100%;
   margin-bottom: 24px;
   background-color: #ffffff;
+  .lable-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    display: block;
+    max-width: 446px;
+  }
 
+  .lable-text {
+    text-overflow: ellipsis;
+    overflow: hidden;
+    white-space: nowrap;
+    display: block;
+    max-width: 446px;
+  }
   &.usrList {
     margin-bottom: 0;
     input[name="search-input"] {
@@ -14,7 +31,7 @@ export const InputBox = styled.div`
 
   &.padding-right-9 {
     input {
-      padding-right: 144px;
+      padding-right: 130px;
     }
   }
   &.mb-0 {
@@ -69,9 +86,8 @@ export const InputBox = styled.div`
       color: rgba(96, 97, 97, 0.5);
       background-color: #ffffff;
       pointer-events: none;
-      text-overflow: ellipsis;
-      overflow: hidden;
-      white-space: nowrap;
+      align-items: center;
+      max-width: calc(100% - 50px);
     }
     &:focus {
       border-color: #00aeef;
@@ -166,6 +182,14 @@ export const InputBox = styled.div`
     &.padding-right-9 {
       input {
         padding-right: 125px;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    &.padding-right-9 {
+      input {
+        padding-right: 112px;
       }
     }
   }

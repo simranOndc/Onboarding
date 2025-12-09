@@ -1,5 +1,5 @@
 import moment from "moment";
-import React, { useEffect, useState, useContext } from "react";
+import { useEffect, useState, useContext } from "react";
 import { apiCallPost } from "../../../../utils/api";
 import { URLS } from "../../../../utils/endpoints";
 import SearchField from "../../../../common/FormsFields/SearchField";
@@ -23,6 +23,11 @@ import {
   ToastMessages,
   ToastSucessMsg,
 } from "../../../../common/ToastMessages";
+import DeleteIcon from "../../../../common/icons/DeleteIcon";
+import EditIconGrey from "../../../../common/icons/EditIconGrey";
+import AddRemark from "./AddRemark";
+import PlusIconBlack from "../../../../common/icons/PlusIconBlack";
+import TokenDetails from "../../../User/EnvirornmentAccess/EnvAccessRequest/InterestLevelRequest/TokenDetails";
 
 const ViewInterestUser = ({
   selectedUserParent,
@@ -48,7 +53,11 @@ const ViewInterestUser = ({
   const [showMsg, setShowMsg] = useState("");
   const [isSuccess, setIsSuccess] = useState(false);
   const [showAccount, setShowAccount] = useState(false);
+  const [showRemarkForm, setShowRemarkForm] = useState(false);
   const getPermission = useContext(PermissionContext)?.getAdminPermission();
+  const [showLink, setShowLink] = useState(false);
+  const [storeSurveyLink, setStoreSurveyLink] = useState("");
+
   let organisationId =
     selectedUserParent?.organisation_details?.organisation_id;
   let entity = selectedUserParent?.organisation_details;
@@ -237,6 +246,48 @@ const ViewInterestUser = ({
                     ) : (
                       <span onClick={() => handlePopup()}>Revoke</span>
                     )}
+                  </div>
+                  <div
+                    onClick={() => disableConfig(selectedUser)}
+                    className="px-12p py-14p flex items-center font-normal cursor-pointer border-solid border-colorGreyLight border-t border-x-0"
+                  >
+                    <div>
+                      <span className="mr-8p">
+                        {selectedUser?.action?.disable ? (
+                          <DeleteIcon />
+                        ) : (
+                          <EditIconGrey />
+                        )}
+                      </span>
+                      {selectedUser?.action?.disable ? "Disable " : "Enable "}
+                      Configuration
+                    </div>
+                  </div>
+                  <div
+                    className="ml-[6px] px-12p py-14p flex items-center font-normal cursor-pointer border-solid border-colorGreyLight border-t border-x-0"
+                    onClick={() => {
+                      setShowRemarkForm(!showRemarkForm);
+                      setIsMoreItem(!isMoreItem);
+                      document.body.classList.remove("overflow-hidden");
+                    }}
+                  >
+                    <div>
+                      <span className="mr-8p">
+                        <PlusIconBlack />
+                      </span>
+                      Add Remark
+                    </div>
+                  </div>
+                  <div
+                    className="ml-[6px] px-12p py-14p flex items-center font-normal cursor-pointer border-solid border-colorGreyLight border-t border-x-0"
+                    onClick={() => generateSurveyLink(selectedUser)}
+                  >
+                    <div>
+                      <span className="mr-8p">
+                        <PlusIconBlack />
+                      </span>
+                      Generate Survey Link
+                    </div>
                   </div>
                 </ApiTableList>
               </>
@@ -474,79 +525,161 @@ const ViewInterestUser = ({
     });
   };
 
+  const disableConfig = async (item) => {
+    setIsMoreItem(false);
+    const msgData = `Are you sure you want to ${
+      item?.action?.disable ? "disable" : "enable"
+    } this Configuration?`;
+    const title = item?.action?.disable ? "Disable" : "Enable";
+    const yesBtn = `Yes, ${item?.action?.disable ? "disable" : "enable"}`;
+    ToastMessages(msgData, false, title, "No", yesBtn).then(async (status) => {
+      if (status === true) {
+        let payload = {
+          organisation_interest_id: item?.organisation_interest_id,
+          status: item?.action?.disable ? 0 : 1,
+          organisation_id: organisationId,
+        };
+
+        const response = await apiCallPost(
+          URLS.ADMIN_INTEGRATION_STATUS_UPDATE,
+          payload,
+          true
+        );
+        const data = response?.data?.data;
+        if (data) {
+          let message = response.data?.data?.message;
+          setIsSuccess(true);
+          setShowMsg(message);
+          getConfigList();
+        }
+      }
+      document.body.classList.remove("overflow-hidden");
+    });
+  };
+
+  const generateSurveyLink = async (item) => {
+    setIsMoreItem(!isMoreItem);
+    setShowLink(true);
+    document.body.classList.remove("overflow-hidden");
+    let payload = {
+      organisation_interest_id: item?.organisation_interest_id,
+      organisation_id: organisationId,
+    };
+    const response = await apiCallPost(
+      URLS.SURVEY_GENERATE_LINK,
+      payload,
+      true,
+      false
+    );
+    if (response?.data?.status === "success") {
+      setStoreSurveyLink(response?.data?.data?.survey_url);
+    }
+  };
+
+  const handleClose = () => {
+    setShowLink(false);
+    setStoreSurveyLink("");
+  };
+
   return (
     <>
       <div className="admin-bg-gray pt-24p pb-2 px-20p lg:ml-[260px] lg:w-[calc(100%-260px)] xl:pr-60p">
         <Breadcrum />
-        <div className="flex flex-wrap pb-1 justify-between gap-1">
-          <div className="font-bold text-xl leading-30p text-colorLightBlack">
-            <span
-              onClick={() =>
-                VIEW_PAGE
-                  ? setCurrentPage("view-config-page")
-                  : setCurrentPage("")
-              }
-              className="cursor-pointer w-24p h-24p inline-block bg-light bg-colorLightGrey mr-12p text-center leading-18p rounded"
-            >
-              <BackArrowIcon />
-            </span>
-            <span> View Interests & Users</span>
-          </div>
-        </div>
-        <div className="rounded-[20px] p-14p md:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite mb-1">
-          <div className="flex justify-between items-center text-base text-colorLightBlack flex-wrap gap-8p">
-            <div className="mb-1 p-4p flex flex-wrap border border-orangeColor bg-orangeColor/20 rounded w-full">
-              <div className="text-sm font-bold text-[#484D68] mx-12p py-8p">
-                <span className="text-colorGrey font-normal mr-4p">
-                  Entity ID:
+        {!showRemarkForm ? (
+          <>
+            <div className="flex flex-wrap pb-1 justify-between gap-1">
+              <div className="font-bold text-xl leading-30p text-colorLightBlack">
+                <span
+                  onClick={() =>
+                    VIEW_PAGE
+                      ? setCurrentPage("view-config-page")
+                      : setCurrentPage("")
+                  }
+                  className="cursor-pointer w-24p h-24p inline-block bg-light bg-colorLightGrey mr-12p text-center leading-18p rounded"
+                >
+                  <BackArrowIcon />
                 </span>
-                <span className="inline-flex">{organisationId}</span>
-              </div>
-              <div className="text-sm font-bold text-[#484D68] mx-12p py-8p">
-                <span className="text-colorGrey font-normal mr-4p">
-                  Entity Name:
-                </span>
-                <span className="inline-flex">{entity?.name}</span>
+                <span>View Interests & Users</span>
               </div>
             </div>
-            <span className="font-bold block md:inline-block">Config List</span>
-            <div className="flex relative w-full md:w-auto">
-              <div className="flex flex-col relative w-full md:w-auto">
-                <SearchField
-                  label="Search here..."
-                  setSearchKey={setSearchKey}
-                  debouncedQuery={debouncedQuery}
-                  setDebouncedQuery={setDebouncedQuery}
-                  autoCompleteOptions={autoCompleteOptions}
-                  className="input-h-36"
-                />
-              </div>
-            </div>
-          </div>
-          <div
-            className={`relative overflow-x-auto border-colorGreyLight rounded-lg text-sm text-left text-gray-500 dark:text-gray-400 w-full mt-14p
-        ${tableBody?.length > 0 ? "border" : ""} `}
-          >
-            {tableBody?.length > 0 ? (
-              <NpViewIntTable>
-                <TableCrud
-                  tHead={tableHead}
-                  tBody={tableBody}
-                  className="np-view-int-tb"
-                  expandableRows
-                  expandableRowsComponent={ExpandedComponent}
-                  expandableRowExpanded={(row) => row === currentRow}
-                />
-              </NpViewIntTable>
-            ) : (
-              <div className="text-center py-7">
-                <div className="font-bold text-md text-colorDarkBlack">
-                  No Record Found.
+
+            <div className="rounded-[20px] p-14p md:p-24p border border-solid border-colorLightGrey shadow-grey bg-colorWhite mb-1">
+              <div className="flex justify-between items-center text-base text-colorLightBlack flex-wrap gap-8p">
+                <div className="mb-1 p-4p flex flex-wrap border border-orangeColor bg-orangeColor/20 rounded w-full">
+                  <div className="text-sm font-bold text-[#484D68] mx-12p py-8p">
+                    <span className="text-colorGrey font-normal mr-4p">
+                      Entity ID:
+                    </span>
+                    <span className="inline-flex">{organisationId}</span>
+                  </div>
+                  <div className="text-sm font-bold text-[#484D68] mx-12p py-8p">
+                    <span className="text-colorGrey font-normal mr-4p">
+                      Entity Name:
+                    </span>
+                    <span className="inline-flex">{entity?.name}</span>
+                  </div>
+                </div>
+                <span className="font-bold block md:inline-block">
+                  Config List
+                </span>
+                <div className="flex relative w-full md:w-auto">
+                  <div className="flex flex-col relative w-full md:w-auto">
+                    <SearchField
+                      label="Search here..."
+                      setSearchKey={setSearchKey}
+                      debouncedQuery={debouncedQuery}
+                      setDebouncedQuery={setDebouncedQuery}
+                      autoCompleteOptions={autoCompleteOptions}
+                      className="input-h-36"
+                    />
+                  </div>
                 </div>
               </div>
-            )}
-          </div>
-        </div>
+              <div
+                className={`relative overflow-x-auto border-colorGreyLight rounded-lg text-sm text-left text-gray-500 dark:text-gray-400 w-full mt-14p
+        ${tableBody?.length > 0 ? "border" : ""} `}
+              >
+                {tableBody?.length > 0 ? (
+                  <NpViewIntTable>
+                    <TableCrud
+                      tHead={tableHead}
+                      tBody={tableBody}
+                      className="np-view-int-tb"
+                      expandableRows
+                      expandableRowsComponent={ExpandedComponent}
+                      expandableRowExpanded={(row) => row === currentRow}
+                    />
+                  </NpViewIntTable>
+                ) : (
+                  <div className="text-center py-7">
+                    <div className="font-bold text-md text-colorDarkBlack">
+                      No Record Found.
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="flex flex-wrap pb-1 justify-between gap-1">
+              <div className="text-colorLightBlack font-bold text-xl leading-30p">
+                <span
+                  onClick={() => setShowRemarkForm(!showRemarkForm)}
+                  className="cursor-pointer w-24p h-24p inline-block bg-light bg-colorLightGrey mr-12p text-center leading-18p rounded"
+                >
+                  <BackArrowIcon />
+                </span>
+                <span>Add Remark</span>
+              </div>
+            </div>
+            <AddRemark
+              organisation_interest_id={selectedUser?.organisation_interest_id}
+              organisationId={organisationId}
+              setShowRemarkForm={setShowRemarkForm}
+            />
+          </>
+        )}
       </div>
       {isPopupOpen && (
         <SuspendPopup
@@ -570,6 +703,17 @@ const ViewInterestUser = ({
           msgData={showMsg}
           isSuccess={isSuccess}
           setState={setShowMsg}
+        />
+      )}
+
+      {showLink && (
+        <TokenDetails
+          setShowViewPopUp={setShowLink}
+          title="Generated Survey Link"
+          copyText="Copy Link"
+          data={{ jwt: storeSurveyLink }}
+          handleClose={handleClose}
+          showLoader={true}
         />
       )}
     </>

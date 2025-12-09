@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import swal from "sweetalert";
 import { apiCallPost } from "../../utils/api";
 import { emailPattern, isEmpty } from "../../utils/common";
@@ -62,8 +62,8 @@ const FortgotComp = () => {
   useEffect(() => {
     formValid();
   }, [emailData]);
-  
-// Function to change captcha
+
+  // Function to change captcha
   const changeCaptcha = () => {
     setRenderCaptcha(false);
     setTimeout(() => {
@@ -132,11 +132,17 @@ const FortgotComp = () => {
             />
           </div>
           <div className={`${tailwindClass.signin_footer} md:block`}>
-            For problems related to login, please reach out to <br /> us at{" "}
-            <MailTo
-              mail="portal-support@ondc.org"
-              label="portal-support@ondc.org"
-            />
+            {/* For problems related to login, please reach out to <br /> us at{" "} */}
+            For problems related to login, please&nbsp;
+            <a
+              target="_blank"
+              className="font-bold text-[#00aeef]"
+              rel="noreferrer"
+              href="http://portal-tickets.ondc.org/en/formbuilder/preview/2"
+            >
+              click here
+            </a>{" "}
+            to request support.
           </div>
         </div>
       </div>

@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import SearchField from "../../../common/FormsFields/SearchField";
 import SubmitBtn from "../../../common/submitBtn";
 import { apiCallPost } from "../../../utils/api";
 import { isEmpty } from "../../../utils/common";
 import { URLS } from "../../../utils/endpoints";
+import CommonPopup from "../../../common/popup";
 
 const SearchBar = ({
   setSearchpaylod,
@@ -20,6 +21,7 @@ const SearchBar = ({
   const [searchOfferName, setsearchOfferName] = useState("");
   const [autoCompleteOfferName, setAutoCompleteOfferName] = useState([]);
   const [completeOfferNameQuery, setCompleteOfferNameQuery] = useState("");
+  const [aggrementModal, setAggrementModal] = useState(false);
 
   // Effect to fetch autocomplete options for organisation details when debounced query changes
   useEffect(() => {
@@ -190,7 +192,7 @@ const SearchBar = ({
           <SubmitBtn
             type="button"
             name="Click to Search"
-            onClickFunc={submitHandler}
+            onClickFunc={() => setAggrementModal(true)}
             className={`${
               !debouncedQuery &&
               !completeOfferIdQuery &&
@@ -200,6 +202,18 @@ const SearchBar = ({
           />
         </div>
       </div>
+      {aggrementModal && (
+        <CommonPopup
+          title="Agreement"
+          setShowInfo={setAggrementModal}
+          descriptionClass="justify-center flex"
+          submitBtn={true}
+          btnOne="Proceed if you agree"
+          callbackFn={submitHandler}
+          aggrementModal={aggrementModal}
+          description="I understand that the information on this page is being shown ‘as-is’ as submitted by fellow Network Participants. I will perform necessary due diligence before using this information. ONDC shall not be liable for any losses, etc., resulting from use of this information."
+        />
+      )}
     </>
   );
 };

@@ -1,10 +1,11 @@
-import React, { useEffect, useState } from "react";
-import CloseIcon from "../../../../common/icons/CloseIcon";
+import { useEffect, useState } from "react";
 import DropdownInput from "../../../../common/FormsFields/DropdownInput";
+import CloseIcon from "../../../../common/icons/CloseIcon";
 
 import SubmitBtn from "../../../../common/submitBtn";
 import { apiCallPost } from "../../../../utils/api";
 import { URLS } from "../../../../utils/endpoints";
+import { MappingComp } from "./styled";
 
 const CreateMapping = ({
   setIsOpenCreateRole,
@@ -240,16 +241,18 @@ const CreateMapping = ({
             </div>
           </div>
           {/* for scroll add this class: overflow-y-auto flex-auto */}
-          <div className="px-24p pt-12p pb-4p relative overflow-y-auto flex-auto">
+          <MappingComp className="px-24p pt-12p pb-4p relative flex-auto">
             <div className="font-bold mb-1">Select SP</div>
-            <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
+            <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p relative">
               <DropdownInput
+                title="SP Tagged Role"
                 name="spTaggedRole"
                 placeholder="SP Tagged Role"
                 value={createRoleData.spTaggedRole}
                 options={metaData.sp_roles}
                 required={true}
                 className="ondcPopUpDropdown"
+                classNamePrefix="sp-mapping"
                 onChange={(selectedOption) => {
                   changeHandler("spTaggedRole", selectedOption);
                 }}
@@ -259,11 +262,14 @@ const CreateMapping = ({
                 errorMessage="Please select SP Tagged Role"
               />
               <DropdownInput
+                title="SP Configuration ID"
                 name="selectSpConfigurationId"
                 placeholder="SP Configuration ID"
                 value={createRoleData.selectSpConfigurationId}
                 options={selectSpConfigurationData.list}
                 required={true}
+                // menuIsOpen={true}
+                // classNamePrefix="sp-mapping"
                 className="ondcPopUpDropdown"
                 onChange={(selectedOption) => {
                   changeHandler("selectSpConfigurationId", selectedOption);
@@ -306,11 +312,13 @@ const CreateMapping = ({
             <div className="mb-1 font-bold">Map to</div>
             <div className="sm:grid sm:grid-cols-2 sm:gap-x-12p ">
               <DropdownInput
+                title="Role Type"
                 name="roleType"
                 placeholder="Role Type"
                 value={createRoleData.roleType}
                 options={metaData?.Roles}
                 required={true}
+                classNamePrefix="sp-mapping"
                 className="ondcPopUpDropdown"
                 onChange={(selectedOption) => {
                   changeHandler("roleType", selectedOption);
@@ -321,11 +329,13 @@ const CreateMapping = ({
                 errorMessage="Please select Role Type"
               />
               <DropdownInput
+                title="Map to Configuration ID"
                 name="mapToConfigurationId"
                 placeholder="NP Configuration ID"
                 value={createRoleData.mapToConfigurationId}
                 options={mapConfigurationData.list}
                 required={true}
+                // classNamePrefix="sp-mapping"
                 className="ondcPopUpDropdown"
                 onChange={(selectedOption) => {
                   changeHandler("mapToConfigurationId", selectedOption);
@@ -364,7 +374,7 @@ const CreateMapping = ({
                 </div>
               </div>
             )}
-          </div>
+          </MappingComp>
 
           <div className="p-24p pt-0 grid grid-cols-2 gap-24p mt-[14px]">
             <SubmitBtn

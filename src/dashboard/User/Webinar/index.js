@@ -1,4 +1,3 @@
-import React from "react";
 import Breadcrum from "../../../common/breadCrum";
 
 const Webinar = () => {

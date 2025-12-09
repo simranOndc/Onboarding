@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import Breadcrum from "../../../common/breadCrum";
 import { ENV_ACCESS_TABS } from "../../../utils/common";
 import EnvAccessRequest from "./EnvAccessRequest";
@@ -7,7 +7,7 @@ import { StagInputsJSON, inputsJSON } from "./utils";
 
 const RequirementsRequests = () => {
   const [tabsData, setTabsData] = useState(
-    ENV_ACCESS_TABS.filter((tab) => tab.id !== 0).map((tab, index) => ({
+    ENV_ACCESS_TABS.map((tab, index) => ({
       ...tab,
       selected: index === 0,
     }))

@@ -1,5 +1,5 @@
 import moment from "moment/moment";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import CheckboxInput from "../../../common/FormsFields/CheckboxInput/CheckboxInput";
 import DateInput from "../../../common/FormsFields/DateInput/DateInput";
 import DropdownInput from "../../../common/FormsFields/DropdownInput/index";
@@ -261,6 +261,7 @@ const CreateRequirementPopup = ({
             />
             <div className="sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-12p ">
               <DropdownInput
+                title='Type'
                 name="status_type"
                 placeholder="Type"
                 value={webinarData.type}
@@ -275,6 +276,7 @@ const CreateRequirementPopup = ({
               />
             </div>
             <DropdownInput
+            title='Host Details'
               name="host_admin_user_id"
               placeholder="Host Details"
               value={webinarData.host_admin_user_id}
@@ -305,6 +307,7 @@ const CreateRequirementPopup = ({
                 required={true}
               />
               <DropdownInput
+               title='Mode of Webinar'
                 name="mode_of_webinar"
                 placeholder="Mode of Webinar"
                 value={webinarData.mode_of_webinar}
@@ -319,6 +322,7 @@ const CreateRequirementPopup = ({
                 errorMessage="Please select mode of webinar"
               />
               <DropdownInput
+              title ="Status"
                 name="status"
                 placeholder="Status"
                 value={webinarData.status}
@@ -418,6 +422,7 @@ const CreateRequirementPopup = ({
                 disable={true}
               />
               <DropdownInput
+               title ="Frequency"
                 name="Frequency"
                 placeholder="Frequency"
                 value={webinarData.frequency}

@@ -1,4 +1,4 @@
-import React,{useState,useEffect} from "react";
+import { useState, useEffect } from "react";
 import AuthririsedSignatory from "./AuthorisedSignatory";
 import { apiCallPost, fileCallPost } from "../../../utils/api";
 import { URLS } from "../../../utils/endpoints";
@@ -182,7 +182,7 @@ const AuthririsedSignatoryTabs = ({
   return (
     <>
     <div className="font-bold text-md text-colorLightBlack mb-18p xs:mb-1p border border-solid border-colorLightGreyDFDFDF border-x-0 border-t-0 pb-12p">
-      Authorised Signatory
+      Network Participant Agreement
     </div> 
     {loading ? 
       <div className="mb-24p py-[100px]">
@@ -202,7 +202,7 @@ const AuthririsedSignatoryTabs = ({
                     : "text-colorDarkGrey font-normal"
                 } tab text-center p-12p  focus:outline-none text-sm shrink-0 `}
               >
-                { tab?.isEsigned && <span className="mr-5p"> <VerifiedSign/> </span>   }
+                { (tab?.isEsigned && !tab?.templateChanged) && <span className="mr-5p"> <VerifiedSign/> </span>   }
                 {tab?.name}
                 {index !== 0 && tab?.savedTab && !tab?.isEsigned && !tab.templateChanged && <span onClick={(event)=>removeSignatory(event,tab.signatoryId)} className="ml-8p"><CloseIcon width={20} height={20} color={"#999"} /></span>}
               
